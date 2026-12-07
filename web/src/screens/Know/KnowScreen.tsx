@@ -12,6 +12,8 @@ import { kApprove, kGo, kPickGo, kReject, kUnreject } from './knowActions.ts';
 import { useKnow } from './useKnow.ts';
 import { AddFactForm, EvidenceDrawer, ThemeBlock } from './EvidenceDrawer.tsx';
 import { BrandKit } from './BrandFinding.tsx';
+import { useWork } from '../../state/work.ts';
+import { brandScan } from '../../state/website.ts';
 
 export function KnowScreen() {
   const { L, c, run } = useKnow();
@@ -25,6 +27,8 @@ export function KnowScreen() {
   const [showEmpty, setShowEmpty] = useState(false);
   const [dialog, setDialog] = useState<string | null>(null);
   const [focusRow, setFocusRow] = useState<string | null>(null);
+  const brandBusy = useWork((w) => w.brandBusy === c?.id);
+  const brandNotes = useWork((w) => (w.brandNotes && w.brandNotes.cid === c?.id ? w.brandNotes.notes : null));
 
   /* The server's approval statuses, so confirmed facts show who approved them (the old page waited for a save). */
   useEffect(() => { if (c) void syncApprovals(c.id); }, [c?.id, syncApprovals]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -108,7 +112,7 @@ export function KnowScreen() {
               const secs = ch.cats.map((cat) => (
                 <KnowSection key={cat} cat={cat} q={q} co={co} showEmpty={showEmpty} open={!!open[cat]}
                   onMore={() => setOpen((o) => ({ ...o, [cat]: !o[cat] }))} onPlain={() => plainCat(cat)} acts={acts}
-                  extra={cat === 'themes' ? <ThemeBlock /> : cat === 'brandid' ? <><BrandKit onDetails={openEvidence} /><AddFactForm cat={cat} /></> : <AddFactForm cat={cat} />} />
+                  extra={cat === 'themes' ? <ThemeBlock /> : cat === 'brandid' ? <><BrandKit onDetails={openEvidence} onScan={() => void brandScan(c.id, c.website)} busy={brandBusy} notes={brandNotes} /><AddFactForm cat={cat} /></> : <AddFactForm cat={cat} />} />
               ));
               const visible = ch.cats.some((cat) => {
                 const all = c.findings.filter((f) => f.cat === cat && f.status !== 'rejected' && !kLane(c, f, co));

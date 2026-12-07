@@ -41,3 +41,20 @@ export const demoExpire = (id: string, fid: string) =>
 
 /** Server settings for the signed-in user: demo mode (BRANDPILOT_DEMO=1) unlocks demo-only controls. */
 export const getConfig = () => api<{ demo?: boolean }>('GET', '/api/config');
+
+/* ---- Website reading: the old sitePost — a result or an error code (with Retry-After), never a throw ---- */
+export type PostResult<T> = { r: T; code?: undefined; wait?: undefined } | { r?: undefined; code: string; wait: number };
+async function sitePost<T>(id: string, path: string, url: string): Promise<PostResult<T>> {
+  try {
+    const res = await fetch(`/api/companies/${encodeURIComponent(id)}${path}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ url }), signal: timeoutSignal() });
+    const j = await res.json().catch(() => ({}));
+    return res.ok ? { r: j as T } : { code: (j && j.error) || 'fetch_failed', wait: +(res.headers.get('retry-after') || 0) || 0 };
+  } catch {
+    return { code: 'network', wait: 0 };
+  }
+}
+export type PageResult = { url: string; title?: string; text?: string; links?: { url: string; label?: string }[]; chosen?: string[]; chosenBy?: string };
+export const websitePages = (id: string, url: string) => sitePost<PageResult>(id, '/website/pages', url);
+export const fetchUrl = (id: string, url: string) => sitePost<PageResult>(id, '/fetch-url', url);
+export type BrandReply = import('../lib/brand.ts').WebsiteBrandResult & { logo?: { dataUrl?: string; url?: string; from?: string; hint?: string; recoloured?: boolean }; logos?: { dataUrl?: string; url?: string; from?: string; hint?: string; recoloured?: boolean }[] };
+export const websiteBrand = (id: string, url: string) => sitePost<BrandReply>(id, '/website/brand', url);

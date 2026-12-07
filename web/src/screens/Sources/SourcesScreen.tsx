@@ -1,7 +1,7 @@
 /* Company sources (view `onboard`), ported from V.onboard in public/index.html (3377–3451): add a source (website
    address, pasted text or files), the sources with what each one gave, the brand identity designs start from, and the
    company profile. Website reading (Task 9) and fact finding (Task 10) plug in through the props of AddSourceBox. */
-import { useState, type ChangeEvent, type DragEvent, type FormEvent } from 'react';
+import { useEffect, useState, type ChangeEvent, type DragEvent, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { brandFont, brandLogos, FONT_LBL, mediaOf } from '../../lib/brand.ts';
 import { kSrcS } from '../../lib/knowledge.ts';
@@ -17,6 +17,10 @@ import { toast } from '../../ui/toast.ts';
 import type { Msg } from '../Know/knowActions.ts';
 import { useKnow } from '../Know/useKnow.ts';
 import { addImage, addTextMsgs, addUnreadable, delSrc, loadDemo, pasteText, setBasic } from './sourceActions.ts';
+import { ReadTracker, SitePicker } from './ReadTracker.tsx';
+import { useWork } from '../../state/work.ts';
+import { brandScan, scan } from '../../state/website.ts';
+import { autoDiscover } from '../../state/discover.ts';
 
 type L = (en: string, ar?: string) => string;
 const say = (L: L, msgs: Msg[]) => msgs.forEach((m) => { if (m) toast(L(m.text[0], m.text[1]), m.kind); });
@@ -242,7 +246,18 @@ export function SourcesScreen() {
   const nav = useNavigate();
   const demo = useApp((s) => s.demo);
   const [adding, setAdding] = useState(false);
+  const [picker, setPicker] = useState(false);
+  const site = useWork((w) => w.site);
+  const brandBusy = useWork((w) => w.brandBusy === c?.id);
+  const tracking = useWork((w) => (!!w.rd && w.rd.cid === c?.id) || (!!w.disc && w.disc.cid === c?.id) || w.aiWait === c?.id || (!!w.aiRead && w.aiRead.cid === c?.id));
+  /* the page picker opens by itself when a website offers pages to choose (old: MODAL after scan) */
+  useEffect(() => { if (site && site.st === 'pick' && site.cid === c?.id) setPicker(true); }, [site?.url, site?.st]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!c) return null;
+  const rdDone = (next: 'know' | '') => {
+    const w = useWork.getState();
+    useWork.setState({ rd: null, ...(w.site && w.site.st === 'done' ? { site: null } : {}) });
+    if (next) nav('/' + next); else setTimeout(() => document.getElementById('ibv')?.focus(), 0);
+  };
   const F = c.findings, P = F.filter((f) => f.status === 'pending').length;
   const media = mediaOf(c);
   return (
@@ -251,13 +266,13 @@ export function SourcesScreen() {
         {demo && !!c.demo && !c.sources.length && <button className="btn" onClick={() => run(loadDemo)}>{L('Load synthetic demo materials', 'حمّل المواد التجريبية')}</button>}
         {F.length > 0 && <button className="btn pri" onClick={() => nav('/know')}>{P ? L(`Review ${P} in Company info`, `راجع ${P} في معلومات الشركة`) : L('Open Company info', 'افتح معلومات الشركة')}</button>}
       </PageHeader>
-      {(!c.sources.length || adding) && (
+      {tracking ? <ReadTracker onPick={() => setPicker(true)} onDone={rdDone} /> : (!c.sources.length || adding) && (
         <section className="ib-card" aria-labelledby="ib-h">
           <div className="row" style={{ justifyContent: 'space-between' }}>
             <h2 id="ib-h">{L('Add a source', 'أضف مصدراً')}</h2>
             {c.sources.length > 0 && <button className="btn sm ghost" onClick={() => setAdding(false)}>{L('Close', 'أغلق')}</button>}
           </div>
-          <AddSourceBox />
+          <AddSourceBox onWebsite={(url) => void scan(c.id, url)} onAdded={() => autoDiscover(c.id)} />
         </section>
       )}
       <div className="src-g">
@@ -276,9 +291,10 @@ export function SourcesScreen() {
             </details>
           )}
         </section>
-        <BrandCard />
+        <BrandCard onScan={() => void brandScan(c.id, c.website)} busy={brandBusy} />
         <ProfileForm />
       </div>
+      {picker && <SitePicker onClose={() => setPicker(false)} />}
     </>
   );
 }
