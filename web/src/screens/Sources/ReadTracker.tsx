@@ -1,5 +1,6 @@
 /* The reading tracker (old readTrack 3397) and the website page picker (old sitePick 4986). */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useDialog } from '../../ui/useDialog.ts';
 import { useNavigate } from 'react-router';
 import { pgKey, pgPath, siteGoTxt, siteHave } from '../../lib/website.ts';
 import { Icon } from '../../ui/Icon.tsx';
@@ -75,6 +76,8 @@ export function SitePicker({ onClose }: { onClose(): void }) {
   const nav = useNavigate();
   const ai = useWork((w) => w.ai);
   const x = useWork((w) => w.site) as Site | null;
+  const box = useRef<HTMLDivElement>(null);
+  useDialog(box, onClose);
   if (!x) return null;
   const close = <button className="btn" onClick={onClose}>{L('Close', 'إغلاق')}</button>;
   let body: React.ReactNode;
@@ -126,7 +129,7 @@ export function SitePicker({ onClose }: { onClose(): void }) {
   }
   return (
     <div className="ov" onClick={onClose}>
-      <div className="modal" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => { if (e.key === 'Escape') onClose(); }}>{body}</div>
+      <div className="modal" role="dialog" aria-modal="true" ref={box} onClick={(e) => e.stopPropagation()}>{body}</div>
     </div>
   );
 }

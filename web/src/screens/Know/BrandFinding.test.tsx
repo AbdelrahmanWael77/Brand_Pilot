@@ -65,3 +65,19 @@ test('the brand kit lists the colours in use and their source', () => {
   expect(within(kit).getAllByText('BrandPilot default').length).toBeGreaterThan(0);
   expect(within(kit).getByText('No logo yet.')).toBeInTheDocument();
 });
+
+test('the colour editors act when the picker closes (change), not on every drag step (input)', async () => {
+  show('/know?f=col');
+  const dlg = screen.getByRole('dialog');
+  await userEvent.click(within(dlg).getByRole('button', { name: 'Edit' }));
+  const add = within(dlg).getByLabelText('Add a colour');
+  fireEvent.input(add, { target: { value: '#010101' } });
+  fireEvent.input(add, { target: { value: '#020202' } });
+  expect(f('col').colors).toHaveLength(3);
+  fireEvent.change(add, { target: { value: '#030303' } });
+  expect(f('col').colors).toEqual(['#111111', '#222222', '#333333', '#030303']);
+  const hex = within(dlg).getByLabelText('Change colour #111111');
+  fireEvent.input(hex, { target: { value: '#abcdef' } });
+  expect(f('col').colors![0]).toBe('#111111');
+  expect((f('col').evs ?? []).some((e) => e.hex === '#ABCDEF')).toBe(false);
+});

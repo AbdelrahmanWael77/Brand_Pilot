@@ -145,3 +145,15 @@ test('Arabic labels and right-to-left layout', () => {
   expect(screen.getByRole('heading', { level: 2, name: 'من أنتم' })).toBeInTheDocument();
   expect(document.documentElement.dir).toBe('rtl');
 });
+
+test('the Review-all dialog takes focus, closes on Escape and gives focus back', async () => {
+  ready(flownest());
+  show();
+  const opener = screen.getByRole('button', { name: /^Review all \d+ pending$/ });
+  await userEvent.click(opener);
+  const dlg = screen.getByRole('dialog');
+  expect(dlg.contains(document.activeElement)).toBe(true);
+  await userEvent.keyboard('{Escape}');
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(document.activeElement).toBe(opener);
+});

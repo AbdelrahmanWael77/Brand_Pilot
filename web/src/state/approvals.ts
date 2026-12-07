@@ -58,10 +58,12 @@ export type ApprovalSyncDeps = {
 
 /** One run per company at a time; errors are swallowed (the next save tries again), as in the old page. */
 export function createApprovalSync(deps: ApprovalSyncDeps) {
-  const busy = new Set<string>();
+  const busy = new Set<string>(), again = new Set<string>();
   return async function run(id: string): Promise<void> {
     const c = deps.getCompany(id);
-    if (!c || busy.has(id)) return;
+    if (!c) return;
+    /* asked for while a run is going on: run once more afterwards, so a decision made meanwhile is sent */
+    if (busy.has(id)) { again.add(id); return; }
     busy.add(id);
     try {
       let r = await deps.listFacts(id);
@@ -76,6 +78,7 @@ export function createApprovalSync(deps: ApprovalSyncDeps) {
       /* the next save tries again */
     } finally {
       busy.delete(id);
+      if (again.delete(id)) await run(id);
     }
   };
 }

@@ -90,3 +90,34 @@ test('a decision refused as no_evidence keeps the fact pending on the server and
   expect(useApp.getState().companies.a.findings[0].dec).toBe('a');
   expect(useApp.getState().facts.a.map.f1.status).toBe('pending');
 });
+
+test('a sync asked for while one is running runs again afterwards, so a later decision is not left unsent', async () => {
+  vi.useRealTimers();
+  const facts = [{ id: 'x', status: 'pending' }, { id: 'y', status: 'pending' }];
+  const c = normalizeCompany({ id: 'c1', findings: [{ id: 'x', type: 'fact', status: 'approved', dec: 'a' }, { id: 'y', type: 'fact', status: 'pending' }] });
+  let release!: () => void;
+  const sent: string[][] = [];
+  const send = vi.fn(async (_id: string, ds: { id: string }[]) => {
+    sent.push(ds.map((d) => d.id));
+    if (sent.length === 1) await new Promise<void>((r) => { release = r; });
+    return { results: ds.map((d) => ({ id: d.id, fact: {} as ServerFact })) };
+  });
+  const run = createApprovalSync({
+    listFacts: async () => ({ facts, tracked: true }),
+    sendDecisions: send,
+    getCompany: () => c,
+    clearDecs: (_id, ids) => c.findings.forEach((f) => { if (ids.includes(f.id)) delete f.dec; }),
+    setEntry: () => {},
+  });
+  const first = run('c1');
+  await new Promise((r) => setTimeout(r, 0));
+  expect(send).toHaveBeenCalledOnce();
+  /* the person confirms y while x's decision is being sent; that save's sync finds the run busy */
+  c.findings[1].status = 'approved';
+  c.findings[1].dec = 'a';
+  await run('c1');
+  release();
+  await first;
+  await new Promise((r) => setTimeout(r, 0));
+  expect(sent).toEqual([['x'], ['y']]);
+});

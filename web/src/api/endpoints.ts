@@ -46,7 +46,8 @@ export const getConfig = () => api<{ demo?: boolean }>('GET', '/api/config');
 export type PostResult<T> = { r: T; code?: undefined; wait?: undefined } | { r?: undefined; code: string; wait: number };
 async function sitePost<T>(id: string, path: string, url: string): Promise<PostResult<T>> {
   try {
-    const res = await fetch(`/api/companies/${encodeURIComponent(id)}${path}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ url }), signal: timeoutSignal() });
+    /* reading a page (and the AI choosing pages) or a brand scan can take well over 30 s: up to 120 s */
+    const res = await fetch(`/api/companies/${encodeURIComponent(id)}${path}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ url }), signal: timeoutSignal(120000) });
     const j = await res.json().catch(() => ({}));
     return res.ok ? { r: j as T } : { code: (j && j.error) || 'fetch_failed', wait: +(res.headers.get('retry-after') || 0) || 0 };
   } catch {
@@ -63,4 +64,5 @@ export const websiteBrand = (id: string, url: string) => sitePost<BrandReply>(id
 export const aiStatus = () => api<{ configured?: boolean; [k: string]: unknown }>('GET', '/api/ai/status');
 export type ExtractReply = { facts?: { cat: string; text: string; ev: string; risk?: boolean }[]; dropped?: { evidence?: number }; truncated?: boolean; model?: string };
 export const extractFacts = (id: string, body: { title: string; kind: string; text: string; lang: 'en' | 'ar' }) =>
-  api<ExtractReply>('POST', `/api/companies/${encodeURIComponent(id)}/sources/extract`, body);
+  /* the server's AI call may take up to 120 s with retries: wait up to 150 s */
+  api<ExtractReply>('POST', `/api/companies/${encodeURIComponent(id)}/sources/extract`, body, { timeoutMs: 150000 });

@@ -16,7 +16,7 @@ export class ApiError extends Error {
 
 /** No request waits forever: a hung server ends as a network error (the start-up Retry screen, a save retry). */
 export const REQUEST_TIMEOUT_MS = 30000;
-export const timeoutSignal = () => AbortSignal.timeout(REQUEST_TIMEOUT_MS);
+export const timeoutSignal = (ms = REQUEST_TIMEOUT_MS) => AbortSignal.timeout(ms);
 
 let onUnauthorized: () => void = () => {};
 /** What happens when the session is gone (any 401): set by the app to show the sign-in screen. */
@@ -37,13 +37,13 @@ export async function toError(r: Response): Promise<ApiError> {
 }
 
 /** JSON API call. A string body is sent as-is (already JSON); anything else is serialised. */
-export async function api<T>(method: Method, url: string, body?: unknown, opts: { keepalive?: boolean } = {}): Promise<T> {
+export async function api<T>(method: Method, url: string, body?: unknown, opts: { keepalive?: boolean; timeoutMs?: number } = {}): Promise<T> {
   const r = await fetch(url, {
     method,
     headers: body !== undefined ? { 'content-type': 'application/json' } : {},
     body: body === undefined ? undefined : typeof body === 'string' ? body : JSON.stringify(body),
     keepalive: !!opts.keepalive,
-    signal: timeoutSignal(),
+    signal: timeoutSignal(opts.timeoutMs),
   });
   if (r.status === 401) {
     onUnauthorized();

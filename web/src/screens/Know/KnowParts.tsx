@@ -1,5 +1,6 @@
 /* Company info parts, ported from public/index.html: kSum 3516, kNeeds 3509, kToc 3519, kBar 3520, kDialog 3463. */
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
+import { useDialog } from '../../ui/useDialog.ts';
 import { REQ } from '../../../../shared/categories.ts';
 import { brandOk } from '../../lib/brand.ts';
 import { catName, kScope, kStat, knowledgeExport, reqQ, supF } from '../../lib/knowledge.ts';
@@ -182,6 +183,8 @@ export function KnowBulkBar({ picked, onGo }: { picked: string[]; onGo(v: 'ok' |
 export function BulkDialog({ cat, onGo, onClose }: { cat: string; onGo(mode: 'all' | 'plain'): void; onClose(): void }) {
   const { L, c } = useKnow();
   const s = kScope(c, cat || undefined);
+  const box = useRef<HTMLDivElement>(null);
+  useDialog(box, onClose);
   const skip = [
     s.skippedUnknown ? L(`${s.skippedUnknown} open question(s) need your answer`, `${s.skippedUnknown} سؤال مفتوح يحتاج إجابتك`) : '',
     s.skippedConflict ? L(`${s.skippedConflict} item(s) in a conflict need your choice`, `${s.skippedConflict} عنصر في تعارض يحتاج اختيارك`) : '',
@@ -189,7 +192,7 @@ export function BulkDialog({ cat, onGo, onClose }: { cat: string; onGo(mode: 'al
   const close = <button className="btn" onClick={onClose}>{L('Cancel', 'إلغاء')}</button>;
   return (
     <div className="ov" onClick={onClose}>
-      <div className="modal" role="dialog" aria-modal="true" aria-labelledby="kdlg-h" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => { if (e.key === 'Escape') onClose(); }}>
+      <div className="modal" role="dialog" aria-modal="true" aria-labelledby="kdlg-h" ref={box} onClick={(e) => e.stopPropagation()}>
         {!s.ready.length ? <>
           <h2 id="kdlg-h">{L('Nothing to approve', 'لا شيء للاعتماد')}</h2>
           <div className="row" style={{ marginTop: 12 }}>{close}</div>

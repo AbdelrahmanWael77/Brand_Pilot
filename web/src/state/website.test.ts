@@ -109,3 +109,22 @@ test('a blocked or invalid address shows the old error text', async () => {
   expect(useWork.getState().rd).toBeNull();
   expect(co().sources).toHaveLength(0);
 });
+
+test('a scan for a company that is no longer open runs its brand scan and fact finding at once (no stranded picker)', async () => {
+  ep.websitePages.mockResolvedValue({ r: { url: 'https://nile.example/', title: 'Home', text: 'Home text here', links: [{ url: 'https://nile.example/a', label: 'A' }], chosen: [] } });
+  const run = W.scan('a', 'https://nile.example');
+  useApp.getState().setActive('b');
+  await run;
+  expect(useWork.getState().site).toBeNull();
+  expect(ep.websiteBrand).toHaveBeenCalledOnce();
+});
+
+test('a logo that could not be measured keeps lum null (never "measuring…")', async () => {
+  const LP = await import('../lib/logoPrep.ts');
+  (LP.logoPrep as unknown as { mockResolvedValueOnce(v: unknown): void }).mockResolvedValueOnce({ png: 'data:image/png;base64,iVBORw0KGgo=', meas: { lum: null, tone: null, box: false } });
+  ep.websiteBrand.mockResolvedValue({ r: { url: 'https://nile.example/', colors: [], fonts: [], logos: [{ dataUrl: 'data:image/png;base64,iVBORw0KGgo=', url: 'https://nile.example/l.png', from: 'img' }], notes: [] } });
+  await W.brandScan('a', 'https://nile.example');
+  const f = co().findings.find((x) => x.brandKind === 'logo')!;
+  expect(f.lum).toBeNull();
+  expect(co().media.find((m) => m.id === f.logo)!.lum).toBeNull();
+});

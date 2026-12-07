@@ -48,7 +48,8 @@ export async function scan(cid: string, url: string): Promise<void> {
     .slice(0, 80).map((l) => ({ url: l.url, label: String(l.label || '') }));
   const sel = (Array.isArray(r.chosen) ? r.chosen : []).filter((x) => seen.has(x) && !have.has(pgKey(x)));
   if (!added && !known) toast(L('The first page returned no readable text — it may be built by scripts.', 'لم تُرجع الصفحة الأولى نصاً مقروءاً — ربما تُبنى بالسكربتات.'), 'err');
-  if (links.length) {
+  /* the page picker only for the company that is open (old: C()===c); otherwise its follow-ups run now */
+  if (links.length && useApp.getState().active === cid) {
     useWork.setState({ site: { cid, st: 'pick', url: r.url, links, sel, sug: [...sel], by: r.chosenBy === 'ai' ? 'ai' : 'rules', brand: r.url, i: 0, n: 0, ok: 0, dup: 0, fail: [], left: 0, limit: false, cur: '', until: 0 } });
   } else if (added) toast(L('Website page read and added as a source. No links to other pages of the site were found on it.', 'تمت قراءة صفحة الموقع وإضافتها كمصدر. لم توجد فيها روابط لصفحات أخرى من الموقع.'), 'ok');
   else if (known) toast(L('This page is already one of your sources, and no links to other pages were found on it.', 'هذه الصفحة موجودة بالفعل ضمن مصادرك، ولم توجد فيها روابط لصفحات أخرى.'));
@@ -125,7 +126,7 @@ export async function brandScan(cid: string, url: string): Promise<void> {
     for (const x of src) {
       try {
         const p = await logoPrep(String(x.dataUrl));
-        logosPng.push({ ...x, key: hsh(String(x.dataUrl)), png: p.png, meas: { lum: p.meas.lum ?? undefined, tone: p.meas.tone ?? undefined, box: p.meas.box } } as LogoPng);
+        logosPng.push({ ...x, key: hsh(String(x.dataUrl)), png: p.png, meas: p.meas } as LogoPng);
       } catch (e) {
         const w = logoWhy(e);
         bad.push(L('A logo version could not be converted to PNG, so it was not proposed: ', 'تعذّر تحويل نسخة من الشعار إلى PNG، لذلك لم تُقترح: ') + L(w[0], w[1]));

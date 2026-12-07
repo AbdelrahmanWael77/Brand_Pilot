@@ -6,6 +6,7 @@ import { logoPrep, logoWhy, readDataUrl } from '../../lib/logoPrep.ts';
 import type { Finding } from '../../state/company.ts';
 import { askBox } from '../../ui/ask.tsx';
 import { Icon } from '../../ui/Icon.tsx';
+import { ColorInput } from '../../ui/ColorInput.tsx';
 import { toast } from '../../ui/toast.ts';
 import { logoLine, kSrc } from './KnowSection.tsx';
 import { brandAddCol, brandDrop, brandFontSave, brandHex, brandLogoSet, brandUp, brandUse, logoDel, logoUse } from './knowActions.ts';
@@ -83,7 +84,7 @@ export function BrandFinding({ f, edit }: { f: Finding; edit: boolean }) {
   const rl = [L('Primary', 'أساسي'), L('Secondary', 'ثانوي'), L('Accent', 'مميز')];
   const ev = (h?: string) => ((f.evs || []).find((e) => e.hex === h) || { from: '' }).from;
   const sw = (h: string | undefined, k: number | 'ink' | 'surface') => edit
-    ? <input type="color" value={String(h || '#888888').toLowerCase()} onChange={(e) => run((x) => brandHex(x, f.id, k, e.target.value))} aria-label={L('Change colour', 'غيّر اللون') + ' ' + (h || '')} style={{ width: 34, height: 30, padding: 1 }} />
+    ? <ColorInput value={String(h || '#888888').toLowerCase()} onCommit={(v) => run((x) => brandHex(x, f.id, k, v))} label={L('Change colour', 'غيّر اللون') + ' ' + (h || '')} style={{ width: 34, height: 30, padding: 1 }} />
     : <span className="sw" style={{ background: h }} title={h}></span>;
   return <>
     {line}
@@ -105,7 +106,7 @@ export function BrandFinding({ f, edit }: { f: Finding; edit: boolean }) {
       ))}
     </ul>
     {edit ? <>
-      <p className="small"><label>{L('Add a colour', 'أضف لوناً')} <input type="color" defaultValue="#888888" onChange={(e) => run((x) => brandAddCol(x, f.id, e.target.value))} style={{ width: 34, height: 30, padding: 1, verticalAlign: 'middle' }} /></label></p>
+      <p className="small"><label>{L('Add a colour', 'أضف لوناً')} <ColorInput value="#888888" onCommit={(v) => run((x) => brandAddCol(x, f.id, v))} style={{ width: 34, height: 30, padding: 1, verticalAlign: 'middle' }} /></label></p>
       <p className="small muted">{L('Changes are saved as you make them. If this card is the one in use, new campaigns follow it; existing campaigns keep their look.', 'تُحفظ التغييرات فور إجرائها. إن كانت هذه البطاقة هي المستخدمة فستتبعها الحملات الجديدة؛ وتحتفظ الحملات الحالية بمظهرها.')}</p>
     </> : pend ? <p className="small muted">{L('The first colour is the primary one. Move colours up or remove the ones you do not want before approving.', 'أول لون هو اللون الأساسي. انقل الألوان لأعلى أو احذف ما لا تريده قبل الاعتماد.')}</p> : null}
     {use}

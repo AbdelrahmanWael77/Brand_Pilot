@@ -37,15 +37,15 @@ export type Finding = {
   share?: boolean;
   hint?: string | null;
   recoloured?: boolean;
-  lum?: number;
-  tone?: string;
+  lum?: number | null;
+  tone?: string | null;
   box?: boolean;
   [k: string]: unknown;
 };
 
 export type Source = { id: string; title?: string; kind?: string; text?: string | null; date?: string; demo?: boolean; cut?: boolean; url?: string; an?: number; aiAt?: number; [k: string]: unknown };
-export type Media = { id: string; name?: string; data?: string; logo?: boolean; lib?: boolean; lum?: number; tone?: string; box?: boolean; [k: string]: unknown };
-export type Logo = { id: string; use: 'auto' | 'light' | 'dark'; from?: string | null; lum?: number; tone?: string; box?: boolean };
+export type Media = { id: string; name?: string; data?: string; logo?: boolean; lib?: boolean; lum?: number | null; tone?: string | null; box?: boolean; [k: string]: unknown };
+export type Logo = { id: string; use: 'auto' | 'light' | 'dark'; from?: string | null; lum?: number | null; tone?: string | null; box?: boolean };
 export type Brand = { colors: string[]; font?: string; logo?: string | null; logos?: Logo[]; from?: { colors?: string; font?: string; logo?: string | null }; [k: string]: unknown };
 
 export interface Company {

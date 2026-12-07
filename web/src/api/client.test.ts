@@ -65,3 +65,29 @@ test('getMe carries a timeout signal too', async () => {
   await getMe();
   expect(f.mock.calls[0][1]!.signal).toBeInstanceOf(AbortSignal);
 });
+
+/* ---- Plan 2 review fixes ---- */
+test('a caller can give a longer timeout (AI and website reading take longer than 30 s)', async () => {
+  vi.stubGlobal('fetch', reply(200, { ok: true }));
+  const spy = vi.spyOn(AbortSignal, 'timeout');
+  await api('POST', '/api/x', {}, { timeoutMs: 150000 });
+  expect(spy).toHaveBeenLastCalledWith(150000);
+  await api('GET', '/api/y');
+  expect(spy).toHaveBeenLastCalledWith(30000);
+  spy.mockRestore();
+});
+
+test('AI extraction waits up to 150 s and website reading up to 120 s', async () => {
+  vi.stubGlobal('fetch', reply(200, { facts: [] }));
+  const spy = vi.spyOn(AbortSignal, 'timeout');
+  const E = await import('./endpoints.ts');
+  await E.extractFacts('c1', { title: 't', kind: 'document', text: 'x', lang: 'en' });
+  expect(spy).toHaveBeenLastCalledWith(150000);
+  await E.websitePages('c1', 'https://x.example');
+  expect(spy).toHaveBeenLastCalledWith(120000);
+  await E.fetchUrl('c1', 'https://x.example');
+  expect(spy).toHaveBeenLastCalledWith(120000);
+  await E.websiteBrand('c1', 'https://x.example');
+  expect(spy).toHaveBeenLastCalledWith(120000);
+  spy.mockRestore();
+});

@@ -112,7 +112,8 @@ export function bTouch(c: Company, f: Finding, hex?: string): void {
   if (f.status === 'approved' && bInUse(c, f)) { applyBrand(c, f); c.kdirty = true; }
 }
 
-export type LogoPng = { key: string; png: string; url?: string; from?: string; hint?: string | null; recoloured?: boolean; meas?: { lum?: number; tone?: string; box?: boolean } };
+/** meas: lum / tone null = could not be measured (drawn in a white box); undefined = not measured yet. */
+export type LogoPng = { key: string; png: string; url?: string; from?: string; hint?: string | null; recoloured?: boolean; meas?: { lum?: number | null; tone?: string | null; box?: boolean } };
 export type WebsiteBrandResult = {
   url?: string;
   colors?: { hex: string; uses?: number; from?: string }[];
