@@ -1,3 +1,5 @@
+> 2026-12-07: 70 DONE (committed, branch refactor/react-foundation) — Refactor Plan 1 (foundation): React app in web/ at /app with sign-in, company switcher, Arabic/RTL and saving; shared/compare.ts used by the server; old page frozen. npm test 371 + 63 + tsc clean; npm run test:e2e 1/1. Next: write and run Plan 2 — Knowledge screens (spec §5.6 step 2), starting with the onboarding screen (onboard, know); bring the old migrations brandLogos / deEntCo with them. Read docs/superpowers/specs/2026-12-07-react-refactor-design.md first.
+
 > 2026-11-19: 69 DONE (not committed) — Studio header: title switcher no longer inherits the global dashed details border/margin (it sat below the breadcrumb); New / Edit answers / ⋯ all 38px and centred; meta line flush with the breadcrumb. Company knowledge: topic cards cannot grow past their column (.ks single minmax(0,1fr) track; long theme badges wrap) — fixes Content themes spilling under Restrictions. Next: owner reviews; commit. npm test 355/355.
 
 > 2026-11-18: 58–68 committed (0b76490) and pushed on redesign/new-product-identity (owner: "make push"). Next: owner reviews; phone-width check of the redesigned screens.

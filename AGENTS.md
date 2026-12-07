@@ -41,5 +41,6 @@ Use the supplied `BrandPilot.html` prototype as a reference for existing screens
 A task is complete only after its minimal acceptance test **and** both handoff files are updated. The next agent must be able to resume without the previous agent's context.
 
 ## Reference material (read only when a task needs it)
+- Frontend work happens in `web/` (React, design: `docs/superpowers/specs/2026-12-07-react-refactor-design.md`); `public/index.html` is frozen until switch-over: bug fixes only, made in both.
 - `docs/handoff-pack/` — original handoff pack zip + pristine extract. Do not edit; the live copies are the root files.
 - `BrandPilot.html` — untouched prototype (reference). The live frontend is its working copy `public/index.html`.

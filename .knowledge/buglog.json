@@ -123,6 +123,21 @@
         "loading",
         "ux"
       ]
+    },
+    {
+      "id": "test-fetch-bad-port",
+      "timestamp": "2026-12-07",
+      "error_message": "TypeError: fetch failed — [cause]: Error: bad port",
+      "file": "test/director.test.js, test/extract.test.js (any test with createApp().listen(0) + fetch)",
+      "root_cause": "On this machine the Windows TCP dynamic port range starts at 1024 (netsh int ipv4 show dynamicport tcp), so listen(0) can be given a port on undici's blocked list (e.g. 1719, 2049, 5060, 6000, 6665-6669, 10080); Node fetch then refuses it. Random, so a whole file fails at once (its before() hook registers via fetch).",
+      "fix": "Not fixed: re-run. A real fix would retry listen(0) until the port is not on the fetch bad-port list, in a shared test helper.",
+      "tags": [
+        "tests",
+        "flaky",
+        "windows",
+        "fetch",
+        "ports"
+      ]
     }
   ]
 }

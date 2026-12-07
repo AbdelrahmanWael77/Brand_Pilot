@@ -1,5 +1,27 @@
 # BrandPilot — Live Implementation Status
 
+**70 — Refactor Plan 1: foundation (2026-12-07, branch `refactor/react-foundation`). Committed.** Design: `docs/superpowers/specs/2026-12-07-react-refactor-design.md`; plan: `docs/superpowers/plans/2026-12-07-refactor-foundation.md`. New React + Vite + TypeScript app in `web/` (served by Express at `/app` from `web/dist`; dev: `npm run dev` → API :3000 + Vite :5173/app/). Sign-in/register, company switcher, new company, English/Arabic + RTL, debounced whole-blob saving (same PUT body as the old page), "not moved yet" card for every other screen. `shared/compare.ts` is used by the server (`server/channels.js`, no more vm) and tested against `public/compare.js`. **The old page `public/index.html` is frozen** (bug fixes only, made in both). DB stays SQLite. Tests: `npm test` = `node --test` 371/371 + Vitest 63/63 + `tsc` (root and web) clean; `npm run test:e2e` (Playwright, uses the machine's Edge; `PW_CHROMIUM=1` for Playwright's Chromium) 1/1. Known flake (pre-existing): on this machine Windows dynamic ports start at 1024, so a test server on `listen(0)` can land on a port `fetch` refuses ("bad port") — re-run.
+
+### Refactor parity (spec §5.6) — one row per screen
+
+| Screen (view) | Status | EN | AR | 1280 | 375 | e2e | Owner batch |
+|---|---|---|---|---|---|---|---|
+| Shell, sign-in, register, company switch | moved | ✓ | ✓ | – | – | ✓ | 1 |
+| dash (Home) | not moved | | | | | | 2 |
+| onboard | not moved | | | | | | 1 |
+| know | not moved | | | | | | 1 |
+| integ | not moved | | | | | | 1 |
+| audit | not moved | | | | | | 2 |
+| growth | not moved | | | | | | 2 |
+| director | not moved | | | | | | 2 |
+| series | not moved | | | | | | 3 |
+| studio | not moved | | | | | | 3 |
+| qa | not moved | | | | | | 3 |
+| export | not moved | | | | | | 3 |
+| analytics | not moved | | | | | | 2 |
+| auto | not moved | | | | | | 3 |
+| trust (Settings) | not moved | | | | | | 3 |
+
 **Numbering note (merge 2026-11-18):** two sessions worked on this branch in parallel and both used task numbers 34–39. Set A (pushed first): 34 Read-all warning, 35 bigger logo compass, 36 full campaign first, 37 suggest the whole brief from the name, 38 Performance redesign, 39 colour boxes aligned. Set B (merged after it): 34 AI suggestions card in Studio Words, 35 ANTHROPIC_MODEL + OpenAI out of Settings, 36 series Words redesign, 37 View post preview, 38 What works removed + avatar logo, 39 preview actions on top, 40 series parts, 40b part-number fixes, .env.example removed. Name the set when referring to one of these numbers; continue new work at 41.
 
 **68 — AI scene tile: no loading / no new image (2026-11-18, owner: "when I click AI scene it does not show any loading that it creates an image"). NOT committed.** public/index.html sceneTile. Cause: the Look-tab tile only generates when the post has no scene picture; with one it ran scenePick (re-apply), and when that picture was already applied the click changed nothing; progress was only drawn in the Picture tab. Now: no picture → aiScene (generate 3); picture not applied → scenePick; already applied → new A.sceneMore (switch to the Picture tab, scroll to the AI scene options, focus "3 more options"). The tile shows a spinner overlay "Creating n / 3…" (.mkd-busy) whenever SRV.imgBusy is this post, even when it already has a picture, and a hint line (.mkd-hint): "3 options · ~30 s" / "Tap to use" / "In use · tap for new options" / "about 30 seconds". Logged in .knowledge/buglog.json. Checked in Chrome on a DB copy (no real generation — busy state simulated): applied tile → sceneMore → Picture tab with .scn and "3 more options" focused; busy → overlay "Creating 1 / 3…", tile disabled; no page errors. npm test 620/620.
