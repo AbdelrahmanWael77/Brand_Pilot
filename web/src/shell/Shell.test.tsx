@@ -18,47 +18,74 @@ const initial = useApp.getState();
 beforeEach(() => useApp.setState(initial, true));
 afterEach(() => vi.unstubAllGlobals());
 
-test('sidebar lists Home, 9 steps in 4 groups, and Settings', () => {
+test('main menu: Home, Ask, four groups; then Data and Settings', () => {
   ready();
   show();
-  const nav = screen.getByRole('navigation', { name: 'Your path' });
-  expect(within(nav).getAllByRole('button')).toHaveLength(10);
-  expect(nav.querySelectorAll('.gs-h')).toHaveLength(4);
-  expect(within(nav).getByRole('button', { name: 'Home' })).toBeInTheDocument();
-  expect(within(nav).getByRole('button', { name: 'Step 9: Improvement' })).toBeInTheDocument();
+  const nav = screen.getByRole('navigation', { name: 'Main menu' });
+  const tops = within(nav).getAllByRole('button').map((b) => b.textContent?.trim());
+  expect(tops).toEqual(['Home', 'Ask', 'Next steps', 'Content', 'Performance', 'Company']);
+  expect(screen.getByRole('button', { name: 'Data' })).toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'Settings' })).toBeInTheDocument();
 });
 
-test('the current route is marked aria-current=page, and a step covers all its views', () => {
+test('the group holding the current screen is open and its item is marked current', () => {
   ready();
-  show('/onboard');
-  expect(screen.getByRole('button', { name: 'Step 1: Your company' })).toHaveAttribute('aria-current', 'page');
-  expect(screen.getByRole('button', { name: 'Home' })).not.toHaveAttribute('aria-current');
+  show('/track');
+  expect(screen.getByRole('button', { name: 'Next steps' })).toHaveAttribute('aria-expanded', 'true');
+  expect(screen.getByRole('button', { name: 'Track record' })).toHaveAttribute('aria-current', 'page');
+  expect(screen.getByRole('button', { name: 'Content' })).toHaveAttribute('aria-expanded', 'false');
+  expect(screen.queryByRole('button', { name: 'Campaigns' })).toBeNull();
 });
 
-test('a step opens its last view', async () => {
+test('a closed group opens on click and its item opens the screen', async () => {
   ready();
   show('/');
-  await userEvent.click(screen.getByRole('button', { name: 'Step 7: Review & publish' }));
-  expect(screen.getByRole('button', { name: 'Step 7: Review & publish' })).toHaveAttribute('aria-current', 'page');
-  expect(screen.getByTestId('not-moved')).toHaveAttribute('data-view', 'export');
+  await userEvent.click(screen.getByRole('button', { name: 'Performance' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Reports' }));
+  expect(screen.getByTestId('not-moved')).toHaveAttribute('data-view', 'reports');
+  expect(screen.getByRole('button', { name: 'Reports' })).toHaveAttribute('aria-current', 'page');
 });
 
-test('choosing another company calls setActive; an unnamed company shows Untitled', async () => {
+test('Campaigns stays marked on Brand QA and Export', () => {
+  ready();
+  show('/export');
+  expect(screen.getByRole('button', { name: 'Campaigns' })).toHaveAttribute('aria-current', 'page');
+});
+
+test('the header shows the section name and switches the language', async () => {
+  const setLang = vi.fn();
+  ready({ setLang });
+  show('/growth');
+  expect(screen.getByRole('banner')).toHaveTextContent('Performance');
+  await userEvent.click(within(screen.getByRole('banner')).getByRole('button', { name: 'العربية' }));
+  expect(setLang).toHaveBeenCalledWith('ar');
+});
+
+test('the account menu switches company (current one shown), and an unnamed company shows Untitled', async () => {
   const setActive = vi.fn();
   ready({ setActive });
   show();
-  const sel = screen.getByLabelText('Company');
-  expect(within(sel).getByRole('option', { name: 'Untitled' })).toBeInTheDocument();
-  await userEvent.selectOptions(sel, 'b');
+  const acct = screen.getByLabelText('Account and company');
+  expect(acct).toHaveTextContent('Nile Bakery');
+  await userEvent.click(acct);
+  expect(screen.getByText('Switch company')).toBeInTheDocument();
+  await userEvent.click(screen.getByRole('menuitem', { name: 'Untitled' }));
   expect(setActive).toHaveBeenCalledWith('b');
 });
 
-test('new company button calls newCompany', async () => {
+test('with one company the account menu has no switch list', async () => {
+  ready({ companies: { a: co('a', 'Nile Bakery') }, order: ['a'] });
+  show();
+  await userEvent.click(screen.getByLabelText('Account and company'));
+  expect(screen.queryByText('Switch company')).toBeNull();
+});
+
+test('New company in the account menu calls newCompany', async () => {
   const newCompany = vi.fn(async () => {});
   ready({ newCompany });
   show();
-  await userEvent.click(screen.getByRole('button', { name: 'New company' }));
+  await userEvent.click(screen.getByLabelText('Account and company'));
+  await userEvent.click(screen.getByRole('menuitem', { name: 'New company' }));
   expect(newCompany).toHaveBeenCalledOnce();
 });
 
@@ -66,7 +93,7 @@ test('Arabic labels when lang is ar', () => {
   ready({ lang: 'ar' });
   show();
   expect(screen.getByRole('button', { name: 'الرئيسية' })).toBeInTheDocument();
-  expect(screen.getByRole('button', { name: 'الخطوة 1: شركتك' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'الخطوات التالية' })).toBeInTheDocument();
   expect(screen.getByTestId('not-moved')).toHaveTextContent('تنتقل هذه الشاشة إلى التطبيق الجديد في خطوة لاحقة.');
 });
 
@@ -125,7 +152,8 @@ test('sign out calls signOut', async () => {
   const signOut = vi.fn(async () => {});
   ready({ signOut });
   show();
-  await userEvent.click(screen.getByRole('button', { name: 'Sign out' }));
+  await userEvent.click(screen.getByLabelText('Account and company'));
+  await userEvent.click(screen.getByRole('menuitem', { name: 'Sign out' }));
   expect(signOut).toHaveBeenCalledOnce();
 });
 

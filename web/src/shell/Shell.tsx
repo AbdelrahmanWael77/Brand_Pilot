@@ -3,92 +3,96 @@ import { Outlet, useLocation, useNavigate } from 'react-router';
 import { useApp } from '../state/store.ts';
 import { useL } from '../i18n/useL.ts';
 import { Icon } from '../ui/Icon.tsx';
-import { NAV_GROUPS, NAV_STEPS, isView, stepView, type View } from './nav.ts';
+import { NAV, NAV_FOOT, isView, navOf, navViews, type NavItem, type View } from './nav.ts';
 
-/** Sidebar + top bar + the current screen. Markup and classes follow the old page (sideHTML / wtopHTML). */
+/** Sidebar + top bar + the current screen. Markup and classes follow the old page (sideHTML / wtopHTML, newDesign P7). */
 export function Shell() {
   const L = useL();
   const s = useApp();
   const nav = useNavigate();
   const loc = useLocation();
   const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState<string | null>(null);
   const seg = loc.pathname.split('/')[1];
   const v: View = isView(seg) ? seg : 'dash';
   const go = (to: View) => { setOpen(false); nav(to === 'dash' ? '/' : '/' + to); };
   const cur = (on: boolean) => (on ? ({ 'aria-current': 'page' } as const) : {});
-  const step = NAV_STEPS.find((x) => x.views.includes(v));
-  const title = v === 'dash' ? L('Home', 'الرئيسية') : v === 'trust' ? L('Settings', 'الإعدادات') : step ? L(step.en, step.ar) : '';
+  const section = navOf(v);
   const save = { idle: '', saving: L('Saving…', 'جارٍ الحفظ…'), saved: L('Saved', 'تم الحفظ'), error: L("Couldn't save", 'تعذّر الحفظ') }[s.saveStatus];
+  const company = s.companies[s.active];
+  const coName = company?.name || L('Untitled', 'بدون اسم');
+  const initial = ((company?.name || s.user?.email || '?').trim().charAt(0) || '?').toUpperCase();
+
+  const item = (g: NavItem) => {
+    const on = navViews(g).includes(v);
+    if (g.view) {
+      const view = g.view;
+      return (
+        <li key={g.key}>
+          <button className={'gs-i' + (on ? ' on' : '')} {...cur(on)} onClick={() => go(view)}>
+            <Icon name={g.icon} size={20} /><span>{L(g.en, g.ar)}</span>
+          </button>
+        </li>
+      );
+    }
+    const isOpen = on || expanded === g.key;
+    const id = 'gs-sub-' + g.key;
+    return (
+      <li key={g.key} className={'gs-g' + (on ? ' act' : '')}>
+        <button className="gs-i gs-gh" aria-expanded={isOpen} aria-controls={id} onClick={() => setExpanded(expanded === g.key ? null : g.key)}>
+          <Icon name={g.icon} size={20} /><span>{L(g.en, g.ar)}</span>
+          <i className="gs-chev" aria-hidden="true"><Icon name="chev" size={16} /></i>
+        </button>
+        <ul className="gs-sub" id={id} hidden={!isOpen}>
+          {(g.sub || []).map(([sv, en, ar]) => {
+            const so = sv === v || (sv === 'studio' && (v === 'qa' || v === 'export'));
+            return (
+              <li key={sv}>
+                <button className={'gs-s' + (so ? ' on' : '')} {...cur(so)} onClick={() => go(sv)}>{L(en, ar)}</button>
+              </li>
+            );
+          })}
+        </ul>
+      </li>
+    );
+  };
 
   return (
     <div className={'app g' + (open ? ' nav-on' : '')}>
-      <aside className={'gside' + (open ? ' open' : '')} id="gside" aria-label={L('BrandPilot menu', 'قائمة BrandPilot')}>
+      <aside className={'gside g7' + (open ? ' open' : '')} id="gside" aria-label={L('BrandPilot menu', 'قائمة BrandPilot')}>
         <div className="gs-top">
           <div className="logo"><i><Icon name="logo" size={20} /></i><span>BrandPilot</span></div>
           <button className="btn sm ghost gs-x" aria-label={L('Close menu', 'أغلق القائمة')} onClick={() => setOpen(false)}><Icon name="x" size={20} /></button>
         </div>
-        <div className="gs-co">
-          <label className="gs-l" htmlFor="coSel">{L('Company', 'الشركة')}</label>
-          <div className="cosel">
-            <select id="coSel" value={s.active} onChange={(e) => s.setActive(e.target.value)}>
-              {s.order.map((id) => (
-                <option key={id} value={id}>{s.companies[id]?.name || L('Untitled', 'بدون اسم')}</option>
-              ))}
-            </select>
-            <button className="btn sm ghost" aria-label={L('New company', 'شركة جديدة')} title={L('New company', 'شركة جديدة')} onClick={() => void s.newCompany()}>
-              <Icon name="plus" size={16} />
-            </button>
-          </div>
-        </div>
-        <nav className="gs-nav" aria-label={L('Your path', 'مسارك')}>
-          <ul>
-            <li>
-              <button className={'gs-i' + (v === 'dash' ? ' on' : '')} {...cur(v === 'dash')} onClick={() => go('dash')}>
-                <Icon name="dash" size={19} /><span>{L('Home', 'الرئيسية')}</span>
-              </button>
-            </li>
-          </ul>
-          {NAV_GROUPS.map((g, gi) => (
-            <div key={gi}>
-              <div className="gs-h" aria-hidden="true">{L(g[0], g[1])}</div>
-              <ul>
-                {NAV_STEPS.filter((x) => x.group === gi).map((x) => {
-                  const on = x.views.includes(v);
-                  const n = NAV_STEPS.indexOf(x) + 1;
-                  return (
-                    <li key={x.key}>
-                      <button className={'gs-i gs-st' + (on ? ' on' : '')} {...cur(on)} aria-label={L(`Step ${n}: ${x.en}`, `الخطوة ${n}: ${x.ar}`)} onClick={() => go(stepView(x))}>
-                        <Icon name={x.icon} size={19} /><span>{L(x.en, x.ar)}</span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
+        <nav className="gs-nav" aria-label={L('Main menu', 'القائمة الرئيسية')}>
+          <ul>{NAV.map(item)}</ul>
         </nav>
         <div className="gs-foot">
-          <ul>
-            <li>
-              <button className={'gs-i' + (v === 'trust' ? ' on' : '')} {...cur(v === 'trust')} onClick={() => go('trust')}>
-                <Icon name="trust" size={19} /><span>{L('Settings', 'الإعدادات')}</span>
-              </button>
-            </li>
-            <li>
-              <button className="gs-i gs-lang" onClick={() => s.setLang(s.lang === 'ar' ? 'en' : 'ar')}>
-                <Icon name="lang" size={19} /><span lang={s.lang === 'ar' ? 'en' : 'ar'}>{s.lang === 'ar' ? 'English' : 'العربية'}</span>
-              </button>
-            </li>
-          </ul>
+          <ul>{NAV_FOOT.map(item)}</ul>
           <p className="small muted" role="status">{save}</p>
           {s.user && (
-            <details className="acct gs-acct">
-              <summary aria-label={`${L('Account', 'الحساب')}: ${s.user.email}`}>
-                <span className="av" aria-hidden="true">{s.user.email.charAt(0)}</span>
-                <span className="em" dir="ltr">{s.user.email}</span>
+            <details className="acct gs-acct gs-card">
+              <summary aria-label={L('Account and company', 'الحساب والشركة')}>
+                <span className="av" aria-hidden="true">{initial}</span>
+                <span className="em" dir="auto">{coName}</span>
+                <Icon name="chev" size={15} />
               </summary>
-              <div className="acct-m">
-                <button className="btn sm" onClick={() => void s.signOut()}><Icon name="out" size={15} />{L('Sign out', 'تسجيل الخروج')}</button>
+              <div className="acct-m gs-menu" role="menu">
+                {s.order.length > 1 && (
+                  <>
+                    <p className="gs-mh">{L('Switch company', 'بدّل الشركة')}</p>
+                    {s.order.map((id) => (
+                      <button key={id} role="menuitem" className={'gs-mi' + (id === s.active ? ' on' : '')} dir="auto" onClick={() => s.setActive(id)}>
+                        {s.companies[id]?.name || L('Untitled', 'بدون اسم')}
+                        {id === s.active && <Icon name="check" size={14} />}
+                      </button>
+                    ))}
+                    <hr />
+                  </>
+                )}
+                <button role="menuitem" className="gs-mi" onClick={() => void s.newCompany()}><Icon name="plus" size={15} />{L('New company', 'شركة جديدة')}</button>
+                <button role="menuitem" className="gs-mi" onClick={() => go('trust')}><Icon name="trust" size={15} />{L('Settings', 'الإعدادات')}</button>
+                <button role="menuitem" className="gs-mi" onClick={() => void s.signOut()}><Icon name="out" size={15} />{L('Sign out', 'تسجيل الخروج')}</button>
               </div>
             </details>
           )}
@@ -100,8 +104,11 @@ export function Shell() {
           <button className="btn ghost wmenu" aria-label={L('Menu', 'القائمة')} aria-expanded={open} aria-controls="gside" onClick={() => setOpen(!open)}>
             <Icon name="menu" size={22} />
           </button>
-          <b className="wgoal">{title}</b>
+          <b className="wgoal wgm">{section ? L(section.en, section.ar) : ''}</b>
           <span className="sp"></span>
+          <button className="wlang" lang={s.lang === 'ar' ? 'en' : 'ar'} onClick={() => s.setLang(s.lang === 'ar' ? 'en' : 'ar')}>
+            <Icon name="globe" size={17} /><span>{s.lang === 'ar' ? 'English' : 'العربية'}</span>
+          </button>
         </header>
         <main id="main" tabIndex={-1}>
           {s.signOutBlocked && (

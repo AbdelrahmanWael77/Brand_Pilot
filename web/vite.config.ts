@@ -8,7 +8,7 @@ export default defineConfig({
   root: import.meta.dirname,
   base: '/app/',
   plugins: [react()],
-  server: { port: 5173, proxy: { '/api': 'http://localhost:3000', '/favicon.svg': 'http://localhost:3000' } },
+  server: { port: 5173, proxy: { '/api': 'http://localhost:3000', '/favicon.svg': 'http://localhost:3000', '/vendor': 'http://localhost:3000' } },
   build: { outDir: 'dist', emptyOutDir: true },
   test: { environment: 'jsdom', setupFiles: [import.meta.dirname + '/src/test/setup.ts'], include: ['src/**/*.test.{ts,tsx}'] },
 });

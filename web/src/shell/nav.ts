@@ -1,29 +1,34 @@
-/* The app's screens and the sidebar path, copied from the old page (FLOW / FLOW_G in public/index.html).
-   Step done-states and "waiting for you" counts move with the Home plan. */
+/* The app's screens and menu, copied from the old page (NAV7 / NAV7F in public/index.html, newDesign P7). */
 
-export const VIEWS = ['dash', 'onboard', 'know', 'integ', 'audit', 'growth', 'director', 'series', 'studio', 'qa', 'export', 'analytics', 'auto', 'trust'] as const;
+export const VIEWS = ['dash', 'director', 'audit', 'auto', 'track', 'studio', 'series', 'qa', 'export', 'analytics', 'growth', 'reports', 'onboard', 'know', 'integ', 'trust'] as const;
 export type View = (typeof VIEWS)[number];
 export const isView = (v: unknown): v is View => typeof v === 'string' && (VIEWS as readonly string[]).includes(v);
 
-export const NAV_GROUPS: [string, string][] = [
-  ['Set up', 'الإعداد'],
-  ['Understand', 'الفهم'],
-  ['Create', 'الإنشاء'],
-  ['Publish & learn', 'النشر والتعلّم'],
+/** A menu entry: one screen (`view`), or a group with sub-items (`sub`); `also` = screens that belong to the group without an item. */
+export type NavItem = {
+  key: string;
+  icon: string;
+  en: string;
+  ar: string;
+  view?: View;
+  sub?: [View, string, string][];
+  also?: View[];
+};
+
+export const NAV: NavItem[] = [
+  { key: 'home', icon: 'dash', en: 'Home', ar: 'الرئيسية', view: 'dash' },
+  { key: 'ask', icon: 'director', en: 'Ask', ar: 'اسأل', view: 'director' },
+  { key: 'next', icon: 'bulb', en: 'Next steps', ar: 'الخطوات التالية', sub: [['audit', 'Recommendations', 'التوصيات'], ['auto', 'My tasks', 'مهامي'], ['track', 'Track record', 'سجل النتائج']] },
+  { key: 'content', icon: 'studio', en: 'Content', ar: 'المحتوى', sub: [['studio', 'Campaigns', 'الحملات'], ['series', 'Content series', 'سلاسل المحتوى']], also: ['qa', 'export'] },
+  { key: 'perf', icon: 'analytics', en: 'Performance', ar: 'الأداء', sub: [['analytics', 'Results', 'النتائج'], ['growth', 'Leads', 'العملاء المحتملون'], ['reports', 'Reports', 'التقارير']] },
+  { key: 'co', icon: 'building', en: 'Company', ar: 'الشركة', sub: [['onboard', 'Sources', 'المصادر'], ['know', 'Company info', 'معلومات الشركة']] },
+];
+export const NAV_FOOT: NavItem[] = [
+  { key: 'data', icon: 'db', en: 'Data', ar: 'البيانات', view: 'integ' },
+  { key: 'set', icon: 'trust', en: 'Settings', ar: 'الإعدادات', view: 'trust' },
 ];
 
-export type NavStep = { key: string; group: number; icon: string; en: string; ar: string; views: View[] };
-export const NAV_STEPS: NavStep[] = [
-  { key: 'co', group: 0, icon: 'building', en: 'Your company', ar: 'شركتك', views: ['onboard', 'know'] },
-  { key: 'data', group: 0, icon: 'db', en: 'Your data', ar: 'بياناتك', views: ['integ'] },
-  { key: 'ins', group: 1, icon: 'bulb', en: 'Insights', ar: 'الرؤى', views: ['audit', 'growth'] },
-  { key: 'dir', group: 1, icon: 'director', en: 'AI Director', ar: 'مدير التسويق الذكي', views: ['director'] },
-  { key: 'series', group: 2, icon: 'layers', en: 'AI Content Series', ar: 'سلاسل المحتوى الذكية', views: ['series'] },
-  { key: 'make', group: 2, icon: 'studio', en: 'Campaign Studio', ar: 'استوديو الحملات', views: ['studio'] },
-  { key: 'rev', group: 3, icon: 'qa', en: 'Review & publish', ar: 'راجع وانشر', views: ['qa', 'export'] },
-  { key: 'perf', group: 3, icon: 'analytics', en: 'Performance', ar: 'الأداء', views: ['analytics'] },
-  { key: 'imp', group: 3, icon: 'auto', en: 'Improvement', ar: 'التحسين', views: ['auto'] },
-];
-
-/** A step opens its last view (until step progress moves over, which picks the first unfinished one). */
-export const stepView = (s: NavStep): View => s.views[s.views.length - 1];
+/** Every screen an entry covers. */
+export const navViews = (g: NavItem): View[] => (g.view ? [g.view] : [...(g.sub || []).map((x) => x[0]), ...(g.also || [])]);
+/** The entry (top or foot) a screen belongs to. */
+export const navOf = (v: View): NavItem | undefined => [...NAV, ...NAV_FOOT].find((g) => navViews(g).includes(v));

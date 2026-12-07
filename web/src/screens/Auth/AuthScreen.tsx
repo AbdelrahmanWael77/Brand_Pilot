@@ -50,11 +50,11 @@ export function AuthScreen({ mode }: { mode: 'login' | 'register' }) {
         <div className="logo"><i><Icon name="logo" size={21} /></i>BrandPilot</div>
         <div>
           {ar ? <h1>قرارات تسويقية <em>تستطيع إثباتها</em>.</h1> : <h1>Marketing decisions you can <em>prove</em>.</h1>}
-          <p>{T('BrandPilot reads your sources and data, keeps the evidence for every statement, and builds the audit, advice and bilingual campaigns only from what you approve.', 'يقرأ BrandPilot مصادرك وبياناتك، ويحتفظ بالدليل لكل عبارة، ويبني التدقيق والنصائح والحملات ثنائية اللغة مما تعتمده أنت فقط.')}</p>
+          <p>{T('BrandPilot reads your sources and data, keeps the evidence for every statement, and builds the audit, advice and bilingual campaigns only from what you approve.', 'يقرأ BrandPilot مصادرك وبياناتك، ويحتفظ بالدليل لكل عبارة، ويبني التقييم والنصائح والحملات ثنائية اللغة مما تعتمده أنت فقط.')}</p>
           <ol>
             <li>{T('Add your website, documents and performance exports', 'أضف موقعك ومستنداتك وتصديرات الأداء')}</li>
             <li>{T('Approve the facts — each keeps its evidence', 'اعتمد الحقائق — كلٌّ يحتفظ بدليله')}</li>
-            <li>{T('Read the audit and ask the Marketing Director', 'اقرأ التدقيق واسأل مدير التسويق')}</li>
+            <li>{T('Read the audit and ask the Marketing Director', 'اقرأ التقييم واسأل مدير التسويق')}</li>
             <li>{T('Create English and Arabic campaigns from what is approved', 'أنشئ حملات بالإنجليزية والعربية مما اعتُمد')}</li>
           </ol>
         </div>
