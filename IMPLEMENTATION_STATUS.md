@@ -1,5 +1,7 @@
 # BrandPilot — Live Implementation Status
 
+**73 — Refactor Plan 2: Company screens (2026-12-07, branch `refactor/react-foundation`). Committed.** Plan: docs/superpowers/plans/2026-12-07-refactor-plan2-knowledge.md (+ dependency map). Company → Sources (onboard) and Company info (know) run in React: add sources (paste, website reading with page picker and 429 pauses, text/HTML/PDF incl. Arabic presentation forms, images), the rules engine and AI reading (3 at a time, 60k pieces), review list with search, bulk, conflicts, open questions, publish/versions/export, evidence drawer with the quote in its source, editing, add facts/themes, brand findings and the brand kit (colours, font, logo versions), and approvals recorded on the server (newDesign P4) with the approval line. Every ported rule is checked against golden outputs recorded from the old page (npm run golden:record <module>; scripts/golden). Not yet: performance data files dropped on Sources (owner decision: they belong to the Data screen, Plan 3); demo performance fixtures; Home-only behaviour. Tests: node 463/463, Vitest 146/146, tsc clean, e2e 2/2. Phone width (375) of the two screens not checked yet.
+
 **72 — newDesign merged into dev; React app follows it (2026-12-07). Committed; dev merge is local, not pushed.** origin/newDesign (65 commits by Mohamed Elsayed, P0–P7: redesign, number check, server fact approvals, strategy gate, audit trail, track record, FlowNest demo, series approvals) merged into local dev (3efb6af, 446/446) and dev into refactor/react-foundation (1a85d40). React app updated to the new page: CSS (public/index.html lines 11–2291, palette 1 default) and series.css re-copied, icons re-copied (+ IC.globe), fonts from /vendor/fonts (no Google Fonts; Vite dev proxies /vendor), new menu (Home, Ask, Next steps, Content, Performance, Company; Data and Settings in the foot; groups open on the current screen), company switch / New company / Settings / Sign out in the account card, language button in the header, Arabic auth wording التقييم. New screens in the route list: reports, track. Tests: node 463/463, Vitest 85/85, tsc clean, e2e 1/1 (checks the bundled font loads). Not ported yet: the header search / command menu (cmdk).
 
 **71 — Deferred review minors fixed (2026-12-07, branch `refactor/react-foundation`). Committed.** Loading message while starting + 30 s timeout on every request; a server error at start-up shows the generic message (bootError other/network); failed New company shows a message; /app: client routes with a dot get index.html (only /app/assets/ 404s), the build is looked up per request with a "run npm run build" hint; "Couldn't save" clears once nothing is left unsaved; hot reload drops the old tab-close listener; Node floor >=22.18 (type stripping on by default there; not run on 22.18 here, this machine has 24.11).
@@ -14,8 +16,8 @@ Review minors: all fixed on 2026-12-07 (task 71). Accepted, not fixed: on tab cl
 |---|---|---|---|---|---|---|---|
 | Shell, sign-in, register, company switch | moved | ✓ | ✓ | – | – | ✓ | 1 |
 | dash (Home) | not moved | | | | | | 2 |
-| onboard | not moved | | | | | | 1 |
-| know | not moved | | | | | | 1 |
+| onboard (Sources) | moved | ✓ | ✓ | ✓ | – | ✓ | 1 |
+| know (Company info) | moved | ✓ | ✓ | ✓ | – | ✓ | 1 |
 | integ | not moved | | | | | | 1 |
 | audit | not moved | | | | | | 2 |
 | growth | not moved | | | | | | 2 |
