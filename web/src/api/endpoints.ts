@@ -58,3 +58,9 @@ export const websitePages = (id: string, url: string) => sitePost<PageResult>(id
 export const fetchUrl = (id: string, url: string) => sitePost<PageResult>(id, '/fetch-url', url);
 export type BrandReply = import('../lib/brand.ts').WebsiteBrandResult & { logo?: { dataUrl?: string; url?: string; from?: string; hint?: string; recoloured?: boolean }; logos?: { dataUrl?: string; url?: string; from?: string; hint?: string; recoloured?: boolean }[] };
 export const websiteBrand = (id: string, url: string) => sitePost<BrandReply>(id, '/website/brand', url);
+
+/* ---- AI reading of sources ---- */
+export const aiStatus = () => api<{ configured?: boolean; [k: string]: unknown }>('GET', '/api/ai/status');
+export type ExtractReply = { facts?: { cat: string; text: string; ev: string; risk?: boolean }[]; dropped?: { evidence?: number }; truncated?: boolean; model?: string };
+export const extractFacts = (id: string, body: { title: string; kind: string; text: string; lang: 'en' | 'ar' }) =>
+  api<ExtractReply>('POST', `/api/companies/${encodeURIComponent(id)}/sources/extract`, body);

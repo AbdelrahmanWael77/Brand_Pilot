@@ -20,7 +20,8 @@ import { addImage, addTextMsgs, addUnreadable, delSrc, loadDemo, pasteText, setB
 import { ReadTracker, SitePicker } from './ReadTracker.tsx';
 import { useWork } from '../../state/work.ts';
 import { brandScan, scan } from '../../state/website.ts';
-import { autoDiscover } from '../../state/discover.ts';
+import { aiAgain, aiOn, autoDiscover, discover } from '../../state/discover.ts';
+import { AiNote, DiscDoneNote } from './WorkNotes.tsx';
 
 type L = (en: string, ar?: string) => string;
 const say = (L: L, msgs: Msg[]) => msgs.forEach((m) => { if (m) toast(L(m.text[0], m.text[1]), m.kind); });
@@ -249,6 +250,10 @@ export function SourcesScreen() {
   const [picker, setPicker] = useState(false);
   const site = useWork((w) => w.site);
   const brandBusy = useWork((w) => w.brandBusy === c?.id);
+  const aiIsOn = useWork((w) => w.ai === true);
+  const aiBusy = useWork((w) => !!w.aiRead);
+  const discBusy = useWork((w) => !!w.disc);
+  useEffect(() => { void aiOn(); }, []);
   const tracking = useWork((w) => (!!w.rd && w.rd.cid === c?.id) || (!!w.disc && w.disc.cid === c?.id) || w.aiWait === c?.id || (!!w.aiRead && w.aiRead.cid === c?.id));
   /* the page picker opens by itself when a website offers pages to choose (old: MODAL after scan) */
   useEffect(() => { if (site && site.st === 'pick' && site.cid === c?.id) setPicker(true); }, [site?.url, site?.st]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -266,6 +271,8 @@ export function SourcesScreen() {
         {demo && !!c.demo && !c.sources.length && <button className="btn" onClick={() => run(loadDemo)}>{L('Load synthetic demo materials', 'حمّل المواد التجريبية')}</button>}
         {F.length > 0 && <button className="btn pri" onClick={() => nav('/know')}>{P ? L(`Review ${P} in Company info`, `راجع ${P} في معلومات الشركة`) : L('Open Company info', 'افتح معلومات الشركة')}</button>}
       </PageHeader>
+      <DiscDoneNote />
+      <AiNote />
       {tracking ? <ReadTracker onPick={() => setPicker(true)} onDone={rdDone} /> : (!c.sources.length || adding) && (
         <section className="ib-card" aria-labelledby="ib-h">
           <div className="row" style={{ justifyContent: 'space-between' }}>
@@ -280,9 +287,14 @@ export function SourcesScreen() {
           <header className="ks-h">
             <h2 id="sr-h">{L('Your sources', 'مصادرك')} <span className="muted">({c.sources.length})</span></h2>
             <span className="sp"></span>
+            <button className="btn sm ghost" onClick={() => discover(c.id)} disabled={!c.sources.some((s) => s.text) || discBusy}>{F.length ? L('Read all again', 'اقرأ الكل مجدداً') : L('Read my sources', 'اقرأ مصادري')}</button>
             {c.sources.length > 0 && !adding && <button className="btn sm pri" onClick={() => setAdding(true)}><Icon name="plus" size={15} />{L('Add a source', 'أضف مصدراً')}</button>}
           </header>
-          <SourceRows />
+          <SourceRows aiMenu={(id) => {
+            const s = c.sources.find((x) => x.id === id);
+            if (!s || !s.text || !aiIsOn) return null;
+            return <button className="kmenu-d kmenu-n" onClick={() => void aiAgain(c.id, id)} disabled={aiBusy || discBusy}><Icon name="spark" size={14} /><span>{s.aiAt ? L('Analyse again with AI', 'حلّل مجدداً بالذكاء الاصطناعي') : L('Read with AI', 'اقرأ بالذكاء الاصطناعي')}</span></button>;
+          }} />
           {media.length > 0 && (
             <details className="src-m">
               <summary>{L('Creative assets', 'المواد الإبداعية')} <span className="muted">({media.length})</span></summary>

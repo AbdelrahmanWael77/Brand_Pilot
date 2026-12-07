@@ -14,6 +14,8 @@ import { AddFactForm, EvidenceDrawer, ThemeBlock } from './EvidenceDrawer.tsx';
 import { BrandKit } from './BrandFinding.tsx';
 import { useWork } from '../../state/work.ts';
 import { brandScan } from '../../state/website.ts';
+import { WorkStatus } from '../Sources/WorkNotes.tsx';
+import { SitePicker } from '../Sources/ReadTracker.tsx';
 
 export function KnowScreen() {
   const { L, c, run } = useKnow();
@@ -27,6 +29,7 @@ export function KnowScreen() {
   const [showEmpty, setShowEmpty] = useState(false);
   const [dialog, setDialog] = useState<string | null>(null);
   const [focusRow, setFocusRow] = useState<string | null>(null);
+  const [picker, setPicker] = useState(false);
   const brandBusy = useWork((w) => w.brandBusy === c?.id);
   const brandNotes = useWork((w) => (w.brandNotes && w.brandNotes.cid === c?.id ? w.brandNotes.notes : null));
 
@@ -52,6 +55,7 @@ export function KnowScreen() {
   if (!c.findings.length) return (
     <>
       <PageHeader title={title} lede={lede} />
+      <WorkStatus onPick={() => nav('/onboard')} />
       <Empty title={L('No knowledge yet', 'لا معلومات بعد')} text={L('Add your website or a document — it is analysed as soon as it is added. BrandPilot never fills this in on its own.', 'أضف موقعك أو مستنداً — يُحلَّل فور إضافته. BrandPilot لا يملأ هذا من تلقاء نفسه.')} button={L('Add a source', 'أضف مصدراً')} to="/onboard" />
     </>
   );
@@ -101,6 +105,7 @@ export function KnowScreen() {
         <button className="btn" onClick={() => nav('/onboard')}>{L('Add a source', 'أضف مصدراً')}</button>
         {ready > 0 && <button className="btn pri" onClick={askAll}>{L(`Review all ${ready} pending`, `راجع كل المعلّق (${ready})`)}</button>}
       </PageHeader>
+      <WorkStatus onPick={() => setPicker(true)} />
       <KnowSummary onJump={jump} />
       <KnowNeeds co={co} onEvidence={openEvidence} />
       <div className="kp">
@@ -151,6 +156,7 @@ export function KnowScreen() {
         setPicked(left);
       }} />
       <EvidenceDrawer />
+      {picker && <SitePicker onClose={() => setPicker(false)} />}
       {dialog !== null && (
         <BulkDialog cat={dialog} onClose={() => setDialog(null)} onGo={(mode) => { run((x) => kGo(x, mode, dialog)); setDialog(null); }} />
       )}
