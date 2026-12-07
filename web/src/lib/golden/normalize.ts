@@ -1,24 +1,27 @@
-/** Golden comparisons: ids made by uid() (a 1–2 letter prefix + 7 base-36 characters) become id#n in order of first
- *  appearance, and undefined values are dropped (JSON has none), so a port and the old page compare equal. */
+import { vi } from 'vitest';
+
+/** Golden comparisons: undefined values are dropped (the old page's results went through JSON). */
 export function normalize(x: unknown): unknown {
-  const ids = new Map<string, string>();
-  const walk = (v: unknown): unknown => {
-    if (typeof v === 'string') {
-      if (/^[a-z]{1,2}[0-9a-z]{7}$/.test(v) && /\d/.test(v)) {
-        if (!ids.has(v)) ids.set(v, `id#${ids.size + 1}`);
-        return ids.get(v);
-      }
-      return v;
-    }
-    if (Array.isArray(v)) return v.map(walk);
-    if (v && typeof v === 'object') {
-      const o: Record<string, unknown> = {};
-      for (const [k, val] of Object.entries(v)) if (val !== undefined) o[k] = walk(val);
-      return o;
-    }
-    return v;
-  };
-  return walk(JSON.parse(JSON.stringify(x ?? null)));
+  return JSON.parse(JSON.stringify(x ?? null));
 }
 
 export type GoldenCase = { fn: string; in: unknown[]; out: unknown };
+
+/** Runs fn the way the recorder ran the old page (scripts/golden/record.mjs): Math.random seeded (mulberry32,
+ *  seed 1) and the clock at 2026-12-07T10:00:00Z, so generated ids and dates are identical on both sides. */
+export function goldenEnv<T>(fn: () => T): T {
+  let a = 1;
+  const rnd = vi.spyOn(Math, 'random').mockImplementation(() => {
+    a |= 0; a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  });
+  vi.useFakeTimers({ now: Date.parse('2026-12-07T10:00:00Z'), toFake: ['Date'] });
+  try {
+    return fn();
+  } finally {
+    vi.useRealTimers();
+    rnd.mockRestore();
+  }
+}

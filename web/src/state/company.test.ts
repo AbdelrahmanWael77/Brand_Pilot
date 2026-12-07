@@ -51,3 +51,10 @@ test('applyDowngrade returns only approved findings in ids to review', () => {
   expect(applyDowngrade(d, ['y'])).toBe(0);
   expect(d.kdirty).toBe(false);
 });
+
+test('normalizeCompany runs the old load migrations (golden newCompany)', async () => {
+  const golden = (await import('../lib/golden/brand.json')).default as { fn: string; in: unknown[]; out: unknown }[];
+  const { normalize } = await import('../lib/golden/normalize.ts');
+  const g = golden.find((x) => x.fn === 'newCompany')!;
+  expect(normalize(normalizeCompany(structuredClone(g.in[0]) as Record<string, unknown>))).toEqual(normalize(g.out));
+});

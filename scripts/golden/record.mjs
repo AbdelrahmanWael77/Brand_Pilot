@@ -33,7 +33,12 @@ try {
     globalThis.Date=class extends RD{constructor(...a){super(...(a.length?a:[FIX]))}static now(){return FIX}};})();`;
   const out = [];
   for (const c of cases) {
-    const r = await page.evaluate(`(()=>{${SEED};return JSON.parse(JSON.stringify((()=>(${c.expr}))()))})()`);
+    let r;
+    try {
+      r = await page.evaluate(`(()=>{${SEED};return JSON.parse(JSON.stringify((()=>(${c.expr}))()))})()`);
+    } catch (e) {
+      throw new Error(`case ${out.length + 1} (${c.fn}) failed: ${String(e.message).split(/\r?\n/)[0]}`);
+    }
     out.push({ fn: c.fn, ...r });
   }
   await browser.close();

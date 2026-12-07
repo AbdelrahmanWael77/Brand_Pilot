@@ -1,8 +1,52 @@
 /* One company's data: the same JSON object the old page keeps per company (`newCompany` in public/index.html),
    saved whole through PUT /api/companies/:id/state. Fields this app does not know yet are kept as they are. */
 
-export type Finding = { id: string; status?: string; primary?: boolean; needs?: boolean; noEv?: boolean; [k: string]: unknown };
+import { brandLogos, deEntCo } from '../lib/brand.ts';
+
 export type Row = Record<string, unknown>;
+
+/** A statement about the company (dependency map §5). Website brand findings carry the brand* / logo fields. */
+export type Finding = {
+  id: string;
+  cat?: string;
+  text?: string;
+  type?: 'fact' | 'interp' | 'hyp' | 'unknown' | 'claim' | 'conflict' | 'user' | string;
+  status?: 'pending' | 'approved' | 'rejected' | string;
+  date?: string;
+  src?: string | null;
+  ev?: string;
+  needs?: boolean;
+  isNew?: boolean;
+  colors?: string[];
+  primary?: boolean;
+  edited?: boolean;
+  by?: string;
+  noEv?: boolean;
+  /** a decision not yet recorded by the server: a approve, r reject, p back to review, ra re-approve */
+  dec?: 'a' | 'r' | 'p' | 'ra';
+  web?: string;
+  brandKind?: 'colors' | 'font' | 'logo' | string;
+  pageUrl?: string;
+  orig?: string;
+  ink?: string;
+  surface?: string;
+  evs?: { hex: string; from: string }[];
+  font?: string;
+  logo?: string;
+  logoUrl?: string;
+  share?: boolean;
+  hint?: string | null;
+  recoloured?: boolean;
+  lum?: number;
+  tone?: string;
+  box?: boolean;
+  [k: string]: unknown;
+};
+
+export type Source = { id: string; title?: string; kind?: string; text?: string | null; date?: string; demo?: boolean; cut?: boolean; url?: string; an?: number; aiAt?: number; [k: string]: unknown };
+export type Media = { id: string; name?: string; data?: string; logo?: boolean; lib?: boolean; lum?: number; tone?: string; box?: boolean; [k: string]: unknown };
+export type Logo = { id: string; use: 'auto' | 'light' | 'dark'; from?: string | null; lum?: number; tone?: string; box?: boolean };
+export type Brand = { colors: string[]; font?: string; logo?: string | null; logos?: Logo[]; from?: { colors?: string; font?: string; logo?: string | null }; [k: string]: unknown };
 
 export interface Company {
   id: string;
@@ -11,8 +55,8 @@ export interface Company {
   website: string;
   objective: string;
   socials: { facebook: string; instagram: string; linkedin: string };
-  sources: Row[];
-  media: Row[];
+  sources: Source[];
+  media: Media[];
   findings: Finding[];
   kver: Row[];
   kdirty: boolean;
@@ -28,7 +72,7 @@ export interface Company {
   learn: Row[];
   weekly: Row[];
   defs: { lead: string; qualified: string; customer: string };
-  brand: { colors: string[]; [k: string]: unknown };
+  brand: Brand;
   auto: { weekly: boolean; last: number };
   demo: unknown;
   currency?: string;
@@ -47,10 +91,19 @@ const defaults = (): Company => ({
   demo: null,
 });
 
-/** Defaults for missing top-level fields (a shallow merge, as the old page does); every other field is kept.
- *  The old page's data migrations (brand logos, HTML entities, post format) move with their screens. */
+/** Defaults for missing top-level fields (a shallow merge), then the old page's load migrations in its order
+ *  (newCompany in public/index.html): full campaign names (P0), no post format (9.3), logo versions (9.24),
+ *  decoded HTML codes. Every other field is kept. */
 export function normalizeCompany(o: Record<string, unknown>): Company {
-  return Object.assign(defaults(), o) as Company;
+  const c = Object.assign(defaults(), o) as Company;
+  (c.campaigns || []).forEach((k) => {
+    const r = k as { recTitle?: string; name?: string };
+    if (r && r.recTitle && r.recTitle.length > 48 && r.name === r.recTitle.slice(0, 48)) r.name = r.recTitle;
+  });
+  if (c.data && Array.isArray(c.data.meta)) c.data.meta.forEach((r) => { if (r && typeof r === 'object') delete r.format; });
+  if (c.brand && Array.isArray(c.media)) brandLogos(c);
+  deEntCo(c);
+  return c;
 }
 
 /** The name sent with every save: trimmed, "Untitled" when empty, at most 120 characters. */

@@ -1,0 +1,2192 @@
+[
+ {
+  "fn": "brandLogos",
+  "in": [
+   {
+    "id": "c1",
+    "name": "Nile",
+    "media": [
+     {
+      "id": "m1",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     }
+    ],
+    "findings": [],
+    "campaigns": [],
+    "brand": {
+     "colors": [],
+     "logo": "m1",
+     "from": {
+      "logo": "f9"
+     }
+    }
+   }
+  ],
+  "out": {
+   "ret": [
+    {
+     "id": "m1",
+     "use": "auto",
+     "from": "f9"
+    }
+   ],
+   "after": {
+    "id": "c1",
+    "name": "Nile",
+    "media": [
+     {
+      "id": "m1",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     }
+    ],
+    "findings": [],
+    "campaigns": [],
+    "brand": {
+     "colors": [],
+     "logo": "m1",
+     "from": {
+      "logo": "f9"
+     },
+     "logos": [
+      {
+       "id": "m1",
+       "use": "auto",
+       "from": "f9"
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "fn": "brandLogos",
+  "in": [
+   {
+    "id": "c1",
+    "name": "Nile",
+    "media": [
+     {
+      "id": "m1",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     },
+     {
+      "id": "m2",
+      "name": "photo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg=="
+     }
+    ],
+    "findings": [],
+    "campaigns": [],
+    "brand": {
+     "colors": [],
+     "logos": [
+      {
+       "id": "m1",
+       "use": "auto"
+      },
+      {
+       "id": "m2",
+       "use": "auto"
+      },
+      {
+       "id": "gone",
+       "use": "dark"
+      }
+     ]
+    }
+   }
+  ],
+  "out": {
+   "ret": [
+    {
+     "id": "m1",
+     "use": "auto"
+    }
+   ],
+   "after": {
+    "id": "c1",
+    "name": "Nile",
+    "media": [
+     {
+      "id": "m1",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     },
+     {
+      "id": "m2",
+      "name": "photo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg=="
+     }
+    ],
+    "findings": [],
+    "campaigns": [],
+    "brand": {
+     "colors": [],
+     "logos": [
+      {
+       "id": "m1",
+       "use": "auto"
+      }
+     ],
+     "logo": "m1"
+    }
+   }
+  }
+ },
+ {
+  "fn": "brandLogos",
+  "in": [
+   {
+    "id": "c1",
+    "name": "Nile",
+    "media": [
+     {
+      "id": "a",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     },
+     {
+      "id": "b",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     },
+     {
+      "id": "c",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     },
+     {
+      "id": "d",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     },
+     {
+      "id": "e",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     }
+    ],
+    "findings": [],
+    "campaigns": [],
+    "brand": {
+     "colors": [],
+     "logos": [
+      {
+       "id": "a",
+       "use": "auto"
+      },
+      {
+       "id": "b",
+       "use": "auto"
+      },
+      {
+       "id": "c",
+       "use": "auto"
+      },
+      {
+       "id": "d",
+       "use": "auto"
+      },
+      {
+       "id": "e",
+       "use": "auto"
+      }
+     ]
+    }
+   }
+  ],
+  "out": {
+   "ret": [
+    {
+     "id": "a",
+     "use": "auto"
+    },
+    {
+     "id": "b",
+     "use": "auto"
+    },
+    {
+     "id": "c",
+     "use": "auto"
+    },
+    {
+     "id": "d",
+     "use": "auto"
+    }
+   ],
+   "after": {
+    "id": "c1",
+    "name": "Nile",
+    "media": [
+     {
+      "id": "a",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     },
+     {
+      "id": "b",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     },
+     {
+      "id": "c",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     },
+     {
+      "id": "d",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     },
+     {
+      "id": "e",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     }
+    ],
+    "findings": [],
+    "campaigns": [],
+    "brand": {
+     "colors": [],
+     "logos": [
+      {
+       "id": "a",
+       "use": "auto"
+      },
+      {
+       "id": "b",
+       "use": "auto"
+      },
+      {
+       "id": "c",
+       "use": "auto"
+      },
+      {
+       "id": "d",
+       "use": "auto"
+      }
+     ],
+     "logo": "a"
+    }
+   }
+  }
+ },
+ {
+  "fn": "applyBrand",
+  "in": [
+   {
+    "id": "c1",
+    "name": "Nile",
+    "media": [],
+    "findings": [
+     {
+      "id": "f1",
+      "cat": "brandid",
+      "web": "brand",
+      "brandKind": "colors",
+      "colors": [
+       "#112233",
+       "#445566",
+       "#778899"
+      ],
+      "ink": "#101010",
+      "surface": "#FAFAFA",
+      "status": "approved"
+     }
+    ],
+    "campaigns": [],
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ]
+    }
+   }
+  ],
+  "out": {
+   "after": {
+    "id": "c1",
+    "name": "Nile",
+    "media": [],
+    "findings": [
+     {
+      "id": "f1",
+      "cat": "brandid",
+      "web": "brand",
+      "brandKind": "colors",
+      "colors": [
+       "#112233",
+       "#445566",
+       "#778899"
+      ],
+      "ink": "#101010",
+      "surface": "#FAFAFA",
+      "status": "approved"
+     }
+    ],
+    "campaigns": [],
+    "brand": {
+     "colors": [
+      "#112233",
+      "#445566",
+      "#101010",
+      "#FAFAFA",
+      "#778899"
+     ],
+     "from": {
+      "colors": "f1"
+     }
+    }
+   }
+  }
+ },
+ {
+  "fn": "applyBrand",
+  "in": [
+   {
+    "id": "c1",
+    "name": "Nile",
+    "media": [],
+    "findings": [
+     {
+      "id": "f1",
+      "cat": "brandid",
+      "web": "brand",
+      "brandKind": "colors",
+      "colors": [
+       "#112233"
+      ],
+      "ink": "bad",
+      "surface": "#FAFAFA",
+      "status": "approved"
+     }
+    ],
+    "campaigns": [],
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ]
+    }
+   }
+  ],
+  "out": {
+   "after": {
+    "id": "c1",
+    "name": "Nile",
+    "media": [],
+    "findings": [
+     {
+      "id": "f1",
+      "cat": "brandid",
+      "web": "brand",
+      "brandKind": "colors",
+      "colors": [
+       "#112233"
+      ],
+      "ink": "bad",
+      "surface": "#FAFAFA",
+      "status": "approved"
+     }
+    ],
+    "campaigns": [],
+    "brand": {
+     "colors": [
+      "#112233",
+      "#4338CA",
+      "#0F172A",
+      "#FAFAFA",
+      "#38BDF8"
+     ],
+     "from": {
+      "colors": "f1"
+     }
+    }
+   }
+  }
+ },
+ {
+  "fn": "applyBrand",
+  "in": [
+   {
+    "id": "c1",
+    "name": "Nile",
+    "media": [],
+    "findings": [
+     {
+      "id": "f2",
+      "cat": "brandid",
+      "web": "brand",
+      "brandKind": "font",
+      "font": "Playfair Display",
+      "status": "approved"
+     }
+    ],
+    "campaigns": [],
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ]
+    }
+   }
+  ],
+  "out": {
+   "after": {
+    "id": "c1",
+    "name": "Nile",
+    "media": [],
+    "findings": [
+     {
+      "id": "f2",
+      "cat": "brandid",
+      "web": "brand",
+      "brandKind": "font",
+      "font": "Playfair Display",
+      "status": "approved"
+     }
+    ],
+    "campaigns": [],
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "from": {
+      "font": "f2"
+     },
+     "font": "Playfair Display"
+    }
+   }
+  }
+ },
+ {
+  "fn": "applyBrand",
+  "in": [
+   {
+    "id": "c1",
+    "name": "Nile",
+    "media": [
+     {
+      "id": "m1",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     }
+    ],
+    "findings": [
+     {
+      "id": "f3",
+      "cat": "brandid",
+      "web": "brand",
+      "brandKind": "logo",
+      "logo": "m1",
+      "lum": 0.3,
+      "tone": "dark",
+      "box": false,
+      "status": "approved"
+     }
+    ],
+    "campaigns": [],
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ]
+    }
+   }
+  ],
+  "out": {
+   "after": {
+    "id": "c1",
+    "name": "Nile",
+    "media": [
+     {
+      "id": "m1",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     }
+    ],
+    "findings": [
+     {
+      "id": "f3",
+      "cat": "brandid",
+      "web": "brand",
+      "brandKind": "logo",
+      "logo": "m1",
+      "lum": 0.3,
+      "tone": "dark",
+      "box": false,
+      "status": "approved"
+     }
+    ],
+    "campaigns": [],
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "from": {
+      "logo": "f3"
+     },
+     "logos": [
+      {
+       "id": "m1",
+       "use": "auto",
+       "from": "f3",
+       "lum": 0.3,
+       "tone": "dark",
+       "box": false
+      }
+     ],
+     "logo": "m1"
+    }
+   }
+  }
+ },
+ {
+  "fn": "brandOk",
+  "in": [
+   {
+    "id": "c1",
+    "name": "Nile",
+    "media": [],
+    "findings": [
+     {
+      "id": "f1",
+      "cat": "brandid",
+      "web": "brand",
+      "brandKind": "colors",
+      "colors": [],
+      "ink": "#101010",
+      "surface": "#FAFAFA",
+      "status": "approved"
+     }
+    ],
+    "campaigns": [],
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ]
+    }
+   }
+  ],
+  "out": {
+   "ret": false,
+   "after": {
+    "id": "c1",
+    "name": "Nile",
+    "media": [],
+    "findings": [
+     {
+      "id": "f1",
+      "cat": "brandid",
+      "web": "brand",
+      "brandKind": "colors",
+      "colors": [],
+      "ink": "#101010",
+      "surface": "#FAFAFA",
+      "status": "approved"
+     }
+    ],
+    "campaigns": [],
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "fn": "brandOk",
+  "in": [
+   {
+    "id": "c1",
+    "name": "Nile",
+    "media": [],
+    "findings": [
+     {
+      "id": "f3",
+      "cat": "brandid",
+      "web": "brand",
+      "brandKind": "logo",
+      "logo": "m1",
+      "lum": 0.3,
+      "tone": "dark",
+      "box": false,
+      "status": "approved"
+     }
+    ],
+    "campaigns": [],
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ]
+    }
+   }
+  ],
+  "out": {
+   "ret": false,
+   "after": {
+    "id": "c1",
+    "name": "Nile",
+    "media": [],
+    "findings": [
+     {
+      "id": "f3",
+      "cat": "brandid",
+      "web": "brand",
+      "brandKind": "logo",
+      "logo": "m1",
+      "lum": 0.3,
+      "tone": "dark",
+      "box": false,
+      "status": "approved"
+     }
+    ],
+    "campaigns": [],
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "fn": "brandOk",
+  "in": [
+   {
+    "id": "c1",
+    "name": "Nile",
+    "media": [
+     {
+      "id": "a",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     },
+     {
+      "id": "b",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     },
+     {
+      "id": "c",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     },
+     {
+      "id": "d",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     },
+     {
+      "id": "m1",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     }
+    ],
+    "findings": [
+     {
+      "id": "f3",
+      "cat": "brandid",
+      "web": "brand",
+      "brandKind": "logo",
+      "logo": "m1",
+      "lum": 0.3,
+      "tone": "dark",
+      "box": false,
+      "status": "approved"
+     }
+    ],
+    "campaigns": [],
+    "brand": {
+     "colors": [],
+     "logos": [
+      {
+       "id": "a",
+       "use": "auto"
+      },
+      {
+       "id": "b",
+       "use": "auto"
+      },
+      {
+       "id": "c",
+       "use": "auto"
+      },
+      {
+       "id": "d",
+       "use": "auto"
+      }
+     ]
+    }
+   }
+  ],
+  "out": {
+   "ret": false,
+   "after": {
+    "id": "c1",
+    "name": "Nile",
+    "media": [
+     {
+      "id": "a",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     },
+     {
+      "id": "b",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     },
+     {
+      "id": "c",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     },
+     {
+      "id": "d",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     },
+     {
+      "id": "m1",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     }
+    ],
+    "findings": [
+     {
+      "id": "f3",
+      "cat": "brandid",
+      "web": "brand",
+      "brandKind": "logo",
+      "logo": "m1",
+      "lum": 0.3,
+      "tone": "dark",
+      "box": false,
+      "status": "approved"
+     }
+    ],
+    "campaigns": [],
+    "brand": {
+     "colors": [],
+     "logos": [
+      {
+       "id": "a",
+       "use": "auto"
+      },
+      {
+       "id": "b",
+       "use": "auto"
+      },
+      {
+       "id": "c",
+       "use": "auto"
+      },
+      {
+       "id": "d",
+       "use": "auto"
+      }
+     ],
+     "logo": "a"
+    }
+   }
+  }
+ },
+ {
+  "fn": "brandOk",
+  "in": [
+   {
+    "id": "c1",
+    "name": "Nile",
+    "media": [
+     {
+      "id": "m1",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     }
+    ],
+    "findings": [
+     {
+      "id": "f3",
+      "cat": "brandid",
+      "web": "brand",
+      "brandKind": "logo",
+      "logo": "m1",
+      "lum": 0.3,
+      "tone": "dark",
+      "box": false,
+      "status": "approved"
+     }
+    ],
+    "campaigns": [],
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ]
+    }
+   }
+  ],
+  "out": {
+   "ret": true,
+   "after": {
+    "id": "c1",
+    "name": "Nile",
+    "media": [
+     {
+      "id": "m1",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     }
+    ],
+    "findings": [
+     {
+      "id": "f3",
+      "cat": "brandid",
+      "web": "brand",
+      "brandKind": "logo",
+      "logo": "m1",
+      "lum": 0.3,
+      "tone": "dark",
+      "box": false,
+      "status": "approved"
+     }
+    ],
+    "campaigns": [],
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "logos": [],
+     "logo": null
+    }
+   }
+  }
+ },
+ {
+  "fn": "brandOk",
+  "in": [
+   {
+    "id": "c1",
+    "name": "Nile",
+    "media": [],
+    "findings": [
+     {
+      "id": "x",
+      "cat": "overview",
+      "text": "hi"
+     }
+    ],
+    "campaigns": [],
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ]
+    }
+   }
+  ],
+  "out": {
+   "ret": true,
+   "after": {
+    "id": "c1",
+    "name": "Nile",
+    "media": [],
+    "findings": [
+     {
+      "id": "x",
+      "cat": "overview",
+      "text": "hi"
+     }
+    ],
+    "campaigns": [],
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "fn": "brandAdd",
+  "in": [
+   {
+    "id": "c1",
+    "name": "Nile",
+    "media": [],
+    "findings": [],
+    "campaigns": [],
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ]
+    }
+   },
+   {
+    "url": "https://nile.example/",
+    "colors": [
+     {
+      "hex": "#1f4fd6",
+      "uses": 9,
+      "from": ".btn"
+     },
+     {
+      "hex": "#E8833A",
+      "uses": 4,
+      "from": "a:hover"
+     },
+     {
+      "hex": "nothex",
+      "uses": 1
+     }
+    ],
+    "neutrals": [
+     {
+      "hex": "#111111",
+      "uses": 20,
+      "role": "ink",
+      "from": "body"
+     },
+     {
+      "hex": "#ffffff",
+      "uses": 30,
+      "role": "surface",
+      "from": "body"
+     }
+    ],
+    "fonts": [
+     {
+      "family": "Inter",
+      "role": "heading",
+      "from": "h1"
+     },
+     {
+      "family": " Plus Jakarta Sans ",
+      "role": "body",
+      "from": "body"
+     }
+    ],
+    "logosPng": [
+     {
+      "key": "k1",
+      "png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "url": "https://nile.example/logo.svg",
+      "from": "header img",
+      "hint": "header",
+      "meas": {
+       "lum": 0.2,
+       "tone": "dark",
+       "box": false
+      }
+     },
+     {
+      "key": "k2",
+      "png": "data:image/png;base64,R0lGODlhAQABAAAAACw=",
+      "url": "",
+      "from": "inline svg",
+      "recoloured": true,
+      "meas": {
+       "lum": 0.9,
+       "tone": "light",
+       "box": true
+      }
+     }
+    ]
+   },
+   "https://nile.example"
+  ],
+  "out": {
+   "ret": 4,
+   "after": {
+    "id": "c1",
+    "name": "Nile",
+    "media": [
+     {
+      "id": "mizkkhjr",
+      "name": "Logo from website",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true,
+      "lum": 0.2,
+      "tone": "dark",
+      "box": false
+     },
+     {
+      "id": "myv0n0fe",
+      "name": "Logo from website",
+      "data": "data:image/png;base64,R0lGODlhAQABAAAAACw=",
+      "logo": true,
+      "lum": 0.9,
+      "tone": "light",
+      "box": true
+     }
+    ],
+    "findings": [
+     {
+      "id": "fmkorf98",
+      "cat": "brandid",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": true,
+      "isNew": false,
+      "src": null,
+      "ev": "#1F4FD6 — .btn; #E8833A — a:hover",
+      "web": "brand",
+      "pageUrl": "https://nile.example/",
+      "brandKind": "colors",
+      "orig": "[[\"#1F4FD6\",\"#E8833A\"],\"#111111\"]",
+      "text": "Brand colours: #1F4FD6, #E8833A",
+      "colors": [
+       "#1F4FD6",
+       "#E8833A"
+      ],
+      "ink": "#111111",
+      "surface": "#FFFFFF",
+      "evs": [
+       {
+        "hex": "#1F4FD6",
+        "from": ".btn"
+       },
+       {
+        "hex": "#E8833A",
+        "from": "a:hover"
+       },
+       {
+        "hex": "#111111",
+        "from": "body"
+       },
+       {
+        "hex": "#FFFFFF",
+        "from": "body"
+       }
+      ]
+     },
+     {
+      "id": "f03jmylj",
+      "cat": "brandid",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": true,
+      "isNew": false,
+      "src": null,
+      "ev": "body",
+      "web": "brand",
+      "pageUrl": "https://nile.example/",
+      "brandKind": "font",
+      "orig": "Plus Jakarta Sans",
+      "font": "Plus Jakarta Sans",
+      "text": "Brand font: Plus Jakarta Sans"
+     },
+     {
+      "id": "fzbfwwgp",
+      "cat": "brandid",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": true,
+      "isNew": false,
+      "src": null,
+      "ev": "header img — https://nile.example/logo.svg",
+      "web": "brand",
+      "pageUrl": "https://nile.example/",
+      "brandKind": "logo",
+      "orig": "lg:k1",
+      "logo": "mizkkhjr",
+      "logoUrl": "https://nile.example/logo.svg",
+      "share": false,
+      "hint": "header",
+      "recoloured": false,
+      "lum": 0.2,
+      "tone": "dark",
+      "box": false,
+      "text": "Logo: https://nile.example/logo.svg"
+     },
+     {
+      "id": "fa4b5xvt",
+      "cat": "brandid",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": true,
+      "isNew": false,
+      "src": null,
+      "ev": "inline svg",
+      "web": "brand",
+      "pageUrl": "https://nile.example/",
+      "brandKind": "logo",
+      "orig": "lg:k2",
+      "logo": "myv0n0fe",
+      "logoUrl": "",
+      "share": false,
+      "hint": null,
+      "recoloured": true,
+      "lum": 0.9,
+      "tone": "light",
+      "box": true,
+      "text": "Logo: inline svg (light version, colour chosen by BrandPilot)"
+     }
+    ],
+    "campaigns": [],
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "fn": "brandAdd",
+  "in": [
+   {
+    "id": "c1",
+    "name": "Nile",
+    "media": [],
+    "findings": [
+     {
+      "id": "old",
+      "cat": "brandid",
+      "web": "brand",
+      "brandKind": "colors",
+      "status": "pending",
+      "colors": [
+       "#000000"
+      ]
+     },
+     {
+      "id": "ap",
+      "cat": "brandid",
+      "web": "brand",
+      "brandKind": "font",
+      "status": "approved",
+      "font": "Plus Jakarta Sans",
+      "orig": "Plus Jakarta Sans"
+     }
+    ],
+    "campaigns": [],
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ]
+    }
+   },
+   {
+    "url": "https://nile.example/",
+    "colors": [
+     {
+      "hex": "#1f4fd6",
+      "uses": 9,
+      "from": ".btn"
+     },
+     {
+      "hex": "#E8833A",
+      "uses": 4,
+      "from": "a:hover"
+     },
+     {
+      "hex": "nothex",
+      "uses": 1
+     }
+    ],
+    "neutrals": [
+     {
+      "hex": "#111111",
+      "uses": 20,
+      "role": "ink",
+      "from": "body"
+     },
+     {
+      "hex": "#ffffff",
+      "uses": 30,
+      "role": "surface",
+      "from": "body"
+     }
+    ],
+    "fonts": [
+     {
+      "family": "Inter",
+      "role": "heading",
+      "from": "h1"
+     },
+     {
+      "family": " Plus Jakarta Sans ",
+      "role": "body",
+      "from": "body"
+     }
+    ],
+    "logosPng": [
+     {
+      "key": "k1",
+      "png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "url": "https://nile.example/logo.svg",
+      "from": "header img",
+      "hint": "header",
+      "meas": {
+       "lum": 0.2,
+       "tone": "dark",
+       "box": false
+      }
+     },
+     {
+      "key": "k2",
+      "png": "data:image/png;base64,R0lGODlhAQABAAAAACw=",
+      "url": "",
+      "from": "inline svg",
+      "recoloured": true,
+      "meas": {
+       "lum": 0.9,
+       "tone": "light",
+       "box": true
+      }
+     }
+    ]
+   },
+   "https://nile.example"
+  ],
+  "out": {
+   "ret": 3,
+   "after": {
+    "id": "c1",
+    "name": "Nile",
+    "media": [
+     {
+      "id": "m03jmylj",
+      "name": "Logo from website",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true,
+      "lum": 0.2,
+      "tone": "dark",
+      "box": false
+     },
+     {
+      "id": "mzbfwwgp",
+      "name": "Logo from website",
+      "data": "data:image/png;base64,R0lGODlhAQABAAAAACw=",
+      "logo": true,
+      "lum": 0.9,
+      "tone": "light",
+      "box": true
+     }
+    ],
+    "findings": [
+     {
+      "id": "ap",
+      "cat": "brandid",
+      "web": "brand",
+      "brandKind": "font",
+      "status": "approved",
+      "font": "Plus Jakarta Sans",
+      "orig": "Plus Jakarta Sans"
+     },
+     {
+      "id": "fmkorf98",
+      "cat": "brandid",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": true,
+      "isNew": false,
+      "src": null,
+      "ev": "#1F4FD6 — .btn; #E8833A — a:hover",
+      "web": "brand",
+      "pageUrl": "https://nile.example/",
+      "brandKind": "colors",
+      "orig": "[[\"#1F4FD6\",\"#E8833A\"],\"#111111\"]",
+      "text": "Brand colours: #1F4FD6, #E8833A",
+      "colors": [
+       "#1F4FD6",
+       "#E8833A"
+      ],
+      "ink": "#111111",
+      "surface": "#FFFFFF",
+      "evs": [
+       {
+        "hex": "#1F4FD6",
+        "from": ".btn"
+       },
+       {
+        "hex": "#E8833A",
+        "from": "a:hover"
+       },
+       {
+        "hex": "#111111",
+        "from": "body"
+       },
+       {
+        "hex": "#FFFFFF",
+        "from": "body"
+       }
+      ]
+     },
+     {
+      "id": "fizkkhjr",
+      "cat": "brandid",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": true,
+      "isNew": false,
+      "src": null,
+      "ev": "header img — https://nile.example/logo.svg",
+      "web": "brand",
+      "pageUrl": "https://nile.example/",
+      "brandKind": "logo",
+      "orig": "lg:k1",
+      "logo": "m03jmylj",
+      "logoUrl": "https://nile.example/logo.svg",
+      "share": false,
+      "hint": "header",
+      "recoloured": false,
+      "lum": 0.2,
+      "tone": "dark",
+      "box": false,
+      "text": "Logo: https://nile.example/logo.svg"
+     },
+     {
+      "id": "fyv0n0fe",
+      "cat": "brandid",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": true,
+      "isNew": false,
+      "src": null,
+      "ev": "inline svg",
+      "web": "brand",
+      "pageUrl": "https://nile.example/",
+      "brandKind": "logo",
+      "orig": "lg:k2",
+      "logo": "mzbfwwgp",
+      "logoUrl": "",
+      "share": false,
+      "hint": null,
+      "recoloured": true,
+      "lum": 0.9,
+      "tone": "light",
+      "box": true,
+      "text": "Logo: inline svg (light version, colour chosen by BrandPilot)"
+     }
+    ],
+    "campaigns": [],
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "fn": "deEntCo",
+  "in": [
+   {
+    "id": "c1",
+    "name": "Nile",
+    "media": [],
+    "findings": [
+     {
+      "id": "f1",
+      "text": "It&rsquo;s &amp; ours",
+      "ev": "&quot;quote&quot;"
+     },
+     {
+      "id": "f2",
+      "text": "plain"
+     }
+    ],
+    "campaigns": [],
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ]
+    },
+    "sources": [
+     {
+      "id": "s1",
+      "text": "Caf&eacute; &#039;Nile&#039;"
+     }
+    ]
+   }
+  ],
+  "out": {
+   "after": {
+    "id": "c1",
+    "name": "Nile",
+    "media": [],
+    "findings": [
+     {
+      "id": "f1",
+      "text": "It’s & ours",
+      "ev": "\"quote\""
+     },
+     {
+      "id": "f2",
+      "text": "plain"
+     }
+    ],
+    "campaigns": [],
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ]
+    },
+    "sources": [
+     {
+      "id": "s1",
+      "text": "Caf&eacute; 'Nile'"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "fn": "brandFont",
+  "in": [
+   "Inter"
+  ],
+  "out": {
+   "key": "sans",
+   "match": true
+  }
+ },
+ {
+  "fn": "brandFont",
+  "in": [
+   "Playfair Display"
+  ],
+  "out": {
+   "key": "serif",
+   "match": true
+  }
+ },
+ {
+  "fn": "brandFont",
+  "in": [
+   "Nunito"
+  ],
+  "out": {
+   "key": "round",
+   "match": true
+  }
+ },
+ {
+  "fn": "brandFont",
+  "in": [
+   "Noto Sans Arabic"
+  ],
+  "out": {
+   "key": "sans",
+   "match": true
+  }
+ },
+ {
+  "fn": "brandFont",
+  "in": [
+   "Amiri"
+  ],
+  "out": {
+   "key": "serif",
+   "match": true
+  }
+ },
+ {
+  "fn": "brandFont",
+  "in": [
+   "Comic Neue"
+  ],
+  "out": {
+   "key": "sans",
+   "match": false
+  }
+ },
+ {
+  "fn": "brandFont",
+  "in": [
+   ""
+  ],
+  "out": {
+   "key": "sans",
+   "match": false
+  }
+ },
+ {
+  "fn": "brandFont",
+  "in": [
+   "Source Serif Pro"
+  ],
+  "out": {
+   "key": "serif",
+   "match": true
+  }
+ },
+ {
+  "fn": "brandFont",
+  "in": [
+   "PT Sans"
+  ],
+  "out": {
+   "key": "sans",
+   "match": true
+  }
+ },
+ {
+  "fn": "mediaOf",
+  "in": [
+   {
+    "id": "c1",
+    "name": "Nile",
+    "media": [
+     {
+      "id": "m1",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     },
+     {
+      "id": "m2",
+      "name": "p",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg=="
+     },
+     {
+      "id": "m3",
+      "name": "lib",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "lib": true
+     }
+    ],
+    "findings": [],
+    "campaigns": [],
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ]
+    }
+   }
+  ],
+  "out": {
+   "ret": [
+    {
+     "id": "m2",
+     "name": "p",
+     "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg=="
+    }
+   ],
+   "after": {
+    "id": "c1",
+    "name": "Nile",
+    "media": [
+     {
+      "id": "m1",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     },
+     {
+      "id": "m2",
+      "name": "p",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg=="
+     },
+     {
+      "id": "m3",
+      "name": "lib",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "lib": true
+     }
+    ],
+    "findings": [],
+    "campaigns": [],
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "fn": "logoUsed",
+  "in": [
+   {
+    "id": "c1",
+    "name": "Nile",
+    "media": [
+     {
+      "id": "m1",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     },
+     {
+      "id": "m2",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     },
+     {
+      "id": "m3",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     },
+     {
+      "id": "m4",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     }
+    ],
+    "findings": [
+     {
+      "id": "f",
+      "logo": "m3"
+     }
+    ],
+    "campaigns": [
+     {
+      "brief": {
+       "logos": [
+        "m2"
+       ]
+      }
+     }
+    ],
+    "brand": {
+     "colors": [],
+     "logos": [
+      {
+       "id": "m1",
+       "use": "auto"
+      }
+     ]
+    }
+   }
+  ],
+  "out": {
+   "ret": [
+    true,
+    true,
+    true,
+    false
+   ],
+   "after": {
+    "id": "c1",
+    "name": "Nile",
+    "media": [
+     {
+      "id": "m1",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     },
+     {
+      "id": "m2",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     },
+     {
+      "id": "m3",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     },
+     {
+      "id": "m4",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     }
+    ],
+    "findings": [
+     {
+      "id": "f",
+      "logo": "m3"
+     }
+    ],
+    "campaigns": [
+     {
+      "brief": {
+       "logos": [
+        "m2"
+       ]
+      }
+     }
+    ],
+    "brand": {
+     "colors": [],
+     "logos": [
+      {
+       "id": "m1",
+       "use": "auto"
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "fn": "lmeta",
+  "in": [
+   {
+    "id": "c1",
+    "name": "Nile",
+    "media": [
+     {
+      "id": "m1",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true,
+      "lum": 0.5,
+      "tone": "mid",
+      "box": true
+     }
+    ],
+    "findings": [],
+    "campaigns": [],
+    "brand": {
+     "colors": [],
+     "logos": [
+      {
+       "id": "m1",
+       "use": "dark",
+       "lum": 0.1
+      }
+     ]
+    }
+   }
+  ],
+  "out": {
+   "ret": {
+    "lum": 0.1,
+    "tone": "mid",
+    "box": true,
+    "use": "dark"
+   },
+   "after": {
+    "id": "c1",
+    "name": "Nile",
+    "media": [
+     {
+      "id": "m1",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true,
+      "lum": 0.5,
+      "tone": "mid",
+      "box": true
+     }
+    ],
+    "findings": [],
+    "campaigns": [],
+    "brand": {
+     "colors": [],
+     "logos": [
+      {
+       "id": "m1",
+       "use": "dark",
+       "lum": 0.1
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "fn": "bInUse",
+  "in": [
+   {
+    "id": "c1",
+    "name": "Nile",
+    "media": [
+     {
+      "id": "m1",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     }
+    ],
+    "findings": [
+     {
+      "id": "f1",
+      "cat": "brandid",
+      "web": "brand",
+      "brandKind": "colors",
+      "colors": [
+       "#112233",
+       "#445566",
+       "#778899"
+      ],
+      "ink": "#101010",
+      "surface": "#FAFAFA",
+      "status": "approved"
+     },
+     {
+      "id": "f2",
+      "cat": "brandid",
+      "web": "brand",
+      "brandKind": "font",
+      "font": "Playfair Display",
+      "status": "approved"
+     },
+     {
+      "id": "f3",
+      "cat": "brandid",
+      "web": "brand",
+      "brandKind": "logo",
+      "logo": "m1",
+      "lum": 0.3,
+      "tone": "dark",
+      "box": false,
+      "status": "approved"
+     }
+    ],
+    "campaigns": [],
+    "brand": {
+     "colors": [],
+     "logos": [
+      {
+       "id": "m1",
+       "use": "auto",
+       "from": "f3"
+      }
+     ],
+     "from": {
+      "colors": "f1"
+     }
+    }
+   }
+  ],
+  "out": {
+   "ret": [
+    true,
+    false,
+    true
+   ],
+   "after": {
+    "id": "c1",
+    "name": "Nile",
+    "media": [
+     {
+      "id": "m1",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     }
+    ],
+    "findings": [
+     {
+      "id": "f1",
+      "cat": "brandid",
+      "web": "brand",
+      "brandKind": "colors",
+      "colors": [
+       "#112233",
+       "#445566",
+       "#778899"
+      ],
+      "ink": "#101010",
+      "surface": "#FAFAFA",
+      "status": "approved"
+     },
+     {
+      "id": "f2",
+      "cat": "brandid",
+      "web": "brand",
+      "brandKind": "font",
+      "font": "Playfair Display",
+      "status": "approved"
+     },
+     {
+      "id": "f3",
+      "cat": "brandid",
+      "web": "brand",
+      "brandKind": "logo",
+      "logo": "m1",
+      "lum": 0.3,
+      "tone": "dark",
+      "box": false,
+      "status": "approved"
+     }
+    ],
+    "campaigns": [],
+    "brand": {
+     "colors": [],
+     "logos": [
+      {
+       "id": "m1",
+       "use": "auto",
+       "from": "f3"
+      }
+     ],
+     "from": {
+      "colors": "f1"
+     },
+     "logo": "m1"
+    }
+   }
+  }
+ },
+ {
+  "fn": "newCompany",
+  "in": [
+   {
+    "name": "Nile",
+    "id": "c9",
+    "data": {
+     "meta": [
+      {
+       "date": "2026-01-01",
+       "platform": "facebook",
+       "format": "video"
+      }
+     ],
+     "ga4": [],
+     "gsc": [],
+     "leads": []
+    },
+    "media": [
+     {
+      "id": "m1",
+      "name": "Logo",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+      "logo": true
+     }
+    ],
+    "brand": {
+     "colors": [
+      "#000000"
+     ],
+     "logo": "m1"
+    },
+    "findings": [
+     {
+      "id": "f1",
+      "text": "A &amp; B",
+      "ev": "x"
+     }
+    ],
+    "sources": [
+     {
+      "id": "s1",
+      "text": "&lt;b&gt;"
+     }
+    ],
+    "campaigns": [
+     {
+      "name": "Grow leads from LinkedIn with a clear offer for the",
+      "recTitle": "Grow leads from LinkedIn with a clear offer for the clinic owners"
+     },
+     {
+      "name": "Short",
+      "recTitle": "Short"
+     }
+    ],
+    "zz": 1
+   }
+  ],
+  "out": {
+   "id": "c9",
+   "name": "Nile",
+   "industry": "",
+   "website": "",
+   "objective": "",
+   "socials": {
+    "facebook": "",
+    "instagram": "",
+    "linkedin": ""
+   },
+   "sources": [
+    {
+     "id": "s1",
+     "text": "<b>"
+    }
+   ],
+   "media": [
+    {
+     "id": "m1",
+     "name": "Logo",
+     "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==",
+     "logo": true
+    }
+   ],
+   "findings": [
+    {
+     "id": "f1",
+     "text": "A & B",
+     "ev": "x"
+    }
+   ],
+   "kver": [],
+   "kdirty": false,
+   "data": {
+    "meta": [
+     {
+      "date": "2026-01-01",
+      "platform": "facebook"
+     }
+    ],
+    "ga4": [],
+    "gsc": [],
+    "leads": []
+   },
+   "imports": [],
+   "tasks": [],
+   "experiments": [],
+   "campaigns": [
+    {
+     "name": "Grow leads from LinkedIn with a clear offer for the",
+     "recTitle": "Grow leads from LinkedIn with a clear offer for the clinic owners"
+    },
+    {
+     "name": "Short",
+     "recTitle": "Short"
+    }
+   ],
+   "activeCamp": null,
+   "activity": [],
+   "chat": [],
+   "threads": [],
+   "learn": [],
+   "weekly": [],
+   "defs": {
+    "lead": "",
+    "qualified": "",
+    "customer": ""
+   },
+   "brand": {
+    "colors": [
+     "#000000"
+    ],
+    "logo": "m1",
+    "logos": [
+     {
+      "id": "m1",
+      "use": "auto",
+      "from": null
+     }
+    ]
+   },
+   "auto": {
+    "weekly": false,
+    "last": 0
+   },
+   "demo": null,
+   "zz": 1
+  }
+ }
+]
