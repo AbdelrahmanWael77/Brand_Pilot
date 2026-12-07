@@ -97,7 +97,7 @@
   const curSeries = (c) => serOf(c).find((s) => s.id === S.ui.sx) || null;
   const media = (c, id) => c.media.find((m) => m.id === id);
   const errMsg = (e, what) => e && e.code === 'images_daily' ? L('The free daily picture allowance of the image service (Cloudflare) is used up. It resets every day at 00:00 UTC.', 'نفدت حصة الصور المجانية اليومية لخدمة الصور (Cloudflare). تتجدد يومياً عند 00:00 بتوقيت UTC.') : e && e.status === 429 ? L('Too many requests — try again in a few minutes.', 'طلبات كثيرة — حاول بعد دقائق.')
-    : e && e.status === 503 ? (what === 'img' ? L('The image model is not set up on this server (CLOUDFLARE_ACCOUNT_ID / token). You can upload your own illustration instead.', 'نموذج الصور غير مُعدّ على هذا الخادم. يمكنك رفع رسمك الخاص بدلاً منه.') : L('The AI is not set up on this server.', 'الذكاء الاصطناعي غير مُعدّ على هذا الخادم.'))
+    : e && e.status === 503 ? (what === 'img' ? L('No image model is set up yet, so the post has no illustration. Upload your own picture, or ask your admin to add an image model.', 'نموذج الصور غير مُعدّ على هذا الخادم. يمكنك رفع رسمك الخاص بدلاً منه.') : L('The AI is not set up on this server.', 'الذكاء الاصطناعي غير مُعدّ على هذا الخادم.'))
     : e && e.status === 422 ? L('The selected AI model could not see the pictures. Choose a vision-capable model in Settings, or use the pixel measurement.', 'لم يستطع نموذج الذكاء الاصطناعي المختار رؤية الصور. اختر نموذجاً يرى الصور من الإعدادات أو استخدم قياس البكسلات.')
     : what === 'img' ? L('The illustration could not be made. Try again.', 'تعذّر إنشاء الرسم. حاول مجدداً.') : L('That did not work. Try again.', 'لم ينجح ذلك. حاول مجدداً.');
 
@@ -221,7 +221,7 @@
         if (pos[0] === 't') lh = h;
       }
     }
-    const face = (wt, px) => `${wt} ${px}px ${ar ? '"Noto Sans Arabic","Plus Jakarta Sans"' : '"Plus Jakarta Sans","Noto Sans Arabic"'},system-ui,sans-serif`;
+    const face = (wt, px) => `${wt} ${px}px ${ar ? '"IBM Plex Sans Arabic","Plus Jakarta Sans"' : '"Plus Jakarta Sans","IBM Plex Sans Arabic"'},system-ui,sans-serif`;
     g.direction = ar ? 'rtl' : 'ltr'; g.textAlign = ar ? 'right' : 'left'; g.textBaseline = 'alphabetic';
     const up = (s) => (st.upper && !ar ? String(s || '').toUpperCase() : String(s || ''));
     const textW = cover && lay === 'split' ? W * 0.48 - m : W - 2 * m;
@@ -424,10 +424,13 @@
   const swatches = (st) => `<span class="sx-sw" aria-hidden="true">${[st.bg[0], st.bg[1], st.accent, st.ink].filter(isHex).map((h) => `<i style="background:${h}"></i>`).join('')}</span>`;
   const styleState = (s) => (s.style ? chip('✓ ' + L('Signature style approved', 'الأسلوب المميز معتمد'), 'ok') : s.styleProp ? chip(L('Style waiting for your review', 'أسلوب بانتظار مراجعتك'), 'warn') : chip(L('Style not set yet', 'لم يُحدَّد الأسلوب بعد'), ''));
 
+  const hd7 = (t, p, x) => `<div class="ph"><div><h1>${t}</h1><p>${p}</p></div><div class="row">${x || ''}</div></div>`;
   function homeView(c) {
     const ss = serOf(c), R_ = typeof nxRun === 'function' ? nxRun(c) : { recs: [] }, all = creativesOf(c);
-    const head = ph(L('AI Content Series', 'سلاسل المحتوى الذكية'), L('Recurring branded posts in your own signature style. Teach BrandPilot how a series looks, give it a topic, approve a finished post.', 'منشورات متكررة بأسلوب علامتك المميز. علّم BrandPilot شكل السلسلة، أعطه موضوعاً، واعتمد منشوراً جاهزاً.'), `<button class="btn pri" data-a="sxNewT">${ic('plus', 16)}${L('New series', 'سلسلة جديدة')}</button>`);
-    const setup = S.ui.sxNew || !ss.length ? setupHTML(c, !ss.length) : '';
+    const head = S.ui.sxNew ? hd7(L('New content series', 'سلسلة محتوى جديدة'), L('A kind of post you make again and again, with one look.', 'نوع من المنشورات تنشره مرة بعد مرة، بمظهر واحد.'), `<button class="btn pri" type="submit" form="sxNewF">${ic('plus', 16)}${L('Create series', 'أنشئ السلسلة')}</button>`) : ph(L('AI Content Series', 'سلاسل المحتوى الذكية'), L('Recurring branded posts in your own signature style. Teach BrandPilot how a series looks, give it a topic, approve a finished post.', 'منشورات متكررة بأسلوب علامتك المميز. علّم BrandPilot شكل السلسلة، أعطه موضوعاً، واعتمد منشوراً جاهزاً.'), `<button class="btn pri" data-a="sxNewT">${ic('plus', 16)}${L('New series', 'سلسلة جديدة')}</button>`);
+    // P7 (owner 2026-11-21): the form opens after "New series"; with no series yet, one line and the button
+    // P7 (owner 2026-11-22): with no series yet, one line, "Create your first series" and the kinds of series as starting options
+    const setup = S.ui.sxNew ? setupHTML(c, false) : !ss.length ? `<section class="card sx-empty7"><p>${L('A series is a kind of post you make again and again, always with the same look.', 'السلسلة نوع من المنشورات تنشره مرة بعد مرة، دائماً بالمظهر نفسه.')}</p><button class="btn pri" data-a="sxNewT">${ic('plus', 16)}${L('Create your first series', 'أنشئ سلسلتك الأولى')}</button></section><section class="sx-start7" aria-labelledby="sx7h"><h2 id="sx7h">${L('Or start from a kind of series', 'أو ابدأ من نوع سلسلة')}</h2><ul>${TYPES().filter((t) => t[0] !== 'other').slice(0, 6).map((t) => `<li><button data-a="sxType7" data-v="${esc(t[0])}">${ic(t[5] || 'file', 18)}<span><b>${t[1]}</b><small>${t[2]}</small></span></button></li>`).join('')}</ul></section>` : '';
     const cards = ss.map((s) => {
       const st = fixStyle(styleOf(c, s)), mine = all.filter((k) => k.sid === s.id), refs = refsOf(c, s.id), rec = R_.recs.find((r) => r.sid === s.id), d = draftsOf(c)[s.id];
       const pics = mine.slice(-3).reverse().map((k) => cvHTML('h-' + k.id, specOf(c, s, k, { ill: k.ill, layout: k.layout, made: k.made }, 0, k.st), 0.3, k.copy.l1)).concat(refs.slice(-3).map((x) => `<img src="${media(c, x.img).data}" alt="${esc(L('Reference post', 'منشور مرجعي'))}" loading="lazy">`)).slice(0, 3);
@@ -500,6 +503,18 @@
       ${T ? `<div class="sx-kl"><span class="sx-kl-i">${ic(mode === 'none' ? 'book' : 'db', 16)}</span><span class="sx-kl-t">${what}</span><button type="button" class="btn sm ghost" data-a="sxKnowOpen">${f.knowOpen ? L('Done', 'تم') : L('Change', 'غيّر')}</button></div>${f.knowOpen ? `<div class="sx-kopen">${knowHTML(c, f, srcs)}</div>` : `<input type="hidden" name="srcMode" value="${mode}">`}` : `<p class="muted small sx-tnote">${L('Not sure? Pick “Something else” or just skip this — BrandPilot works it out from the name and what it is for.', 'لست متأكداً؟ اختر «شيء آخر» أو تخطَّ هذا — يستنتج BrandPilot النوع من الاسم والغرض.')}</p><input type="hidden" name="srcMode" value="${mode}">`}
       <input type="hidden" name="kind" value="${esc(kindOf(c, f))}">`;
   }
+  /* P7 (owner 2026-11-22): creating a series is 3 steps: Name and type → Past posts (optional) → Approve the style. */
+  const wzBar = (n) => `<ol class="wz7" aria-label="${esc(L('Steps', 'الخطوات'))}">${[L('Name and type', 'الاسم والنوع'), L('Past posts', 'منشورات سابقة'), L('Approve the style', 'اعتمد الأسلوب')].map((t, i) => `<li class="${i + 1 < n ? 'done' : i + 1 === n ? 'on' : ''}"${i + 1 === n ? ' aria-current="step"' : ''}><b>${i + 1 < n ? '✓' : i + 1}</b>${t}</li>`).join('')}</ol>`;
+  function wizHTML(c, s) {
+    const step = S.ui.sxWiz.step, st = fixStyle(styleOf(c, s));
+    if (step === 2) return `<section class="sx-wz7">${wzBar(2)}<h1>${L('Add a few past posts', 'أضف بعض المنشورات السابقة')}</h1><p class="muted">${L('Optional. BrandPilot learns the look of the series from them.', 'اختياري. يتعلّم BrandPilot شكل السلسلة منها.')}</p>${refsHTML(c, s, refsOf(c, s.id))}<div class="wz7-f"><button class="btn ghost" data-a="sxWiz" data-v="skip">${L('Skip', 'تخطَّ')}</button><button class="btn pri" data-a="sxWiz" data-v="3">${L('Next', 'التالي')}</button></div></section>`;
+    if (!s.styleProp && !s.style) s.styleProp = { style: JSON.parse(JSON.stringify(st)), read: 'kit', model: '', seen: 0, notes: [], refs: [], at: Date.now() };
+    const pst = fixStyle(s.styleProp ? s.styleProp.style : st);
+    const big = cvHTML('wz-' + s.id, () => ({ st: pst, copy: { l1: s.name + '.', l2: L('Same look, new topic.', 'نفس الشكل، موضوع جديد.'), sub: s.purpose || '', pts: [] }, ill: null, logo: pickLogo(c, pst.bg[0]), fmt: '1:1', layout: pst.layout, lang: lang(), slide: 0, slides: 1, kicker: s.name }), 0.5, L('Style preview', 'معاينة الأسلوب'));
+    return `<section class="sx-wz7">${wzBar(3)}<h1>${L('Approve the style', 'اعتمد الأسلوب')}</h1><p class="muted">${L('Every post in this series will look like this.', 'كل منشور في هذه السلسلة سيبدو هكذا.')}</p><div class="wz7-pv">${big}</div>
+      <details class="wz7-more"><summary>${L('Change colours or layout', 'غيّر الألوان أو التخطيط')}</summary>${styleHTML(c, s, st)}</details>
+      <div class="wz7-f"><button class="btn ghost" data-a="sxWiz" data-v="2">${L('Back', 'رجوع')}</button><button class="btn pri" data-a="sxWizOk" data-v="${esc(s.id)}">${ic('check', 16)}${L('Approve the style', 'اعتمد الأسلوب')}</button></div></section>`;
+  }
   function setupHTML(c, first) {
     const f = SX.form || (SX.form = { name: '', purpose: '', channel: 'linkedin', objective: 'engagement', kind: '', audience: '', sources: [] });
     const ideas = typeof nxIdeas === 'function' ? nxIdeas(c).slice(0, 5) : [];
@@ -509,11 +524,8 @@
     const pill = (name, v, t, on, icn) => `<label class="sx-pill"><input type="radio" name="${name}" value="${v}" ${on ? 'checked' : ''} data-c="sxF">${icn ? ic(icn, 15) : ''}<span>${t}</span></label>`;
     const kinds = [['', L('Let BrandPilot work it out', 'دع BrandPilot يحدده')]].concat(KINDS().map(([k, t]) => [k, t.replace(/\s*\(.*\)$/, '')]));
     const H = KIND_HINT();
-    return `<section class="card sx-new" style="--sx-a:${st.bg[0]};--sx-b:${st.bg[1]};--sx-c:${st.accent}">
-      <header class="sx-new-h"><div><p class="sx-eyebrow">${L('AI Content Series', 'سلاسل المحتوى الذكية')}</p><h2>${L('New content series', 'سلسلة محتوى جديدة')}</h2><p>${L('A recurring kind of post with one purpose — BrandPilot keeps its look, suggests its topics and writes its posts.', 'نوع متكرر من المنشورات بغرض واحد — يحافظ BrandPilot على شكلها ويقترح مواضيعها ويكتب منشوراتها.')}</p>
-        ${first ? `<ol class="sx-new-how"><li>${L('Name it', 'سمِّها')}</li><li>${L('Add a few previous posts', 'أضف منشورات سابقة')}</li><li>${L('Approve the style', 'اعتمد الأسلوب')}</li><li>${L('Give a topic, get a post', 'أعطِ موضوعاً واحصل على منشور')}</li></ol>` : ''}</div>
-        ${first ? '' : `<button type="button" class="sx-new-x" data-a="sxNewT" aria-label="${esc(L('Close', 'إغلاق'))}">${ic('x', 18)}</button>`}</header>
-      <form data-s="sxCreate" class="sx-new-g">
+    return `${wzBar(1)}<section class="card sx-new" style="--sx-a:${st.bg[0]};--sx-b:${st.bg[1]};--sx-c:${st.accent}">
+      <form data-s="sxCreate" class="sx-new-g" id="sxNewF">
       <div class="sx-new-f">
         ${step(1, L('What do you want to post?', 'ماذا تريد أن تنشر؟'), L('Pick the closest one — it decides how BrandPilot writes.', 'اختر الأقرب — فهو يحدد طريقة كتابة BrandPilot.'), typeHTML(c, f, srcs))}
         ${step(2, L('Name it', 'سمِّها'), L('Short and recognisable — it appears on every post.', 'قصير ومميز — يظهر على كل منشور.'), `<input class="sx-big" name="name" required maxlength="60" dir="auto" value="${esc(f.name)}" data-i="sxF" placeholder="${esc((typeOf(f) || [])[7] || L('e.g. Build Smarter', 'مثال: Build Smarter'))}" aria-label="${esc(L('Series name', 'اسم السلسلة'))}">
@@ -523,7 +535,7 @@
         ${step(3, L('Where and why', 'أين ولماذا'), '', `<div class="sx-pickrow"><span class="small"><b>${L('Main channel', 'القناة الرئيسية')}</b></span><div class="sx-pills" role="radiogroup">${['linkedin', 'instagram', 'facebook'].map((k) => pill('channel', k, CHN[k], f.channel === k)).join('')}</div></div>
           <div class="sx-pickrow"><span class="small"><b>${L('Goal', 'الهدف')}</b></span><div class="sx-pills" role="radiogroup">${Object.keys(NXO).map((k) => pill('objective', k, nxL(NXO[k]), f.objective === k)).join('')}</div></div>`)}
       </div>
-      <aside class="sx-new-pv" aria-label="${esc(L('Preview', 'معاينة'))}"><p class="small muted">${L('Preview', 'معاينة')}</p>
+      <aside class="sx-new-pv" aria-label="${esc(L('Preview', 'معاينة'))}">
         <div class="sx-pvc"><div class="sx-pvc-art">${lg ? `<img src="${media(c, lg.id).data}" alt="" class="sx-pvc-lg">` : ''}<i></i><strong data-pv="name" dir="auto">${esc(f.name || L('Your series name', 'اسم سلسلتك'))}</strong><span>${L('Same look, new topic.', 'نفس الشكل، موضوع جديد.')}</span></div>
           <div class="sx-pvc-b"><p data-pv="purpose" dir="auto">${esc(f.purpose || L('What the series is for appears here.', 'يظهر هنا الغرض من السلسلة.'))}</p>
           <p class="sx-meta"><span class="sx-chip" data-pv="kind">${esc((typeOf(f) || [0, L('Series', 'سلسلة')])[1])}</span><span class="sx-chip" data-pv="channel">${CHN[f.channel] || 'LinkedIn'}</span></p>
@@ -534,15 +546,16 @@
   }
 
   function seriesView(c, s) {
+    if (S.ui.sxWiz && S.ui.sxWiz.sid === s.id) return wizHTML(c, s);
     const st = fixStyle(styleOf(c, s)), d = draftOf(c, s), refs = refsOf(c, s.id), mine = creativesOf(c).filter((k) => k.sid === s.id).reverse();
     const lg = pickLogo(c, st.bg[0]);
     const head = `<div class="sx-top"><button class="linklike" data-a="sxHome">${S.lang === 'ar' ? '→' : '←'} ${L('All series', 'كل السلاسل')}</button><button class="btn sm ghost sx-del" data-a="sxDel" data-v="${esc(s.id)}">${ic('x', 14)}<span>${L('Delete series', 'احذف السلسلة')}</span></button></div>
-      <header class="sx-hero" style="--sx-a:${st.bg[0]};--sx-b:${st.bg[1]};--sx-c:${st.accent}"><div><p class="sx-eyebrow">${L('AI Content Series', 'سلاسل المحتوى الذكية')}</p><h1 dir="auto">${esc(s.name)}</h1>${s.purpose ? `<p dir="auto">${esc(s.purpose)}</p>` : ''}<p class="sx-meta">${styleState(s)}${chip(CHN[s.channel] || 'LinkedIn')}${chip(nxL(NXO[s.objective] || NXO.engagement))}${chip(mine.length + ' ' + L('posts', 'منشور'))}</p></div>${swatches(st)}</header>`;
+      <div class="ph sx-ph7"><div><h1><bdi>${esc(s.name)}</bdi></h1>${s.purpose ? `<p><bdi>${esc(s.purpose)}</bdi></p>` : ''}<p class="sx-meta7">${[s.style ? L('Style approved', 'الأسلوب معتمد') : s.styleProp ? L('Style waiting for your review', 'أسلوب بانتظار مراجعتك') : L('Style not set yet', 'لم يُحدَّد الأسلوب بعد'), CHN[s.channel] || 'LinkedIn', nxL(NXO[s.objective] || NXO.engagement), L(mine.length + ' posts', fmt(mine.length) + ' منشور')].join(' · ')}</p></div></div>`;
     const warnLogo = !lg ? `<p class="note w">${L('No official logo in the brand kit — the post is made without one. BrandPilot never draws a logo. Add it under Your company → Brand.', 'لا شعار رسمي في هوية العلامة — يُصنع المنشور بدونه. لا يرسم BrandPilot شعاراً أبداً. أضفه من شركتك ← الهوية.')}</p>` : !lg.ok ? `<p class="note w">${L('Your logo versions are all meant for light backgrounds; it may be hard to read on this background. Add a light version in the brand kit.', 'نسخ شعارك مخصصة للخلفيات الفاتحة؛ قد يصعب رؤيته على هذه الخلفية. أضف نسخة فاتحة في الهوية.')}</p>` : '';
     const au = SX.autoU || (SX.autoU = {});
     if (!au[s.id] && !s.kind && !s.undProp && String(s.purpose || '').trim().length < 40 && subjectOf(c, s).length) { au[s.id] = 1; setTimeout(() => aiUnderstand(c, s, true), 0); }
     if (!d.drafted && !d.copy.l1 && !d.vars.length && !s.topicAI && !SX.autoT[s.id] && !topicIdeas(c, s, null).length) { SX.autoT[s.id] = 1; setTimeout(() => aiTopics(c, s, true), 0); }
-    return head + `<div class="sx-ws"><div class="sx-main">${composerHTML(c, s, d, st)}${warnLogo}${resultsHTML(c, s, d)}${postsHTML(c, s, mine)}</div><aside class="sx-side">${aboutHTML(c, s)}${styleHTML(c, s, st)}${refsHTML(c, s, refs)}${learnHTML(c, s)}</aside></div>` + zoomHTML(c) + pvHTML(c);
+    return head + `<div class="sx-ws sx-ws7"><div class="sx-main">${composerHTML(c, s, d, st)}${warnLogo}${resultsHTML(c, s, d)}${postsHTML(c, s, mine)}<details class="sx-set7"><summary>${L('Series settings: style, past posts and what it is about', 'إعدادات السلسلة: الأسلوب والمنشورات السابقة وموضوعها')}</summary><div class="sx-side">${aboutHTML(c, s)}${styleHTML(c, s, st)}${refsHTML(c, s, refs)}${learnHTML(c, s)}</div></details></div></div>` + zoomHTML(c) + pvHTML(c);
   }
 
   function composerHTML(c, s, d, st) {
@@ -550,7 +563,7 @@
     const recBox = d.rec ? `<div class="sx-recbox"><p class="small"><b>${L('From a recommendation', 'من توصية')}</b> ${nxBadge(d.rec.level)} · ${L('Goal', 'الهدف')}: ${nxL(NXO[d.rec.objective] || NXO.engagement)} · ${CHN[d.rec.channel] || ''} · ${L('Format', 'الشكل')}: ${nxL(NXF[d.rec.format] || NXF.single)}</p>${d.rec.why ? `<p class="small" dir="auto">${esc(d.rec.why)}</p>` : ''}${d.rec.measure ? `<p class="muted small" dir="auto">${esc(d.rec.measure)}</p>` : ''}</div>` : '';
     const step = !d.drafted && !d.copy.l1 ? 1 : !d.vars.length ? 2 : 3;
     const steps = [L('Topic', 'الموضوع'), L('Words', 'الكلمات'), L('Creatives', 'التصاميم')].map((t, i) => `<li class="${i + 1 < step ? 'done' : i + 1 === step ? 'on' : ''}">${t}</li>`).join('');
-    const topicRow = `<form class="sx-topic" data-s="sxPrep" data-v="${esc(s.id)}"><label class="sr-only" for="sxT">${L('Topic', 'الموضوع')}</label><input id="sxT" name="t" dir="auto" maxlength="200" value="${esc(d.topic)}" placeholder="${esc(L('What is the next post about?', 'عن ماذا المنشور التالي؟'))}"><button class="btn pri" ${busy ? 'disabled' : ''}>${busy ? L('Preparing…', 'جارٍ التجهيز…') : d.drafted ? L('Re-draft with AI', 'أعد الصياغة بالذكاء') : L('Prepare with AI', 'جهّز بالذكاء الاصطناعي')}</button></form>
+    const topicRow = `<form class="sx-topic" data-s="sxPrep" data-v="${esc(s.id)}"><label class="sr-only" for="sxT">${L('Topic', 'الموضوع')}</label><input id="sxT" name="t" dir="auto" maxlength="200" value="${esc(d.topic)}" placeholder="${esc(L('What\'s the topic of the next post?', 'ما موضوع المنشور التالي؟'))}"><button class="btn pri" ${busy ? 'disabled' : ''}>${busy ? L('Preparing…', 'جارٍ التجهيز…') : noAI() ? L('Write the post', 'اكتب المنشور') : d.drafted ? L('Re-draft with AI', 'أعد الصياغة بالذكاء') : L('Prepare with AI', 'جهّز بالذكاء الاصطناعي')}</button></form>${noAI() ? `<p class="muted small sx-noai">${L('No AI model is set up, so you write the words and BrandPilot builds the design. Add a model in Settings to draft with AI.', 'لا يوجد نموذج ذكاء اصطناعي، لذا تكتب الكلمات ويبني BrandPilot التصميم. أضف نموذجاً من الإعدادات للصياغة بالذكاء الاصطناعي.')}</p>` : ''}
       <div class="sx-opts" role="group" aria-label="${esc(L('Format', 'الشكل'))}">${[['single', L('Single image', 'صورة واحدة')], ['carousel', L('Carousel', 'منشور دوّار')]].map(([k, t]) => `<button class="sx-seg ${d.fmt === k ? 'on' : ''}" aria-pressed="${d.fmt === k}" data-a="sxFmt" data-v="${k}">${t}</button>`).join('')}<span class="sx-sp"></span>${[['1:1', '1:1'], ['4:5', '4:5']].map(([k, t]) => `<button class="sx-seg ${aspectOf(c, s, d) === k ? 'on' : ''}" aria-pressed="${aspectOf(c, s, d) === k}" data-a="sxAsp" data-v="${k}" title="${k === '4:5' ? L('Portrait — more space in the feed', 'طولي — مساحة أكبر في الخلاصة') : L('Square', 'مربع')}">${t}</button>`).join('')}<span class="sx-sp"></span>${['en', 'ar'].map((k) => `<button class="sx-seg ${d.lang === k ? 'on' : ''}" aria-pressed="${d.lang === k}" data-a="sxLang" data-v="${k}">${k === 'en' ? 'English' : 'العربية'}</button>`).join('')}</div>`;
     const words = d.drafted || d.copy.l1 ? wordsHTML(c, s, d) : '';
     return `<section class="card sx-comp"><div class="sx-comp-h"><h2>${L('New post', 'منشور جديد')}</h2><ol class="sx-steps">${steps}</ol>${d.topic || d.vars.length ? `<button class="btn sm ghost" data-a="sxReset" data-v="${esc(s.id)}">${L('Start over', 'ابدأ من جديد')}</button>` : ''}</div>${recBox}${topicRow}${step === 1 && !busy ? topicsHTML(c, s, rec) : ''}${words}</section>`;
@@ -565,13 +578,14 @@
     ((s.topicAI || {}).items || []).forEach((x) => add(x.t, 'ai', x.why, x.fmt));
     return out;
   }
+  function noAI() { return typeof aiStatus === 'function' && aiStatus() === false; }
   function topicsHTML(c, s, rec) {
     const ideas = topicIdeas(c, s, rec).slice(0, 8), busy = SX.busy['topics-' + s.id], ai = s.topicAI;
     const tag = (i) => i.src === 'rec' ? chip(L('Recommended from your results', 'موصى به من نتائجك'), 'ok') : i.src === 'list' ? chip(L('Your topic list', 'قائمة مواضيعك')) : chip(L('AI idea', 'فكرة ذكاء اصطناعي'));
-    return `<div class="sx-tops"><div class="sx-tops-h"><div><h3>${L('Topic ideas for', 'أفكار مواضيع لـ')} <span dir="auto">${esc(s.name)}</span></h3><p class="muted small">${L('Pick one — BrandPilot writes the words in the series style. Or type your own topic above.', 'اختر واحداً — يكتب BrandPilot الكلمات بأسلوب السلسلة. أو اكتب موضوعك أعلاه.')}</p></div>
-      <button class="btn sm" data-a="sxTopics" data-v="${esc(s.id)}" ${busy ? 'disabled' : ''}>${busy ? L('Thinking of topics…', 'جارٍ التفكير في مواضيع…') : ai ? L('More ideas', 'أفكار أخرى') : L('Suggest topics with AI', 'اقترح مواضيع بالذكاء الاصطناعي')}</button></div>
+    return `<div class="sx-tops"><div class="sx-tops-h"><div><h3>${L('Topic ideas for', 'أفكار مواضيع لـ')} <span dir="auto">${esc(s.name)}</span></h3><p class="muted small">${noAI() ? '' : L('Pick one — BrandPilot writes the words in the series style. Or type your own topic above.', 'اختر واحداً — يكتب BrandPilot الكلمات بأسلوب السلسلة. أو اكتب موضوعك أعلاه.')}</p></div>
+      ${noAI() ? '' : `<button class="btn sm" data-a="sxTopics" data-v="${esc(s.id)}" ${busy ? 'disabled' : ''}>${busy ? L('Thinking of topics…', 'جارٍ التفكير في مواضيع…') : ai ? L('More ideas', 'أفكار أخرى') : L('Suggest topics with AI', 'اقترح مواضيع بالذكاء الاصطناعي')}</button>`}</div>
       ${ideas.length ? `<div class="sx-tl">${ideas.map((i) => `<button class="sx-ti" data-a="sxIdea" data-v="${esc(s.id)}" data-k="${esc(i.t)}" data-f="${esc(i.fmt)}"><span class="sx-tt" dir="auto">${esc(i.t)}</span>${i.why ? `<span class="sx-tw" dir="auto">${esc(i.why)}</span>` : ''}<span class="sx-tm">${tag(i)}${i.fmt === 'carousel' ? chip(L('Carousel', 'منشور دوّار')) : ''}</span></button>`).join('')}</div>`
-        : busy ? `<p class="muted small">${L('BrandPilot is thinking of topics for this series…', 'يفكر BrandPilot في مواضيع لهذه السلسلة…')}</p>` : SX.tErr && SX.tErr[s.id] ? `<p class="note w small">${L('The AI could not suggest topics this time', 'تعذّر على الذكاء الاصطناعي اقتراح مواضيع هذه المرة')} (${esc(SX.tErr[s.id])}). ${L('Use “Suggest topics with AI” to try again, or type your own topic above.', 'استخدم «اقترح مواضيع بالذكاء الاصطناعي» للمحاولة مجدداً، أو اكتب موضوعك أعلاه.')}</p>` : `<p class="muted small">${L('No topic ideas yet. Ask the AI, or type your own topic above.', 'لا أفكار مواضيع بعد. اطلبها من الذكاء الاصطناعي، أو اكتب موضوعك أعلاه.')}</p>`}
+        : busy ? `<p class="muted small">${L('BrandPilot is thinking of topics for this series…', 'يفكر BrandPilot في مواضيع لهذه السلسلة…')}</p>` : SX.tErr && SX.tErr[s.id] ? `<p class="note w small">${L('The AI could not suggest topics this time', 'تعذّر على الذكاء الاصطناعي اقتراح مواضيع هذه المرة')} (${esc(SX.tErr[s.id])}). ${L('Use “Suggest topics with AI” to try again, or type your own topic above.', 'استخدم «اقترح مواضيع بالذكاء الاصطناعي» للمحاولة مجدداً، أو اكتب موضوعك أعلاه.')}</p>` : `<p class="muted small">${(noAI() ? L('No topic ideas yet — type your topic above.', 'لا أفكار مواضيع بعد — اكتب موضوعك أعلاه.') : L('No topic ideas yet. Ask the AI, or type your own topic above.', 'لا أفكار مواضيع بعد. اطلبها من الذكاء الاصطناعي، أو اكتب موضوعك أعلاه.'))}</p>`}
       ${ai && ai.subject ? `<p class="muted small">${L(`These ideas are about ${esc(s.name)} itself — ${ai.subject} approved fact(s) name it.`, `هذه الأفكار عن ${esc(s.name)} نفسها — ${ai.subject} حقيقة معتمدة تذكرها.`)}</p>` : ''}
       ${ai && !ai.facts && s.knowledge !== 'none' ? `<p class="muted small">${L('These AI ideas come from the series purpose only — approve facts in Your company for ideas closer to what you do.', 'أفكار الذكاء الاصطناعي هذه من غرض السلسلة فقط — اعتمد حقائق في شركتك لأفكار أقرب لعملك.')}</p>` : ''}</div>`;
   }
@@ -626,7 +640,7 @@
             ${d.facts && d.facts.length ? `<details class="sx-kn"><summary>${ic('book', 14)}${L('Approved knowledge used', 'المعرفة المعتمدة المستخدمة')} <b>${d.facts.length}</b></summary><ul>${d.facts.map((f) => `<li dir="auto">${esc(f.text)}</li>`).join('')}</ul></details>` : ''}
           </div>
         </div>
-        ${warn ? `<div class="note w small">${d.warn && d.warn.length ? `<p>${L('Numbers not found in your approved knowledge', 'أرقام غير موجودة في معرفتك المعتمدة')}: <b>${esc(d.warn.join(', '))}</b></p>` : ''}${d.claims && d.claims.length ? `<p>${L('Statements about the company to check', 'عبارات عن الشركة يجب التحقق منها')}:</p><ul>${d.claims.map((x) => `<li dir="auto">${esc(x)}</li>`).join('')}</ul>` : ''}<label><input type="checkbox" data-c="sxAck" ${d.ack ? 'checked' : ''}> ${L('I checked these', 'تحققت منها')}</label></div>` : ''}
+        ${warn && !d.vars.length ? flagsHTML(d) : ''}
       </div>
     </div>
     <div class="sx-genbar"><div class="sx-gt"><b>${d.vars.length ? L('Happy with the words?', 'راضٍ عن الكلمات؟') : L('Ready for the creatives', 'جاهز للتصاميم')}</b><span class="small">${L('Each creative: a new illustration in the series style + your official logo + this text as real type. You can edit the words after generating.', 'كل تصميم: رسم جديد بأسلوب السلسلة + شعارك الرسمي + هذا النص ككتابة حقيقية. يمكنك تعديل الكلمات بعد الإنشاء.')}</span></div><button class="btn pri" data-a="sxGen" data-v="${esc(s.id)}" ${busy || !d.copy.l1.trim() ? 'disabled' : ''}>${ic('spark', 16)}${d.vars.length ? L('Make 2 new creatives', 'اصنع تصميمين جديدين') : L('Generate 2 creatives', 'أنشئ تصميمين')}</button></div>`;
@@ -639,13 +653,37 @@
     return `<div class="sx-part"><span class="sx-part-n">${L('Part', 'الجزء')} ${w.n}</span>${d.editOf ? `<span class="sx-chip">${L('Editing this part', 'تعديل هذا الجزء')}</span>` : ''}<span class="sx-part-t" dir="auto">${esc(tagOf(c, s))}</span><span class="sx-part-m small">${miss.length ? L('Fix in the caption: ', 'صحّح في النص المرافق: ') + miss.join(', ') : '✓ ' + L('Caption names the series, the part and the hashtag', 'النص يذكر السلسلة والجزء والوسم')}</span>${miss.length ? `<button class="btn sm" data-a="sxPartCap" data-v="${esc(s.id)}">${L('Fix the caption', 'صحّح النص')}</button>` : ''}</div>`;
   }
 
+  /* P7 (owner 2026-11-22): flagged statements on the post, each with one plain line and "Fix" (as in campaign Review
+     drafts). A flag is done when its number is no longer in the words, or when the user marks it "It's correct". */
+  function flagsOf(d) {
+    const ok = d.okF || [], txt = [d.copy.l1, d.copy.l2, d.copy.sub, ...(d.copy.pts || []), d.copy.caption, d.copy.cta, d.copy.foot].join(' '), nums = txt.match(/\d+(?:[.,]\d+)*/g) || [];
+    return (d.warn || []).filter((n) => nums.includes(n)).map((n) => ({ k: 'n:' + n, n, t: L(`“${n}” is not in your approved company info.`, `«${n}» غير موجود في معلومات شركتك المعتمدة.`) }))
+      .concat((d.claims || []).map((x, i) => ({ k: 'c:' + i, x, t: L('Check this claim: ', 'تحقّق من هذه العبارة: ') + x })))
+      .filter((f) => !ok.includes(f.k));
+  }
+  /* every flagged line with how it was cleared, as the server checks it on approval */
+  function flagsAll(d) {
+    const ok = d.okF || [], txt = [d.copy.l1, d.copy.l2, d.copy.sub, ...(d.copy.pts || []), d.copy.caption, d.copy.cta, d.copy.foot].join(' '), nums = txt.match(/\d+(?:[.,]\d+)*/g) || [];
+    return (d.warn || []).map((n) => ({ kind: 'number', text: n, state: ok.includes('n:' + n) ? 'checked' : nums.includes(n) ? 'open' : 'fixed' }))
+      .concat((d.claims || []).map((x, i) => ({ kind: 'claim', text: x, state: ok.includes('c:' + i) ? 'checked' : 'open' })));
+  }
+  const wordsOf = (d) => [d.copy.l1, d.copy.l2, d.copy.sub, ...(d.copy.pts || []), d.copy.caption, d.copy.cta, d.copy.foot].filter(Boolean).join('\n');
+  function flagsHTML(d) {
+    const F = flagsOf(d);
+    return `<div class="sx-flags7" data-flags7>${F.map((f) => `<p class="rv7-pb" role="note">${ic('alert', 15)}<span dir="auto">${esc(f.t)}</span><button class="btn sm" data-a="sxFix7" data-v="${esc(f.k)}">${L('Fix', 'أصلح')}</button><button class="btn sm ghost" data-a="sxOk7" data-v="${esc(f.k)}" ${SX.busy['ok-' + f.k] ? 'disabled' : ''}>${L("It's correct", 'صحيحة')}</button></p>`).join('')}</div>`;
+  }
+  function apBtn(s, d, pick) {
+    const F = flagsOf(d), n = F.length;
+    return n ? `<button class="btn pri" data-sxap data-a="sxFix7" data-v="${esc(F[0].k)}">${ic('alert', 16)}${L(`Fix ${n} ${n === 1 ? 'thing' : 'things'} first`, n === 1 ? 'أصلح أمراً واحداً أولاً' : n === 2 ? 'أصلح أمرين أولاً' : `أصلح ${fmt(n)} أمور أولاً`)}</button>`
+      : `<button class="btn pri" data-sxap data-a="sxApDl" data-v="${esc(s.id)}" ${pick && !SX.busy['ap-' + s.id] ? '' : 'disabled'}>${ic('check', 16)}${SX.busy['ap-' + s.id] ? L('Recording the approval…', 'جارٍ تسجيل الاعتماد…') : L('Approve and download', 'اعتمد ونزّل')}</button>`;
+  }
   function resultsHTML(c, s, d) {
     if (!d.vars.length) return '';
     const n = slidesOf(d);
     const card = (v, i) => {
       const on = d.pick === v.id, st = v.status;
       const body = st === 'pending' ? `<div class="sx-wait" style="aspect-ratio:${aspectOf(c, s, d) === '4:5' ? '4/5' : '1/1'}"><span class="sx-spin" aria-hidden="true"></span><b>${L('Painting the illustration…', 'جارٍ رسم الصورة…')}</b><span class="muted small">${L('Usually 5–40 seconds. The words and logo are added as soon as it arrives.', 'عادة 5–40 ثانية. تُضاف الكلمات والشعار فور وصوله.')}</span></div>`
-        : st === 'failed' ? `<div class="sx-wait bad" style="aspect-ratio:${aspectOf(c, s, d) === '4:5' ? '4/5' : '1/1'}"><b>${L('No illustration', 'لا يوجد رسم')}</b><span class="small">${esc(v.err || '')}</span><span class="row"><button class="btn sm" data-a="sxRe" data-v="${esc(v.id)}">${L('Try again', 'حاول مجدداً')}</button><label class="btn sm">${L('Upload your own', 'ارفع رسمك')}<input type="file" accept="image/png,image/jpeg,image/webp" data-c="sxOwnIll" data-v="${esc(v.id)}" class="sr-only"></label></span></div>`
+        : st === 'failed' ? `<div class="sx-wait bad" style="aspect-ratio:${aspectOf(c, s, d) === '4:5' ? '4/5' : '1/1'}"><b>${L('No illustration', 'لا يوجد رسم')}</b><span class="small">${esc(v.err || '')}</span><span class="row">${v.noModel ? '' : `<button class="btn sm" data-a="sxRe" data-v="${esc(v.id)}">${L('Try again', 'حاول مجدداً')}</button>`}<label class="btn sm">${L('Upload your own', 'ارفع رسمك')}<input type="file" accept="image/png,image/jpeg,image/webp" data-c="sxOwnIll" data-v="${esc(v.id)}" class="sr-only"></label></span></div>`
         : `<button class="sx-pv" data-a="sxZoom" data-v="${esc(v.id)}" aria-label="${esc(L('Inspect full size', 'افحص بالحجم الكامل'))}">${cvHTML('v-' + v.id, specOf(c, s, d, v, 0), 0.55)}</button>${n > 1 ? `<div class="sx-strip">${Array.from({ length: n - 1 }, (_, k) => cvHTML(`v-${v.id}-${k + 1}`, specOf(c, s, d, v, k + 1), 0.14, L('Slide', 'شريحة') + ' ' + (k + 2))).join('')}</div>` : ''}`;
       return `<article class="sx-var ${on ? 'on' : ''}">${body}<div class="sx-var-f">
         <label class="sx-pick"><input type="radio" name="sxpick" data-c="sxPick" value="${esc(v.id)}" ${on ? 'checked' : ''} ${st !== 'ready' ? 'disabled' : ''}> ${L('Option', 'خيار')} ${String.fromCharCode(65 + i)}</label>
@@ -654,11 +692,11 @@
       </div></article>`;
     };
     const pick = d.vars.find((v) => v.id === d.pick && v.status === 'ready');
-    const needAck = ((d.warn && d.warn.length) || (d.claims && d.claims.length)) && !d.ack;
+    const needAck = flagsOf(d).length > 0;
     return `<section class="sx-res"><div class="sx-res-h"><h2>${L('Compare and choose', 'قارن واختر')}</h2><button class="btn sm" data-a="sxMore" data-v="${esc(s.id)}" ${d.vars.some((v) => v.status === 'pending') ? 'disabled' : ''}>${L('Another variation', 'تنويع آخر')}</button></div>
-      <div class="sx-vars">${d.vars.map(card).join('')}</div>
-      <div class="sx-act"><button class="btn pri" data-a="sxSave" data-v="${esc(s.id)}" ${pick ? '' : 'disabled'}>${L('Save to series', 'احفظ في السلسلة')}</button><button class="btn" data-a="sxSave" data-v="${esc(s.id)}" data-k="approve" ${pick && !needAck ? '' : 'disabled'}>${ic('check', 16)}${L('Save and approve', 'احفظ واعتمد')}</button><button class="btn" data-a="sxViewV" data-v="${esc(pick ? pick.id : '')}" ${pick ? '' : 'disabled'}>${ic('eye', 16)}${L('Preview as a post', 'عاين كمنشور')}</button><button class="btn ghost" data-a="sxDl" data-v="${esc(pick ? pick.id : '')}" ${pick ? '' : 'disabled'}>${ic('dl', 16)}${L('Download PNG', 'نزّل PNG')}</button>
-      <span class="muted small">${!pick ? L('Choose an option first.', 'اختر خياراً أولاً.') : needAck ? L('Check the flagged statements before approving.', 'تحقق من العبارات المُعلَّمة قبل الاعتماد.') : L('Editable Canva copy: not available for series posts yet — download the PNG or the illustration.', 'نسخة Canva قابلة للتعديل: غير متاحة لمنشورات السلاسل بعد — نزّل PNG أو الرسم.')}</span></div></section>`;
+      ${flagsHTML(d)}<div class="sx-vars">${d.vars.map(card).join('')}</div>
+      <div class="sx-act">${apBtn(s, d, pick)}<button class="btn" data-a="sxSave" data-v="${esc(s.id)}" ${pick ? '' : 'disabled'}>${L('Save to series', 'احفظ في السلسلة')}</button><button class="btn" data-a="sxViewV" data-v="${esc(pick ? pick.id : '')}" ${pick ? '' : 'disabled'}>${ic('eye', 16)}${L('Preview as a post', 'عاين كمنشور')}</button><button class="btn ghost" data-a="sxDl" data-v="${esc(pick ? pick.id : '')}" ${pick ? '' : 'disabled'}>${ic('dl', 16)}${L('Download PNG', 'نزّل PNG')}</button>
+      <span class="muted small">${!pick ? L('Choose an option first.', 'اختر خياراً أولاً.') : needAck ? L('Fix or confirm the flagged lines above, then approve.', 'أصلح العبارات المُعلَّمة أعلاه أو أكّدها، ثم اعتمد.') : L('Editable Canva copy: not available for series posts yet — download the PNG or the illustration.', 'نسخة Canva قابلة للتعديل: غير متاحة لمنشورات السلاسل بعد — نزّل PNG أو الرسم.')}</span></div></section>`;
   }
 
   function postsHTML(c, s, mine) {
@@ -869,17 +907,17 @@
     const d = draftOf(c, s), key = 'draft-' + s.id;
     if (SX.busy[key]) return;
     if (!d.topic.trim()) return toast(L('Type a topic first.', 'اكتب موضوعاً أولاً.'), 'err');
-    if (!(await aiOn())) { if (!d.copy.l1) d.copy.l1 = d.topic; d.drafted = true; save(); R(); return toast(L('The AI is not set up on this server — write the words yourself.', 'الذكاء الاصطناعي غير مُعدّ — اكتب الكلمات بنفسك.'), 'err'); }
+    if (!(await aiOn())) { if (!d.copy.l1) d.copy.l1 = d.topic; d.drafted = true; save(); R(); return noAI() ? undefined : toast(L('The AI is not set up on this server — write the words yourself.', 'الذكاء الاصطناعي غير مُعدّ — اكتب الكلمات بنفسك.'), 'err'); }
     const st = fixStyle(styleOf(c, s)), ex = refsOf(c, s.id).filter((x) => x.cap).slice(-5).map((x) => x.cap);
     SX.busy[key] = 1; R();
     try {
       await synced(c);
-      const r = await api('POST', '/api/companies/' + c.id + '/recs/draft', { series: { name: s.name, purpose: s.purpose || '', objective: s.objective || 'engagement', audience: s.audience || '', kind: s.kind || '', sources: s.sources || [], knowledge: s.knowledge || 'auto' }, topic: d.topic, channel: s.channel || 'linkedin', lang: d.lang, format: d.fmt === 'carousel' ? 'carousel' : 'single', examples: ex, style: { colors: [st.bg[0], st.accent, st.ink].filter(isHex), note: [st.headline && 'Headline: ' + st.headline, st.tone && 'Tone: ' + st.tone, st.illustration && 'Illustration: ' + st.illustration].filter(Boolean).join(' ').slice(0, 600) } });
+      const r = await api('POST', '/api/companies/' + c.id + '/recs/draft', { sid: s.id, series: { name: s.name, purpose: s.purpose || '', objective: s.objective || 'engagement', audience: s.audience || '', kind: s.kind || '', sources: s.sources || [], knowledge: s.knowledge || 'auto' }, topic: d.topic, channel: s.channel || 'linkedin', lang: d.lang, format: d.fmt === 'carousel' ? 'carousel' : 'single', examples: ex, style: { colors: [st.bg[0], st.accent, st.ink].filter(isHex), note: [st.headline && 'Headline: ' + st.headline, st.tone && 'Tone: ' + st.tone, st.illustration && 'Illustration: ' + st.illustration].filter(Boolean).join(' ').slice(0, 600) } });
       if (!r.draft) toast(L('No approved knowledge yet — approve facts in Your company first, or write the words yourself.', 'لا معرفة معتمدة بعد — اعتمد الحقائق أولاً أو اكتب الكلمات بنفسك.'), 'err');
       else {
         const x = r.draft, [a, b] = splitHead(x.headline, st);
         Object.assign(d.copy, { l1: a, l2: b, sub: x.support || '', pts: [0, 1, 2].map((i) => x.points[i] || ''), caption: partCap(c, s, d, x.caption + (x.hashtags.length ? '\n\n' + x.hashtags.join(' ') : '')), cta: x.cta || '' });
-        d.concept = x.visual || d.topic; d.facts = r.facts; d.drafted = true; d.ack = false;
+        d.concept = x.visual || d.topic; d.facts = r.facts; d.drafted = true; d.ack = false; d.okF = [];
         const w = r.warnings || []; d.warn = (w.find((y) => y.code === 'unsupported_numbers') || {}).numbers || null; d.claims = (w.find((y) => y.code === 'company_claims') || {}).claims || null;
         toast(L('Draft ready — edit anything, then generate.', 'المسودة جاهزة — عدّل ما تشاء ثم أنشئ.'), 'ok');
       }
@@ -895,7 +933,7 @@
       c.media.push({ id: mid, name: 'Series illustration — ' + d.topic.slice(0, 60), data: r.image, series: s.id });
       v.ill = mid; v.status = 'ready'; v.model = r.model; v.prompt = r.prompt; v.made = v.layout; v.txt = !!(r.textCheck && r.textCheck.text); dropMedia(c, old);
       if (!d.pick) d.pick = v.id;
-    } catch (e) { v.status = 'failed'; v.err = errMsg(e, 'img'); }
+    } catch (e) { v.status = 'failed'; v.err = errMsg(e, 'img'); v.noModel = !!(e && e.status === 503); }
     delete SX.busy[v.id]; save(); if (C() === c) R();
   }
   function newVars(c, s, d, n) {
@@ -920,6 +958,38 @@
     sxKnowOpen() { const f = SX.form || (SX.form = {}); f.knowOpen = !f.knowOpen; R(); },
     sxKindOpen() { const f = SX.form || (SX.form = {}); f.kindOpen = !f.kindOpen; R(); },
     sxNewT() { S.ui.sxNew = !S.ui.sxNew; R(); },
+    /* Fix: go to the words and select the flagged text (the caption for a claim) */
+    sxFix7(k) {
+      const c = C(), s = curSeries(c); if (!s) return; const d = draftOf(c, s), f = flagsOf(d).find((x) => x.k === k) || flagsOf(d)[0]; if (!f) return;
+      const els = [...document.querySelectorAll('.sx-words [data-i="sxIn"]')], cap = els.find((e) => e.dataset.k === 'caption');
+      const want = f.n || f.x || '', el = els.find((e) => want && e.value.includes(want)) || (f.n && els.find((e) => new RegExp('(^|\\D)' + f.n.replace(/[.]/g, '\\.') + '(\\D|$)').test(e.value))) || cap;
+      if (!el) return; el.scrollIntoView({ block: 'center' }); el.focus(); const i = want ? el.value.indexOf(want) : -1; if (i >= 0) el.setSelectionRange(i, i + want.length);
+    },
+    async sxOk7(k) {
+      const c = C(), s = curSeries(c); if (!s) return; const d = draftOf(c, s), f = flagsOf(d).find((x) => x.k === k); if (!f) return;
+      const key = 'ok-' + k; if (SX.busy[key]) return; SX.busy[key] = 1; R();
+      try {
+        const r = await api('POST', '/api/companies/' + c.id + '/series/' + encodeURIComponent(s.id) + '/flag-ok', { name: s.name, topic: d.topic, lang: d.lang, flag: { kind: f.n ? 'number' : 'claim', text: f.n || f.x } });
+        d.okF = (d.okF || []).concat(k); (d.okT || (d.okT = {}))[k] = r.trailId; save();
+      } catch (e) { toast(L('Could not record that. Try again.', 'تعذّر تسجيل ذلك. حاول مجدداً.'), 'err'); }
+      delete SX.busy[key]; R();
+    },
+    sxWiz(v) { const w = S.ui.sxWiz; if (!w) return; if (v === 'skip' || v === '3') w.step = 3; else w.step = +v || 2; R(); scrollTo(0, 0); },
+    sxWizOk(sid) { const c = C(), s = serOf(c).find((x) => x.id === sid); if (!s) return; if (!s.styleProp) s.styleProp = { style: JSON.parse(JSON.stringify(fixStyle(styleOf(c, s)))), read: 'kit', model: '', seen: 0, notes: [], refs: [], at: Date.now() }; S.ui.sxWiz = null; A.sxStOk(sid); scrollTo(0, 0); },
+    /* the chosen post: download it, then save it to the series as approved (nothing is published) */
+    async sxApDl(sid) {
+      const c = C(), s = serOf(c).find((x) => x.id === sid); if (!s) return; const d = draftOf(c, s), v = d.vars.find((x) => x.id === d.pick && x.status === 'ready'); if (!v) return toast(L('Choose an option first.', 'اختر خياراً أولاً.'), 'err');
+      if (flagsOf(d).length) return A.sxFix7(flagsOf(d)[0].k);
+      const key = 'ap-' + sid; if (SX.busy[key]) return; SX.busy[key] = 1; R();
+      let r = null;
+      try { r = await api('POST', '/api/companies/' + c.id + '/series/' + encodeURIComponent(sid) + '/approve', { name: s.name, topic: d.topic, lang: d.lang, post: { headline: [d.copy.l1, d.copy.l2].filter(Boolean).join(' '), caption: d.copy.caption, words: wordsOf(d) }, flags: flagsAll(d).map(({ kind, text, state }) => ({ kind, text, state })) }); }
+      catch (e) { r = null; if (e.code === 'flags_open' && Array.isArray(e.open)) { e.open.forEach((x) => { if (x.kind === 'number') { d.warn = d.warn || []; if (!d.warn.includes(x.text)) d.warn.push(x.text); } else { d.claims = d.claims || []; if (!d.claims.includes(x.text)) d.claims.push(x.text); } }); save(); } toast(e.code === 'flags_open' ? L('The check found lines to fix or confirm. Nothing was downloaded.', 'وجد الفحص عبارات يجب إصلاحها أو تأكيدها. لم يُنزَّل شيء.') : L('The approval could not be recorded. Nothing was downloaded. Try again.', 'تعذّر تسجيل الاعتماد. لم يُنزَّل شيء. حاول مجدداً.'), 'err'); }
+      delete SX.busy[key];
+      if (!r || !r.trailId) return R();
+      A.sxDl(v.id); A.sxSave(sid, { dataset: { k: 'approve', v: sid }, trailId: r.trailId });
+    },
+    // P7: a kind picked on the empty page opens the form with that kind chosen
+    sxType7(v) { const f = SX.form || (SX.form = { name: '', purpose: '', channel: 'linkedin', objective: 'engagement', kind: '', audience: '', sources: [] }); const T = TYPES().find((t) => t[0] === v); if (T) { f.type = v; f.kind = T[3]; f.kindOff = false; f.srcMode = T[4]; f.sources = []; if (T[6] && (!String(f.purpose || '').trim() || f.purposeAuto)) { f.purpose = T[6].replace('{topic}', L('this topic', 'هذا الموضوع')); f.purposeAuto = true; } } S.ui.sxNew = true; R(); },
     sxSug(v, el) {
       const f = el.closest('form'), k = el.dataset.k;
       if (!f || !f.elements[k]) return;
@@ -974,8 +1044,8 @@
       const s = { id: uid('sr'), at: Date.now(), name, purpose: String(fd.get('purpose') || '').trim().slice(0, 400), objective: Object.keys(NXO).includes(fd.get('objective')) ? fd.get('objective') : 'engagement', channel: ['linkedin', 'instagram', 'facebook'].includes(fd.get('channel')) ? fd.get('channel') : 'linkedin', audience: String(fd.get('audience') || '').trim().slice(0, 160), kind: KINDS().some(([k]) => k === fd.get('kind')) ? fd.get('kind') : '', ideas: '', sources: fd.get('srcMode') === 'pick' ? fd.getAll('src').map(String).slice(0, 20) : [], knowledge: fd.get('srcMode') === 'none' && KGEN.includes(String(fd.get('kind') || '')) ? 'none' : fd.get('srcMode') === 'pick' && fd.getAll('src').length ? 'pick' : 'auto', themes: [], look: '' };
       serOf(c).push(s); SX.form = null; S.ui.sxNew = false;
       log(c, 'campaign', `Content series “${name}” created`, `تم إنشاء سلسلة المحتوى «${name}»`);
-      toast(L('Series created. Next: add a few previous posts so BrandPilot learns its look.', 'أُنشئت السلسلة. التالي: أضف منشورات سابقة ليتعلم BrandPilot شكلها.'), 'ok');
-      save(); go(s.id); aiUnderstand(c, s, true);
+      toast(L('Series created.', 'أُنشئت السلسلة.'), 'ok');
+      S.ui.sxWiz = { sid: s.id, step: 2 }; save(); go(s.id); aiUnderstand(c, s, true);
     },
     sxIdea(sid, el) { const c = C(), s = serOf(c).find((x) => x.id === sid); if (!s) return; const d = draftOf(c, s); d.topic = el.dataset.k; if (!d.rec && (el.dataset.f === 'carousel' || el.dataset.f === 'single')) d.fmt = el.dataset.f; save(); aiDraft(c, s); },
     sxUnd(sid) { const c = C(), s = serOf(c).find((x) => x.id === sid); if (s) aiUnderstand(c, s, false); },
@@ -1007,7 +1077,7 @@
     sxFmt(v) { const c = C(), s = curSeries(c); if (!s) return; draftOf(c, s).fmt = v === 'carousel' ? 'carousel' : 'single'; save(); R(); },
     sxAsp(v) { const c = C(), s = curSeries(c); if (!s) return; draftOf(c, s).aspect = v === '4:5' ? '4:5' : '1:1'; save(); R(); },
     sxLang(v) { const c = C(), s = curSeries(c); if (!s) return; const d = draftOf(c, s); if (d.lang === v) return; d.lang = v === 'ar' ? 'ar' : 'en'; save(); R(); if (d.drafted && d.topic) toast(L('Language changed — use “Re-draft with AI” to write the words in this language.', 'تغيّرت اللغة — استخدم «أعد الصياغة» لكتابة الكلمات بهذه اللغة.')); },
-    sxIn(val, el) { const c = C(), s = curSeries(c); if (!s) return; const d = draftOf(c, s), k = el.dataset.k; if (/^p\d$/.test(k)) d.copy.pts[+k[1]] = val; else if (k === 'concept') d.concept = val; else d.copy[k] = val; save(); paintAll(); const n = document.querySelector(`[data-cnt="${k}"]`); if (n) { const m = +n.dataset.max; n.textContent = `${val.length}/${m}`; n.classList.toggle('hi', val.length > m * 0.9); } const g = document.querySelector('[data-a="sxGen"]'); if (g && k === 'l1') g.disabled = !val.trim() || d.vars.some((v) => v.status === 'pending'); },
+    sxIn(val, el) { const c = C(), s = curSeries(c); if (!s) return; const d = draftOf(c, s), k = el.dataset.k, f0 = flagsOf(d).length; setTimeout(() => { if (flagsOf(d).length === f0) return; document.querySelectorAll('[data-flags7]').forEach((e) => { e.outerHTML = flagsHTML(d); }); const b = document.querySelector('[data-sxap]'); if (b) b.outerHTML = apBtn(s, d, d.vars.find((x) => x.id === d.pick && x.status === 'ready')); }, 0); if (/^p\d$/.test(k)) d.copy.pts[+k[1]] = val; else if (k === 'concept') d.concept = val; else d.copy[k] = val; save(); paintAll(); const n = document.querySelector(`[data-cnt="${k}"]`); if (n) { const m = +n.dataset.max; n.textContent = `${val.length}/${m}`; n.classList.toggle('hi', val.length > m * 0.9); } const g = document.querySelector('[data-a="sxGen"]'); if (g && k === 'l1') g.disabled = !val.trim() || d.vars.some((v) => v.status === 'pending'); },
     sxAck(v, el) { const c = C(), s = curSeries(c); if (!s) return; draftOf(c, s).ack = !!el.checked; save(); R(); },
     sxGen(sid) { const c = C(), s = serOf(c).find((x) => x.id === sid); if (!s) return; const d = draftOf(c, s); if (!d.copy.l1.trim()) return; if (!d.drafted) d.drafted = true; newVars(c, s, d, 2).forEach((v) => genVar(c, s, d, v)); },
     sxMore(sid) { const c = C(), s = serOf(c).find((x) => x.id === sid); if (!s) return; const d = draftOf(c, s); newVars(c, s, d, 1).forEach((v) => genVar(c, s, d, v)); },
@@ -1027,9 +1097,10 @@
       const c = C(), s = serOf(c).find((x) => x.id === sid); if (!s) return;
       const d = draftOf(c, s), v = d.vars.find((x) => x.id === d.pick && x.status === 'ready'); if (!v) return;
       const ok = el && el.dataset.k === 'approve';
-      if (ok && ((d.warn && d.warn.length) || (d.claims && d.claims.length)) && !d.ack) return toast(L('Check the flagged statements first.', 'تحقق من العبارات المُعلَّمة أولاً.'), 'err');
+      if (ok && !(el && el.trailId)) return toast(L('Approve with “Approve and download”: the approval is recorded on the server first.', 'اعتمد عبر «اعتمد ونزّل»: يُسجَّل الاعتماد على الخادم أولاً.'), 'err');
+      if (ok && flagsOf(d).length) return toast(L('Check the flagged statements first.', 'تحقق من العبارات المُعلَّمة أولاً.'), 'err');
       const k = { id: uid('cr'), sid: s.id, topic: d.topic, lang: d.lang, fmt: d.fmt, aspect: aspectOf(c, s, d), layout: v.layout, made: v.made || 'stack', copy: JSON.parse(JSON.stringify(d.copy)), concept: d.concept, ill: v.ill, model: v.model || '', st: fixStyle(styleOf(c, s)), styleRead: (s.style && s.style.read) || 'kit', rec: d.rec || null, status: ok ? 'approved' : 'saved', at: Date.now(), date: today(), part: partFor(c, s, d) || undefined };
-      if (ok) { k.approvedBy = (typeof USER !== 'undefined' && USER && USER.email) || ''; k.approvedAt = today(); }
+      if (ok) { k.approvedBy = (typeof USER !== 'undefined' && USER && USER.email) || ''; k.approvedAt = today(); k.trailId = el.trailId; }
       creativesOf(c).push(k);
       delete draftsOf(c)[s.id]; d.vars.forEach((x) => { if (x.ill !== k.ill) dropMedia(c, x.ill); });
       log(c, 'campaign', `Series post “${d.topic}” ${ok ? 'approved' : 'saved'} in ${s.name}`, `منشور السلسلة «${d.topic}» ${ok ? 'اعتُمد' : 'حُفظ'} في ${s.name}`);
@@ -1134,7 +1205,7 @@
     // Campaign Studio's "post in your content series" lane now points here.
     root.serLane = () => `<div class="card sx-pointer"><div><b>${L('Series posts have their own workspace', 'لمنشورات السلاسل مساحة عمل خاصة')}</b><p class="small">${L('AI Content Series: your signature style, a topic, a finished branded post.', 'سلاسل المحتوى الذكية: أسلوبك المميز وموضوع ومنشور جاهز بهويتك.')}</p></div><button class="btn pri" data-a="go" data-v="series">${L('Open AI Content Series', 'افتح سلاسل المحتوى الذكية')}</button></div>`;
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && S && S.ui && (S.ui.sxZ || S.ui.sxP) && S.ui.view === 'series') { e.stopImmediatePropagation(); if (S.ui.sxP) S.ui.sxP = null; else S.ui.sxZ = null; R(); } }, true);
-    if (document.fonts && document.fonts.load) Promise.all(['800 40px "Plus Jakarta Sans"', '500 20px "Plus Jakarta Sans"', '800 40px "Noto Sans Arabic"'].map((f) => document.fonts.load(f).catch(() => null))).then(() => paintAll());
+    if (document.fonts && document.fonts.load) Promise.all(['800 40px "Plus Jakarta Sans"', '500 20px "Plus Jakarta Sans"', '800 40px "IBM Plex Sans Arabic"'].map((f) => document.fonts.load(f).catch(() => null))).then(() => paintAll());
   }
 
   root.BPSeries = { install, view, draw, kitStyle, fixStyle, splitHead, paintAll };

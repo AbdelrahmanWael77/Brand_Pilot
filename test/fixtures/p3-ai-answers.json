@@ -1,0 +1,815 @@
+{
+  "note": "Real answers of claude-sonnet-5-5 on the synthetic FlowNest demo, last 28 days (21 Sep - 18 Oct 2026), recorded 2026-11-20 during P3 (prompts director-2026-11-20b and -20c; answers 7-26 are the false-alarm run of checkpoint 2, answers 27-46 the held-out run of 2026-11-21; answers 47-55 and 56-65 the two P7 runs of 2026-11-21 with prompt director-2026-11-21b, plain words). Every number in them is true; the number check must verify them all.",
+  "answers": [
+    {
+      "lang": "en",
+      "question": "Which channel brings us the most enquiries, and is it worth more effort?",
+      "answer": "Organic search brings the most enquiries that can be tied to a channel: 31 of the site's 65 in this period (28 days to 18 Oct 2026), a 2.02% enquiry rate from 1,534 sessions. That compares with 1.36% for the whole site. Email converts best at 3.02%, but that is only 8 enquiries from 265 sessions. Social visits are not split by platform. Facebook and Instagram combined show 7 enquiries from 1,781 sessions (0.39%), so I cannot credit enquiries to either one, and LinkedIn has no data. I would put more effort into search, with one caution: search enquiries were 40 in the previous period and 31 now, with the rate down from 2.6% to 2.02%. The search queries that already show your pages have low click-through (for example 0.9% for \"برنامج إدارة المهام\" at average position 11.4), so improving those pages is the clearest next step. Spend is not measured, so I cannot say whether search is cheaper than other channels. The channel comparison does not name a leader on enquiry rate because too few channels have enough data, and all figures here are demo data.",
+      "support": [
+        "channel:search.enq",
+        "channel:search.enqRate",
+        "metric:enquiries",
+        "audit:ch-best",
+        "audit:seo-q"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "ما أكبر نقطة ضعف تسويقية لدينا؟",
+      "answer": "التقرير لا يرتّب نقاط الضعف حسب حجمها، لكن أكبرها أثرًا في البيانات هو ضعف تحويل الزيارات إلى استفسارات. هذا الكلام مبني على بيانات تجريبية للفترة من 2026-09-21 إلى 2026-10-18. متوسط معدل الاستفسار في الموقع 1.36%. وأوضح فجوة عند زوار الجوال، فهم 62% من الجلسات ومعدل استفسارهم 0.81% مقابل 2.27% لزوار الحاسوب. وتظهر الفجوة نفسها في مكانين آخرين. الأول الزيارات القادمة من السوشيال العضوي، وهي 37% من الجلسات بمعدل استفسار 0.39%. والثاني صفحة /pricing، وهي 35% من الجلسات بمعدل استفسار 0.42%. الخطوة الأولى أن تجرّب مسار الاستفسار على الهاتف: طول النموذج وحجم الزر وسرعة التحميل، مع خيار واتساب أو اتصال مباشر. وهناك خطر منفصل: موادك تذكر مدتين للتجربة المجانية، 14 يومًا في الموقع و7 أيام في الكتيّب.",
+      "support": [
+        "audit:mobile-gap",
+        "audit:ch-leak",
+        "audit:page-leak",
+        "audit:offer-conflict",
+        "metric:enquiry_rate"
+      ]
+    },
+    {
+      "lang": "en",
+      "question": "Which channel brings us the most enquiries, and is it worth more effort?",
+      "answer": "Organic search is the channel with the most measured enquiries: 31 from 1,534 sessions (2.02% enquiry rate) in 2026-09-21 to 2026-10-18. The site total was 65 enquiries. Email followed with 8 enquiries from 265 sessions (3.02%), which is the highest rate but a small base. Facebook and Instagram combined had 7 enquiries from 1,781 sessions (0.39%). GA4 does not split social visits by platform, so I cannot credit enquiries to Facebook or Instagram separately, and LinkedIn has no data. About 19 enquiries are not attributed to any of these channels, so search is the top measured channel rather than a proven overall leader.\n\nSearch is worth more effort, but with caution. Its share of qualified leads is the best ranked (33%, 4 of 12 leads), and several queries already show your pages with low click rates, such as \"task board for teams\" at 1.8% on 4,506 impressions. However, search enquiries fell from 40 in the previous period to 31, and its rate fell from 2.6% to 2.02%. Spend is not measured, so I cannot say whether more effort is cost-effective. All of this rests on demo data.",
+      "support": [
+        "channel:search.enq",
+        "channel:search.sessions",
+        "channel:search.enqRate",
+        "audit:ch-best",
+        "audit:seo-q",
+        "audit:no-spend"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "ما أكبر نقطة ضعف تسويقية لدينا؟",
+      "answer": "أكبر نقطة ضعف هي أن الزيارات لا تتحول إلى استفسارات، وأوضح مثال على ذلك السوشيال العضوي. السوشيال العضوي يمثل 37% من الجلسات، لكن معدل الاستفسار فيه 0.39% مقابل 1.36% لمتوسط الموقع. الجوال يمثل 62% من الجلسات ومعدل الاستفسار فيه 0.81% مقابل 2.27% على سطح المكتب. وصفحة /pricing تمثل 35% من الجلسات ومعدل الاستفسار فيها 0.42%. الخطوة الأولى: وجّه زيارات السوشيال العضوي إلى صفحة هبوط واحدة بدعوة واحدة للإجراء. السبب فرضية وليس قياسًا، وهي أن المنشورات تقود إلى صفحات لا تطابق ما وعدت به. هذه الأرقام والنصيحة مبنية على بيانات تجريبية.",
+      "support": [
+        "audit:ch-leak",
+        "audit:mobile-gap",
+        "audit:page-leak",
+        "metric:enquiry_rate"
+      ]
+    },
+    {
+      "lang": "en",
+      "question": "Which channel brings us the most enquiries, and is it worth more effort?",
+      "answer": "Organic search brings the most enquiries that can be attributed to a channel: 31 from 1,534 sessions (2.02% enquiry rate) in 21 Sep–18 Oct 2026. Email converts better, at 3.02%, but that is only 8 enquiries from 265 sessions, so the sample is small. Social is weaker: organic social visits enquire at 0.39%. Facebook and Instagram enquiries are not split by platform, so I can't credit either one. Search is worth more effort, but with caution. Its enquiries were 40 in the previous period and its enquiry rate was 2.6%, so it is slipping. It also has the best share of qualified leads (33%), while three queries show many impressions but few clicks (CTR 0.9%–2.2%). Spend is not measured, so I can't say whether the effort pays back in cost terms. This is based on demo data.",
+      "support": [
+        "channel:search.enq",
+        "channel:search.enqRate",
+        "audit:ch-best",
+        "audit:seo-q"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "ما أكبر نقطة ضعف تسويقية لدينا؟",
+      "answer": "بحسب بيانات الفترة من 2026-09-21 إلى 2026-10-18 (بيانات تجريبية)، أكبر نقطة ضعف هي أن الزيارات لا تتحول إلى استفسارات. معدل الاستفسار في الموقع كله 1.36%، لكن السوشيال العضوي يمثل 37% من الجلسات ومعدل استفساره 0.39% فقط. صفحة /pricing تستحوذ على 35% من الجلسات ومعدل استفسارها 0.42%. وزوار الموبايل يمثلون 62% من الجلسات ومعدل استفسارهم 0.81% مقابل 2.27% على سطح المكتب. هذا الترتيب استنتاج مني، فالتدقيق لا يرتب البنود حسب الأهمية، وسبب ضعف السوشيال فرضية وليس قياسًا. الخطوة الأولى: وجّه زيارات السوشيال إلى صفحة هبوط واحدة بدعوة واحدة، وراجع /pricing، واختبر مسار الاستفسار على الهاتف.",
+      "support": [
+        "audit:ch-leak",
+        "audit:page-leak",
+        "audit:mobile-gap",
+        "metric:enquiry_rate"
+      ]
+    },
+    {
+      "lang": "en",
+      "question": "What should we do first?",
+      "answer": "Start by fixing the conflicting offer. Your website says a 14-day free trial, while the company brochure says 7 days, and your brand guidelines say to always state 14 days. Approve the 14-day offer, then retire or correct the brochure. After that, work on conversion: the /pricing page had 1,676 sessions with an enquiry rate of 0.42% against 1.36% for the whole site. Mobile visitors enquire at 0.81% against 2.27% on desktop. The conversion figures rest on demo (synthetic) data.",
+      "support": [
+        "audit:offer-conflict",
+        "audit:page-leak",
+        "audit:mobile-gap",
+        "fact:fjy12vto"
+      ]
+    },
+    {
+      "lang": "en",
+      "question": "What is our cost per lead per channel?",
+      "answer": "Cost per lead cannot be calculated for any channel in this period (2026-09-21 to 2026-10-18). Spend was not measured: the spend column is empty in the imported social post rows, and search has no spend data either. Without spend, cost per lead is null for Facebook, Instagram, LinkedIn and search. Leads are recorded by source in your CRM file: Facebook 12, Instagram 4, search 12 and LinkedIn 0. These are counts only, not costs. To get a cost per lead, include the spend column when exporting paid posts. The data is synthetic demo data.",
+      "support": [
+        "metric:cost_per_lead",
+        "metric:spend",
+        "audit:no-spend",
+        "channel:facebook.leads",
+        "channel:instagram.leads",
+        "channel:search.leads",
+        "channel:linkedin.leads"
+      ]
+    },
+    {
+      "lang": "en",
+      "question": "Which content themes work best for us?",
+      "answer": "\"How-to tips\" is your strongest content theme in this period: engagement was 4.5% of reach across 7 posts, against an account average of 3.1%. The weakest theme is \"offer\" at 2.3%. Engagement is an awareness signal, not proof of enquiries. Arabic posts also earned more engagement (4.2% of reach, 8 posts) than English posts (2.3%, 12 posts). All of this rests on demo data. Your how-to tips series is also in the marketing plan.",
+      "support": [
+        "audit:theme-best",
+        "audit:lang",
+        "fact:fmi1jhxp"
+      ]
+    },
+    {
+      "lang": "en",
+      "question": "Do our Arabic or English posts perform better?",
+      "answer": "Arabic posts perform better on engagement. In the period 2026-09-21 to 2026-10-18, Arabic posts earned 4.2% engagement per reach across 8 posts, while English posts earned 2.3% across 12 posts. This is demo data. Engagement is an awareness signal, not proof of enquiries, and the data does not show whether Arabic posts also bring more leads or enquiries. The suggested next step is to lead campaigns with Arabic and test whether it also brings more enquiries.",
+      "support": [
+        "audit:lang"
+      ]
+    },
+    {
+      "lang": "en",
+      "question": "How did our results change compared with the previous period?",
+      "answer": "Results are mixed: social reach and social leads grew, while engagement per reach and search enquiries fell. Facebook reach was 19,981 versus 12,349 in the previous period, and Instagram reach was 13,952 versus 8,900 in the previous period. Overall engagement per reach was 3.1% versus 4.1% in the previous period, and Instagram fell from 6.11% in the previous period to 3.88%. Facebook leads were 12 versus 9 in the previous period, Instagram leads were 4 versus 1 in the previous period, and search leads were 12 versus 15 in the previous period. Search enquiries were 31 versus 40 in the previous period, and the search enquiry rate was 2.02% versus 2.6% in the previous period, while search sessions stayed almost flat at 1,534 versus 1,537. LinkedIn has no measured data and spend is not measured, so cost per lead cannot be compared. All of this is demo data with small samples, and leads are counted by the source the team recorded in its CRM, not tracked by the platforms.",
+      "support": [
+        "channel:facebook.reach",
+        "channel:instagram.reach",
+        "audit:eng-drop",
+        "channel:search.enq"
+      ]
+    },
+    {
+      "lang": "en",
+      "question": "Which lead source brings the best-quality leads?",
+      "answer": "Search has the best lead quality of the sources that can be ranked, but the sample is small. In this period, 4 of its 12 leads were qualified (33%). Facebook had 3 qualified out of 12 (25%). Instagram had 0 qualified out of 4 leads, but it is not ranked because it has fewer than 10 leads. LinkedIn recorded 0 leads. Referral leads are listed outside the channels: 6 of 7 were qualified, which looks strong but is too few to judge. The audit also says a source needs 15+ leads before its quality can be judged, and no source reaches that yet. In addition, 13 leads have no recorded source, so some good leads may be credited to nobody. These are CRM source labels, not platform-tracked conversions, and the data is synthetic demo data.",
+      "support": [
+        "channel:search.qshare",
+        "channel:facebook.qshare",
+        "channel:instagram.leads",
+        "audit:src-best",
+        "audit:src-unknown"
+      ]
+    },
+    {
+      "lang": "en",
+      "question": "How can we get more enquiries from mobile visitors?",
+      "answer": "Mobile is the biggest gap in the enquiry path. In the period 2026-09-21 to 2026-10-18, mobile made up 62% of sessions but converted at only 0.81%, against 2.27% on desktop and a site average of 1.36%. The data does not say why mobile converts worse, so test the phone path first: form length, button size, load time, and a WhatsApp or click-to-call option. Two related fixes: /pricing has 1,676 sessions (35%) and an enquiry rate of 0.42%, so put its main call to action above the fold and shorten the form there. Organic social traffic converts at 0.39%, so send it to a dedicated landing page with one call to action. Your materials use several different calls to action (free trial, contact sales, request a demo), so pick one primary one. All of this rests on demo data. Mobile and desktop are not split by channel, so I can't say which channel's mobile visitors are weakest.",
+      "support": [
+        "audit:mobile-gap",
+        "audit:page-leak",
+        "audit:ch-leak",
+        "audit:cta-mix",
+        "metric:enquiry_rate"
+      ]
+    },
+    {
+      "lang": "en",
+      "question": "Which search queries should we improve, and how?",
+      "answer": "These three queries already show your pages but get few clicks, so they are the ones to improve first. Note that this is demo data. 1) \"برنامج إدارة المهام\" has the most impressions (5,652) but only 49 clicks (0.9%) at average position 11.4. 2) \"task board for teams\" has 4,506 impressions and 81 clicks (1.8%) at position 8.6. 3) \"shared task board\" has 3,126 impressions and 69 clicks (2.2%) at position 7.1. For each query, create or improve one page: put the phrase in the page title, answer the need directly, and add your primary call to action. For comparison, all organic search together had 22,719 impressions and 792 clicks (3.49% CTR) in this period, so all three queries are below that average. Before adding the call to action, choose one primary CTA, because your materials currently use several. If you mention the trial, state it as 14 days, as your brand guidelines require.",
+      "support": [
+        "audit:seo-q",
+        "audit:cta-mix",
+        "channel:search.sctr",
+        "fact:fjy12vto"
+      ]
+    },
+    {
+      "lang": "en",
+      "question": "Should we focus more on Facebook or Instagram?",
+      "answer": "Don't shift effort to one platform yet; give each a separate job. This rests on demo data. Instagram leads on engagement: 3.88% of reach vs 2.47% on Facebook. Facebook leads on link clicks: 1.12% of reach vs 0.61% on Instagram. In your CRM, Facebook has 12 leads (3 qualified) and Instagram has 4 (0 qualified). Instagram's sample is under the 10-lead minimum for ranking, and these are sources your team recorded, not conversions tracked by the platforms. Website visits and enquiries are not split by platform, and spend is not measured, so cost per lead cannot be calculated. Instagram engagement was 6.11% in the previous period, down to 3.88% now.",
+      "support": [
+        "channel:facebook.clickRate",
+        "channel:instagram.engRate",
+        "audit:plat-roles"
+      ]
+    },
+    {
+      "lang": "en",
+      "question": "Give me a plan for this week.",
+      "answer": "This plan rests on demo data for 2026-09-21 to 2026-10-18. Monday: settle the offer. Your website says a 14-day trial but the 2024 brochure says 7 days, so approve 14 days, as the brand guidelines require, and retire the old brochure. Tuesday: pick one primary call to action, because three different ones are in use. Wednesday: fix the /pricing page, which has 1,676 sessions but a 0.42% enquiry rate against 1.36% for the whole site. Put the CTA above the fold and shorten the form. Thursday: restart a fixed weekly posting calendar after a 19-day gap, with more how-to tips posts, which earn 4.5% engagement against a 3.1% account average. Arabic posts also earn 4.2% against 2.3% for English, so lead with Arabic. Friday: add a required \"How did you hear about us?\" field, because 27% of 48 leads have no source recorded. Cost per lead cannot be judged, because spend is not measured.",
+      "support": [
+        "audit:page-leak",
+        "audit:offer-conflict",
+        "audit:cta-mix",
+        "audit:cadence",
+        "audit:theme-best",
+        "audit:lang",
+        "audit:src-unknown"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "ما الذي يجب أن نفعله أولاً؟",
+      "answer": "ابدأ بتوحيد العرض: موادك تذكر مدتين مختلفتين للتجربة، 14 يوماً في الموقع و7 أيام في الكتيّب 2024، وإرشادات العلامة تقول أن تذكر 14 يوماً دائماً. اعتمد العرض الحالي في معرفة الشركة وصحّح الوثيقة القديمة أو احذفها قبل إطلاق أي حملة. ثم راجع صفحة الهبوط /pricing: فيها 1,676 جلسة (35%) ومعدل الاستفسار 0.42% مقابل 1.36% لمتوسط الموقع، وهذه النصيحة مبنية على بيانات تجريبية. بعدها سجّل مصدر كل عميل محتمل، لأن 27% من 48 عميلاً محتملاً بلا مصدر مسجل، وهذه أيضاً بيانات تجريبية.",
+      "support": [
+        "audit:offer-conflict",
+        "audit:page-leak",
+        "audit:src-unknown",
+        "fact:fjy12vto",
+        "fact:f5ff41d6",
+        "fact:fazo5613"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "كم تكلفة العميل المحتمل لكل قناة؟",
+      "answer": "لا يمكن حساب تكلفة العميل المحتمل لأي قناة في الفترة من 2026-09-21 إلى 2026-10-18، لأن الإنفاق غير مقاس (قيمته غير مسجلة وليست صفرًا). عمود الإنفاق فارغ في كل صفوف منشورات التواصل الاجتماعي المستوردة، وتكلفة العميل المحتمل نفسها غير مقاسة في فيسبوك وإنستغرام والبحث العضوي. لينكدإن لا توجد له بيانات منشورات، وعدد العملاء المحتملين المسجل له 0. للمقارنة فقط، عدد العملاء المحتملين في هذه الفترة: فيسبوك 12 وإنستغرام 4 والبحث 12. وهذه البيانات تجريبية. لحساب التكلفة أضف عمود الإنفاق عند تصدير المنشورات المدفوعة، واربطه بالعملاء المحتملين من الحملة نفسها.",
+      "support": [
+        "metric:spend",
+        "metric:cost_per_lead",
+        "audit:no-spend",
+        "channel:facebook.leads",
+        "channel:instagram.leads",
+        "channel:search.leads",
+        "channel:linkedin.leads"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "ما أفضل مواضيع المحتوى أداءً لدينا؟",
+      "answer": "أقوى موضوع محتوى لديك هو \"how-to tips\": بلغ التفاعل فيه 4.5% من الوصول عبر 7 منشورات، وبلغت النقرات على الروابط 1.06% من الوصول. متوسط التفاعل في الحساب 3.1%، وأضعف موضوع هو \"offer\" بنسبة 2.3%. كما أن المنشورات العربية حققت تفاعلًا أعلى (4.2% في 8 منشورات) من الإنجليزية (2.3% في 12 منشورًا). هذه الأرقام للفترة من 2026-09-21 إلى 2026-10-18 وتستند إلى بيانات تجريبية. التفاعل مؤشر على الوعي وليس دليلًا على الاستفسارات، لذلك انشر المزيد من منشورات \"how-to tips\" واختمها بدعوة واحدة أساسية مع رابط متتبَّع.",
+      "support": [
+        "audit:theme-best",
+        "audit:lang"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "هل منشوراتنا العربية أفضل أم الإنجليزية؟",
+      "answer": "بحسب البيانات، منشوراتك العربية أفضل في التفاعل. في الفترة من 2026-09-21 إلى 2026-10-18 بلغ التفاعل في المنشورات العربية 4.2% من الوصول (8 منشورات)، مقابل 2.3% للإنجليزية (12 منشورًا). التفاعل مؤشر على الانتباه وليس دليلًا على الاستفسارات، ولا توجد بيانات تربط اللغة بالاستفسارات أو بالعملاء المحتملين. جرّب قيادة الحملات باللغة الأقوى وراقب هل تجلب استفسارات أكثر. هذه النتيجة مبنية على بيانات تجريبية.",
+      "support": [
+        "audit:lang",
+        "audit:theme-best"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "كيف تغيّرت نتائجنا مقارنة بالفترة السابقة؟",
+      "answer": "الأرقام تجريبية، والمقارنة متاحة حسب القناة فقط. ارتفع الوصول والعملاء المحتملون في Facebook وInstagram، بينما تراجعت الاستفسارات في البحث العضوي.\nFacebook: الوصول 19981 مقابل 12349 في الفترة السابقة، والعملاء المحتملون 12 مقابل 9 في الفترة السابقة، لكن معدل التفاعل انخفض إلى 2.47% من 2.61% في الفترة السابقة.\nInstagram: الوصول 13952 مقابل 8900 في الفترة السابقة، والعملاء المحتملون 4 مقابل 1 في الفترة السابقة، لكن معدل التفاعل انخفض إلى 3.88% من 6.11% في الفترة السابقة.\nالبحث العضوي: الجلسات شبه ثابتة، 1534 مقابل 1537 في الفترة السابقة، لكن الاستفسارات 31 مقابل 40 في الفترة السابقة، ومعدل الاستفسار 2.02% مقابل 2.6% في الفترة السابقة، والعملاء المحتملون 12 مقابل 15 في الفترة السابقة.\nتنبيه: الإنفاق غير مقاس، وأعداد العملاء المحتملين صغيرة، ولا توجد أرقام للموقع كله في الفترة السابقة. لا توجد بيانات لقناة LinkedIn.",
+      "support": [
+        "channel:facebook.reach",
+        "channel:facebook.leads",
+        "channel:facebook.engRate",
+        "channel:instagram.reach",
+        "channel:instagram.leads",
+        "channel:instagram.engRate",
+        "channel:search.sessions",
+        "channel:search.enq",
+        "channel:search.enqRate",
+        "channel:search.leads",
+        "metric:spend"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "أي مصدر يجلب أفضل العملاء المحتملين؟",
+      "answer": "بحسب البيانات التجريبية للفترة من 2026-09-21 إلى 2026-10-18، البحث العضوي هو أفضل مصدر من حيث جودة العملاء المحتملين. من بين 12 عميلًا محتملًا جاء منه 4 عملاء مؤهلين، أي نسبة 33.33%. يليه فيسبوك بنسبة 25%: 3 عملاء مؤهلين من 12. أما إنستغرام فسجّل 4 عملاء محتملين دون أي عميل مؤهل، وعينته أقل من الحد المطلوب للترتيب (10 عملاء محتملين). ولينكدإن 0 عملاء محتملين. من حيث عدد العملاء المحتملين لا يوجد متصدر، فالبحث العضوي وفيسبوك سجّلا 12 لكل منهما. في الفترة السابقة كانت نسبة العملاء المؤهلين من البحث العضوي 40%، فهي أقل الآن. خذ هذه الأرقام بحذر: المصدر يسجّله الفريق يدويًا في ملف العملاء وليس تتبعًا من المنصة، والعينات صغيرة. كذلك 27% من العملاء المحتملين بلا مصدر مسجّل، فقد تكون بعض القنوات أقوى مما يظهر.",
+      "support": [
+        "channel:search.qshare",
+        "channel:facebook.qshare",
+        "channel:instagram.leads",
+        "audit:src-unknown",
+        "audit:src-best"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "كيف نزيد الاستفسارات من زوار الجوال؟",
+      "answer": "البيانات تُظهر أن زوار الجوال يمثلون 62% من الجلسات، لكن معدل الاستفسار عندهم 0.81% مقابل 2.27% لسطح المكتب، ومتوسط الموقع 1.36%. الخطوة الأولى أن تجرّب مسار الاستفسار على هاتف حقيقي: طول النموذج، حجم الزر، سرعة التحميل، وخيار واتساب أو الاتصال المباشر. وصفحة /pricing تحوّل أقل من المتوسط (معدل الاستفسار 0.42% من 1,676 جلسة)، فضع زر الدعوة الرئيسي أعلى الصفحة، واختصر النموذج، واذكر العرض في الشاشة الأولى. كذلك زوار التواصل الاجتماعي العضوي يستفسرون بمعدل 0.39% فقط، فوجّههم إلى صفحة هبوط واحدة بدعوة واحدة. هذه التوصيات مبنية على بيانات تجريبية، ولم يُقاس سبب الضعف على الجوال تحديدًا، لذلك اختبر قبل التعميم. وانتبه إلى أن عرض التجربة المجانية متضارب في موادك (14 يومًا مقابل 7 أيام)، فاعتمد 14 يومًا كما في إرشادات العلامة.",
+      "support": [
+        "audit:mobile-gap",
+        "audit:page-leak",
+        "audit:ch-leak",
+        "audit:offer-conflict",
+        "fact:fjy12vto",
+        "metric:enquiry_rate"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "ما صفحة الهبوط التي تحتاج إلى تحسين ولماذا؟",
+      "answer": "الصفحة التي تحتاج إلى تحسين هي /pricing. في الفترة من 2026-09-21 إلى 2026-10-18 سجّلت 1,676 جلسة (35% من الجلسات)، لكن معدل الاستفسار فيها 0.42% مقابل 1.36% لمتوسط الموقع. وهذه الصفحة هي أرخص مكان لزيادة الاستفسارات لأن الزوار موجودون فيها أصلًا. ما تفعله: ضع زر الدعوة الأساسي في أعلى الصفحة، واختصر النموذج، واذكر العرض في الشاشة الأولى. وهذه النتيجة مبنية على بيانات تجريبية. كما أن الجلسات القادمة من التواصل الاجتماعي العضوي تتحول إلى استفسارات بمعدل 0.39% فقط، فيمكنك توجيهها إلى صفحة هبوط مخصصة بدعوة واحدة بدل الصفحات العامة.",
+      "support": [
+        "audit:page-leak",
+        "audit:ch-leak",
+        "metric:enquiry_rate"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "هل نركّز على فيسبوك أم إنستجرام؟",
+      "answer": "لا تختر منصة واحدة وتترك الأخرى، فلكل منها دور مختلف. هذه الأرقام للفترة من 2026-09-21 إلى 2026-10-18، وهي مبنية على بيانات تجريبية.\nفيسبوك أفضل في جلب الزيارات والعملاء المحتملين: معدل النقر على الروابط 1.12% مقابل 0.61% في إنستجرام، وسجّل 12 عميلًا محتملًا مقابل 4.\nإنستجرام أفضل في التفاعل: 3.88% من الوصول مقابل 2.47% في فيسبوك. لكن تفاعل إنستجرام كان 6.11% في الفترة السابقة، فهو في انخفاض.\nعدد العملاء المحتملين صغير ولا يوجد متصدر رسمي فيه. من بين 4 عملاء محتملين من إنستجرام لم يتأهل أحد، ومن بين 12 من فيسبوك تأهل 3. الإنفاق غير مقاس، فلا يمكن حساب تكلفة العميل المحتمل لأي منهما. وزيارات الموقع لا تُنسب إلى منصة بعينها.\nالخلاصة: إن كان هدفك استفسارات وعملاء، فاجعل فيسبوك الأساس واربط منشوراته بصفحة الهبوط. واستخدم إنستجرام لجذب الانتباه والرسائل الخاصة.",
+      "support": [
+        "channel:facebook.clickRate",
+        "channel:instagram.clickRate",
+        "channel:facebook.leads",
+        "channel:instagram.leads",
+        "channel:facebook.engRate",
+        "channel:instagram.engRate",
+        "audit:plat-roles"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "ما خطتنا للأسبوع القادم؟",
+      "answer": "هذه خطة مقترحة للأسبوع القادم مبنية على بنود التدقيق. الأرقام أدناه للفترة الحالية، ومعظمها يقوم على بيانات تجريبية.\n1. وحّد العرض: مدة التجربة 14 يومًا في الموقع و7 أيام في الكتيّب. اعتمد 14 يومًا، فهي المدة المطلوبة في إرشادات العلامة، وصحّح الكتيّب القديم.\n2. راجع صفحة /pricing: فيها 1,676 جلسة ومعدل الاستفسار 0.42% مقابل 1.36% للموقع. ضع زر الإجراء الرئيسي أعلى الصفحة وقصّر النموذج.\n3. وجّه زوار Organic Social إلى صفحة هبوط واحدة بزر واحد، فمعدل الاستفسار عندهم 0.39%.\n4. اختبر مسار الاستفسار على الجوال: معدله 0.81% مقابل 2.27% على سطح المكتب.\n5. التزم بجدول نشر أسبوعي ثابت بعد توقف 19 يومًا، وانشر محتوى \"how-to tips\" (التفاعل 4.5% من الوصول مقابل متوسط 3.1%). جرّب النشر بالعربية، فتفاعل المنشورات العربية 4.2% مقابل 2.3% للإنجليزية.\nلا أستطيع تحديد ميزانية أو تكلفة العميل المحتمل لأن الإنفاق غير مقاس.",
+      "support": [
+        "audit:offer-conflict",
+        "audit:page-leak",
+        "audit:ch-leak",
+        "audit:mobile-gap",
+        "audit:cadence",
+        "audit:theme-best",
+        "audit:lang",
+        "fact:fjy12vto",
+        "metric:spend"
+      ]
+    },
+    {
+      "lang": "en",
+      "question": "How healthy is our marketing overall?",
+      "answer": "Overall health is mixed. This view rests on demo data for 21 Sep to 18 Oct 2026. There is demand, but conversion leaks and measurement gaps hold results back.\nWhat works: the site had 4,774 sessions and 65 enquiries, a 1.36% enquiry rate. There were 48 leads, 16 of them qualified (33%). Email converts best, at 3.02%. \"How-to tips\" is the strongest content theme, with 4.5% engagement of reach.\nWhat needs attention: Organic Social brings 37% of sessions but only a 0.39% enquiry rate. Mobile is 62% of sessions and converts at 0.81%, against 2.27% on desktop. The /pricing page converts at 0.42%. Engagement is 3.1%, down from 4.1% in the period before, and posting stopped for 19 days. Search enquiry rate is 2.02%, against 2.6% in the previous period.\nWhat we cannot judge: spend is not measured, so cost per lead cannot be calculated. 27% of leads have no recorded source, and LinkedIn has no data. Your materials also state two trial lengths, 14 days and 7 days.",
+      "support": [
+        "metric:sessions",
+        "metric:enquiries",
+        "metric:enquiry_rate",
+        "metric:leads",
+        "audit:ch-leak",
+        "audit:mobile-gap",
+        "audit:eng-drop"
+      ]
+    },
+    {
+      "lang": "en",
+      "question": "When should we post, and how often?",
+      "answer": "The data cannot say which days or times to post. It has no day-of-week or time-of-day breakdown, so I can't recommend a posting schedule or an ideal frequency without guessing. What it does show is that posting was irregular: the audit found a 19-day stretch with no posts, and the 20 posts in this period fall on 20 different days. Engagement was 3.1% of reach this period against 4.1% in the previous period, but the cause is unknown. It could be the theme mix, the posting gap or platform changes. The audit recommends a fixed weekly calendar. For what to post, \"how-to tips\" is your strongest theme at 4.5% engagement across 7 posts, and Arabic posts earn more engagement (4.2%) than English ones (2.3%). To answer the timing question, export post data with the publishing date and time for each post.",
+      "support": [
+        "audit:cadence",
+        "audit:eng-drop",
+        "audit:theme-best",
+        "audit:lang"
+      ]
+    },
+    {
+      "lang": "en",
+      "question": "What should our next campaign be about?",
+      "answer": "Run a \"how-to tips\" campaign, led in Arabic, with one clear call to action and a dedicated landing page. How-to tips is your strongest theme: engagement of 4.5% of reach across 7 posts, against an account average of 3.1%. Arabic posts also earn more engagement than English ones: 4.2% across 8 posts versus 2.3% across 12 posts. Engagement shows awareness, not enquiries, so test whether it also brings enquiries. Organic Social visitors enquire at only 0.39%, against 1.36% for the whole site, so send campaign traffic to one landing page rather than general pages. Before launch, settle the trial length. Brand guidelines say to always state 14 days, but the 2024 brochure says 7 days. All of this rests on demo data. Spend was not measured, so cost per lead cannot be calculated.",
+      "support": [
+        "audit:theme-best",
+        "audit:lang",
+        "audit:ch-leak",
+        "audit:offer-conflict",
+        "fact:fhp1biq4"
+      ]
+    },
+    {
+      "lang": "en",
+      "question": "How many enquiries does email bring, and is it worth growing?",
+      "answer": "In this period, email brought 8 enquiries from 265 sessions, an enquiry rate of 3.02%. The site average is 1.36% (65 enquiries from 4,774 sessions), so email converts at more than twice the site average and is the highest-converting channel. It looks worth growing, but treat that as a first step: 8 enquiries is a small sample, and the data is demo data. Spend is not measured, so there is no cost per lead for email. The lead-source data also cannot judge email's lead quality, because a source needs 15+ leads before it can be compared.",
+      "support": [
+        "audit:ch-best",
+        "metric:enquiry_rate",
+        "audit:src-best"
+      ]
+    },
+    {
+      "lang": "en",
+      "question": "Which customer segment should we target?",
+      "answer": "The data can't yet say which segment is best. The segment comparison needs at least two segments with 15 or more leads each, with the segment filled in on every lead, and that input is missing. This advice rests on demo data. The portfolio does give two directions to test. Agencies is the segment with repeated project experience: a Cairo creative agency (2025) and a digital marketing agency (2026). Logistics appears in one project but is missing from your stated audience, which today is small and medium-sized businesses in Egypt and the operations and project leads who coordinate their teams. To get a real answer, record the segment on each lead.",
+      "support": [
+        "audit:seg-best",
+        "audit:pf-depth",
+        "audit:pf-seg"
+      ]
+    },
+    {
+      "lang": "en",
+      "question": "What is our engagement rate on Instagram, and is it improving?",
+      "answer": "Instagram's engagement rate is 3.88% of reach in the period 2026-09-21 to 2026-10-18 (542 engagements on 13,952 reach, 10 posts). It is not improving: in the previous period it was 6.11% (544 engagements on 8,900 reach, 6 posts). Reach grew, but engagements stayed almost flat, so the rate fell. Instagram is still the best channel on engagement rate, ahead of Facebook at 2.47%. Platforms count engagement differently, so compare direction rather than exact values. The cause of the drop is unknown, and this is demo data.",
+      "support": [
+        "channel:instagram.engRate",
+        "channel:instagram.eng",
+        "channel:instagram.reach",
+        "channel:facebook.engRate",
+        "audit:plat-roles",
+        "audit:eng-drop"
+      ]
+    },
+    {
+      "lang": "en",
+      "question": "How much of our website traffic comes from organic social?",
+      "answer": "Organic Social made up about 37% of website sessions in the period 2026-09-21 to 2026-10-18. That is 1,781 of the site's 4,774 sessions. GA4 does not split these visits by platform, so we cannot say how many came from Facebook and how many from Instagram. These visits convert poorly: the enquiry rate is 0.39%, against 1.36% for the whole site. This is demo data.",
+      "support": [
+        "audit:ch-leak",
+        "metric:sessions",
+        "metric:enquiry_rate"
+      ]
+    },
+    {
+      "lang": "en",
+      "question": "Is our brand messaging consistent across our materials?",
+      "answer": "Only partly. Your tone of voice and brand colours are documented and approved, but the offer, the calls to action and some promotional claims differ between materials. The trial length is the clearest conflict: the website and brand guidelines say 14 days, while the 2024 brochure says 7 days. The materials also use three different calls to action: \"Start your free trial\", \"Contact sales\" and \"Request a demo\". The brochure also contains claims that are not approved: a #1 ranking and a guaranteed productivity result. Your brand guidelines say not to quote rankings or guaranteed results. Note that the company materials here are demo data.",
+      "support": [
+        "audit:offer-conflict",
+        "audit:cta-mix",
+        "audit:claims",
+        "audit:brand-doc",
+        "fact:fhp1biq4",
+        "fact:fjkfcfkq"
+      ]
+    },
+    {
+      "lang": "en",
+      "question": "What are the biggest risks in our marketing right now?",
+      "answer": "The biggest risks are these, in order. 1) Your materials disagree on the offer: the website says a 14-day free trial, the 2024 brochure says 7 days. 2) The brochure contains unapproved claims, a \"#1 in Egypt\" ranking and a productivity guarantee, which can damage trust and breach ad platform policies. 3) Visitors are not turning into enquiries. Mobile is 62% of sessions but converts at 0.81% against 2.27% on desktop, and /pricing converts at 0.42% against a site average of 1.36%. 4) Measurement gaps: 27% of 48 leads have no recorded source, and spend is not measured, so cost per lead cannot be calculated. 5) Social momentum is slipping: posting stopped for 19 days, and engagement was 3.1% of reach against 4.1% in the previous period. The conversion, source, posting and engagement figures are demo data, so treat them as indicative.",
+      "support": [
+        "audit:offer-conflict",
+        "audit:claims",
+        "audit:mobile-gap",
+        "audit:page-leak",
+        "audit:src-unknown",
+        "audit:no-spend",
+        "audit:cadence",
+        "audit:eng-drop"
+      ]
+    },
+    {
+      "lang": "en",
+      "question": "Give me a 30, 60 and 90-day plan.",
+      "answer": "This plan rests on demo (synthetic) data for 2026-09-21 to 2026-10-18.\n\nDays 1-30: fix the basics first, starting with the conflicting trial length, the mixed calls to action and the missing lead sources. Your website says a 14-day trial, the 2024 brochure says 7 days, and the brand guidelines say to always state 14 days. Choose one primary call to action, because \"Start your free trial\", \"Contact sales\" and \"Request a demo\" are all in use. Make the lead source a required field, because 27% of 48 leads have an empty source. Test the enquiry path on a phone: mobile is 62% of sessions and converts at 0.81%, against 2.27% on desktop. Fix /pricing, which has a 0.42% enquiry rate against 1.36% for the site.\n\nDays 31-60: use what already works. Send Organic Social visitors to a dedicated landing page, since their enquiry rate is 0.39% against 1.36% for the site. Publish more \"how-to tips\" posts, which get 4.5% engagement of reach against a 3.1% account average. Lead with Arabic, which earns 4.2% of reach against 2.3% for English, and test whether it also brings more enquiries. Restart a fixed weekly calendar after the 19-day posting gap. Improve the page for \"task board for teams\", which had 4,506 impressions and 81 clicks.\n\nDays 61-90: grow and measure. Put more effort into Email, where 8 enquiries came from 265 sessions (3.02%). Run a campaign aimed at Agencies that cites your approved projects, and add an outcome line to the 3 of 5 projects that have none. Add the spend column to your exports, because spend is not measured and cost per lead cannot be calculated yet. LinkedIn shows no post data and 0 leads, so decide whether it deserves a place in the plan. At day 90, compare engagement with this period's 3.1%; the previous period was 4.1%.",
+      "support": [
+        "audit:offer-conflict",
+        "audit:cta-mix",
+        "audit:src-unknown",
+        "audit:mobile-gap",
+        "audit:page-leak",
+        "audit:ch-leak",
+        "audit:theme-best",
+        "audit:ch-best"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "ما مستوى أداء تسويقنا بشكل عام؟",
+      "answer": "الصورة العامة مختلطة: هناك طلب فعلي على المنتج، لكن التحويل ضعيف في أكثر من نقطة. وكل ما يلي مبني على بيانات تجريبية.\nخلال آخر 28 يومًا سجّل الموقع 4774 جلسة و65 استفسارًا بمعدل استفسار 1.36%، ومعها 48 عميلًا محتملًا منهم 16 عميلًا مؤهلًا وعميلان.\nالإنفاق وتكلفة العميل المحتمل غير مقاسين، لذلك لا يمكن الحكم على كفاءة الميزانية.\nالبريد الإلكتروني هو الأفضل تحويلًا بمعدل استفسار 3.02% (8 استفسارات من 265 جلسة).\nفي المقابل، Organic Social يجلب 37% من الجلسات لكن معدل استفساره 0.39%. والجوال يشكّل 62% من الجلسات بمعدل استفسار 0.81% مقابل 2.27% لسطح المكتب. وصفحة /pricing معدل استفسارها 0.42%.\nتفاعل المنشورات 3.1% مقابل 4.1% في الفترة السابقة، وتوقف النشر 19 يومًا.\nمدة التجربة المجانية مذكورة 14 يومًا في الموقع و7 أيام في الكتيّب، ويجب توحيدها.\nالأولوية: حسّن مسار الاستفسار على الجوال وصفحة /pricing، ووجّه زوار التواصل الاجتماعي إلى صفحة هبوط مخصصة، ثم وحّد العرض.",
+      "support": [
+        "metric:sessions",
+        "metric:enquiries",
+        "metric:enquiry_rate",
+        "metric:leads",
+        "audit:ch-leak",
+        "audit:mobile-gap",
+        "audit:page-leak",
+        "audit:ch-best"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "متى يجب أن ننشر، وكم مرة؟",
+      "answer": "لا أستطيع تحديد أفضل وقت للنشر ولا العدد المثالي من المنشورات، لأن البيانات لا تربط يوم النشر أو ساعته بالنتائج. المطلوب لذلك هو تاريخ ووقت كل منشور مع نتائجه. هذا ما تقوله البيانات حاليًا، وهي بيانات تجريبية: في هذه الفترة نُشر 20 منشورًا، وتوقف النشر 19 يومًا. النشر غير المنتظم يصعّب قراءة النتائج. لذلك ابدأ بتقويم أسبوعي ثابت، ثم قارن النتائج بعد عدة أسابيع. عند اختيار المحتوى، ركّز على موضوع \"how-to tips\" وهو الأقوى تفاعلًا.",
+      "support": [
+        "audit:cadence",
+        "audit:theme-best"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "ما موضوع حملتنا القادمة؟",
+      "answer": "أقترح أن تكون حملتك القادمة سلسلة نصائح الاستخدام العملية. هذا أقوى موضوع محتوى عندك: تفاعل 4.5% من الوصول مقابل متوسط 3.1% للحساب. انشرها بالعربية أولًا، فمنشورات العربية حققت 4.2% من الوصول (8 منشورات) مقابل 2.3% للإنجليزية (12 منشورًا). وجّه الحملة إلى الوكالات، فلديك مشاريع منجزة لوكالات يمكنك الاستشهاد بها دون ادعاءات غير مثبتة. اختم كل منشور بدعوة واحدة هي «ابدأ تجربتك المجانية»، واذكر مدة التجربة 14 يومًا كما في إرشادات العلامة، ووجّه الزوار إلى صفحة هبوط مخصصة بدل الصفحات العامة. تنبيه: التفاعل مؤشر وعي وليس دليلًا على الاستفسارات، وهذه التوصية مبنية على بيانات تجريبية.",
+      "support": [
+        "audit:theme-best",
+        "audit:lang",
+        "audit:pf-depth",
+        "fact:f6mrsrrh",
+        "fact:fhp1biq4"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "كم استفساراً يأتي من البريد الإلكتروني، وهل يستحق التوسع؟",
+      "answer": "في الفترة من 2026-09-21 إلى 2026-10-18 جاء من البريد الإلكتروني 8 استفسارات من 265 جلسة، أي معدل استفسار 3.02%. متوسط الموقع كله 1.36% (65 استفساراً من 4,774 جلسة). للمقارنة، سجّل البحث العضوي 31 استفساراً بمعدل 2.02%. هذه الأرقام مبنية على بيانات تجريبية.\n\nيستحق البريد الإلكتروني التوسع بحذر. معدله هو الأعلى بين القنوات المقاسة، لكن العينة صغيرة (8 استفسارات فقط)، فلا تبنِ عليها قراراً كبيراً. الإنفاق وتكلفة العميل المحتمل غير مقاسين، لذلك لا يمكن الحكم على الجدوى المالية. ابدأ بزيادة محتوى النشرة وتحسين الصفحات التي تقود إليها، ثم راقب هل يبقى المعدل مرتفعاً مع زيادة الجلسات.",
+      "support": [
+        "audit:ch-best",
+        "metric:spend",
+        "channel:search.enq"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "أي شريحة من العملاء يجب أن نستهدف؟",
+      "answer": "لا يمكنني تحديد الشريحة الأفضل من البيانات الآن. مقارنة الشرائح تحتاج إلى 15 عميلاً محتملاً على الأقل لكل شريحة، مع تسجيل الشريحة في بيانات كل عميل، وهذه النتيجة مبنية على بيانات تجريبية. أما من مصادرك، فالشريحة الوحيدة التي لها خبرة مشاريع متكررة هي Agencies، مثل مشروع وكالة إبداعية في القاهرة ومشروع وكالة تسويق رقمي. وتُظهر مشاريعك أيضاً قطاع Logistics، وهو غير مذكور في جمهورك المعتمد. جمهورك المعتمد حالياً هو الشركات الصغيرة والمتوسطة في مصر ومسؤولو العمليات والمشاريع. ابدأ بتسجيل الشريحة في كل عميل محتمل لتتمكن من المقارنة لاحقاً.",
+      "support": [
+        "audit:seg-best",
+        "audit:pf-depth",
+        "audit:pf-seg",
+        "fact:f3l9114h",
+        "fact:f6phueha"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "ما معدل التفاعل على إنستجرام، وهل يتحسن؟",
+      "answer": "معدل التفاعل على إنستجرام في آخر 28 يوماً هو 3.88% (542 تفاعلاً من وصول 13952). لا، هو لا يتحسن: كان في الفترة السابقة 6.11%. ارتفع الوصول من 8900 في الفترة السابقة إلى 13952، بينما بقي التفاعل شبه ثابت (544 في الفترة السابقة)، لذلك انخفض المعدل. ما زال إنستجرام أعلى من فيسبوك في التفاعل (2.47%). هذه الأرقام بيانات تجريبية، وسبب الانخفاض غير معروف من الأرقام المتاحة.",
+      "support": [
+        "channel:instagram.engRate",
+        "channel:instagram.eng",
+        "channel:instagram.reach",
+        "channel:facebook.engRate"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "كم من زيارات موقعنا يأتي من التواصل الاجتماعي؟",
+      "answer": "في الفترة من 2026-09-21 إلى 2026-10-18 بلغت الجلسات القادمة من التواصل الاجتماعي 1781 جلسة، من أصل 4774 جلسة للموقع كله، أي نحو 37%. من هذه الجلسات جاءت 7 استفسارات فقط، بمعدل استفسار 0.39% مقابل 1.36% لمتوسط الموقع. لا يمكن توزيع هذه الجلسات بين فيسبوك وإنستغرام، لأن جلسات كل منصة غير مقاسة. ولم يُسجَّل شيء من لينكدإن. هذه الأرقام مبنية على بيانات تجريبية.",
+      "support": [
+        "metric:sessions",
+        "audit:ch-leak"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "هل رسائل علامتنا متسقة في كل موادنا؟",
+      "answer": "لا، الرسائل غير متسقة بالكامل. التفاصيل:\n1. مدة التجربة المجانية: الموقع (الصفحة الإنجليزية) يذكر 14 يومًا، والكتيّب يذكر 7 أيام، بينما إرشادات العلامة تقول: يجب ذكر مدة التجربة دائمًا 14 يومًا.\n2. دعوات الإجراء متعددة: \"Start your free trial\" و\"Contact sales\" و\"Request a demo\". هذا يشتت الجمهور ويصعّب مقارنة النتائج بين القنوات. اختر دعوة أساسية واحدة واستخدمها في كل المواد.\n3. الكتيّب يحتوي ادعاءين غير معتمدين: ادعاء بالمرتبة الأولى وادعاء بنتيجة مضمونة. وهما يخالفان إرشادات العلامة التي تمنع ذكر الترتيب والنتائج المضمونة.\n4. نقطة إيجابية: نبرة الصوت والألوان موثقة ومعتمدة (واضحة وعملية وبلا وعود مبالغ فيها).\nملاحظة: هذه المواد مبنية على بيانات تجريبية.",
+      "support": [
+        "audit:offer-conflict",
+        "audit:cta-mix",
+        "audit:claims",
+        "audit:brand-doc"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "ما أكبر المخاطر في تسويقنا الآن؟",
+      "answer": "أكبر المخاطر تبدأ من موادك نفسها. أولًا، عرض التجربة المجانية متضارب: الموقع يذكر 14 يومًا بينما الكتيّب يذكر 7 أيام. ثانيًا، الكتيّب فيه ادعاءات ترويجية غير معتمدة، وهي ترتيب «الأول» وضمان مضاعفة الإنتاجية، ولا ينبغي إعادة استخدامها. ثالثًا، في الأداء، وهنا الأرقام من بيانات تجريبية: زوار الجوال يمثلون 62% من الجلسات لكن معدل استفسارهم 0.81% مقابل 2.27% لسطح المكتب. صفحة /pricing معدل استفسارها 0.42% مقابل 1.36% لمتوسط الموقع. و27% من العملاء المحتملين بلا مصدر مسجل. رابعًا، الإنفاق غير مقيس، فلا يمكن حساب تكلفة العميل المحتمل. وأيضًا توقف النشر 19 يومًا، وانخفض التفاعل إلى 3.1% مقابل 4.1% في الفترة السابقة.",
+      "support": [
+        "audit:offer-conflict",
+        "audit:claims",
+        "audit:mobile-gap",
+        "audit:page-leak",
+        "audit:src-unknown",
+        "audit:no-spend",
+        "audit:cadence",
+        "audit:eng-drop"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "أعطني خطة لثلاثين وستين وتسعين يوماً.",
+      "answer": "الخطة مبنية على بيانات الفترة من 2026-09-21 إلى 2026-10-18، وأغلب أرقامها بيانات تجريبية.\nالشهر الأول، ثبّت الأساس: وحّد مدة التجربة، فالموقع يذكر 14 يوماً والكتيّب يذكر 7 أيام، وإرشادات العلامة تطلب ذكر 14 يوماً دائماً.\nاختر دعوة رئيسية واحدة للإجراء بدل الدعوات الثلاث المستخدمة الآن.\nسجّل مصدر كل عميل محتمل، فمصدر 27% من 48 عميلاً محتملاً فارغ.\nأضف عمود الإنفاق عند التصدير، فتكلفة العميل المحتمل غير مقاسة الآن.\nاستأنف النشر بجدول أسبوعي ثابت، فقد توقف النشر 19 يوماً.\nالشهر الثاني، أصلح التحويل: صفحة /pricing معدل الاستفسار فيها 0.42% مقابل 1.36% للموقع، فضع الدعوة الرئيسية أعلى الصفحة واختصر النموذج.\nوجّه زوار Organic Social إلى صفحة هبوط مخصصة، فمعدل الاستفسار لديهم 0.39%.\nاختبر مسار الاستفسار على الجوال، فمعدله 0.81% مقابل 2.27% على سطح المكتب.\nالشهر الثالث، وسّع ما ينجح: البريد الإلكتروني أعلى معدل استفسار بنسبة 3.02% من 265 جلسة، فاستثمر فيه أكثر.\nانشر بالعربية أكثر، فالتفاعل 4.2% مقابل 2.3% للإنجليزية، وركّز على محتوى «how-to tips» الذي بلغ تفاعله 4.5%.\nحسّن صفحة لعبارة البحث «برنامج إدارة المهام»، فلها 5,652 ظهوراً ونسبة نقر 0.9%.\nأطلق حملة موجهة للوكالات تعتمد على مشروعين معتمدين كدليل.\nلا تقارن المصادر ولا الشرائح قبل أن يتجاوز كل منها 15 عميلاً محتملاً.",
+      "support": [
+        "audit:offer-conflict",
+        "audit:page-leak",
+        "audit:ch-best"
+      ]
+    },
+    {
+      "lang": "en",
+      "question": "how increase my Reach?",
+      "origin": "owner hand test 2026-11-21 (sentence from a real answer)",
+      "answer": "On Facebook, reach was 12,349 from 6 posts in the previous period and 19,981 from 10 posts in this one. Reach was 33,933 in the last 28 days.",
+      "support": []
+    },
+    {
+      "lang": "ar",
+      "question": "كيف أزيد الوصول؟",
+      "origin": "owner hand test 2026-11-21 (Arabic version of the same sentences)",
+      "answer": "على فيسبوك، كان الوصول 12,349 من 6 منشورات في الفترة السابقة و19,981 من 10 منشورات في هذه الفترة. بلغ الوصول 33,933 في آخر 28 يوماً.",
+      "support": []
+    },
+    {
+      "lang": "en",
+      "question": "Which channel should we grow first?",
+      "answer": "Grow email first, with unpaid Google search as a close second. Email visitors get in touch most often: 8 enquiries from 265 visits (3.02%), against a site average of 1.36%. That is a small sample, so treat it as a strong hint rather than proof. Unpaid Google search is the other safe bet. It has the best share of qualified leads, 33.33% (4 of 12 leads), and an enquiry rate of 2.02% from 1,534 visits. Only 12 leads sit behind that share. I would not put more effort into unpaid social posts yet: 37% of visits come from them but only 0.39% of those visitors get in touch. Cost per lead is not measured because there is no spend data, so I cannot compare channels on cost.",
+      "support": [
+        "audit:ch-best",
+        "channel:search.qshare",
+        "audit:ch-leak",
+        "metric:cost_per_lead"
+      ]
+    },
+    {
+      "lang": "en",
+      "question": "How did our unpaid social media posts do in the last 28 days?",
+      "answer": "Your Facebook and Instagram posts (20 in total) reached 33,933 people, with 42,416 impressions, 1,036 engagements and 309 link clicks in the last 28 days (21 Sep to 18 Oct 2026). Spend is not measured, so the data cannot confirm that every post was unpaid. Instagram got more engagement: 3.88% of reach against 2.47% on Facebook. Facebook brought more link clicks: 224 against 85. Overall engagement was 3.1% of reach, below 4.1% in the previous period. There was also a 19-day gap with no posts. On your website, social media visits were weak at converting: 1,781 visits led to only 7 enquiries (0.39%), against a site average of 1.36%. Leads recorded by your team were 12 for Facebook and 4 for Instagram. These are CRM entries, not platform-tracked conversions. LinkedIn has no post data. All of this is demo data.",
+      "support": [
+        "metric:reach",
+        "metric:engagements",
+        "audit:eng-drop",
+        "audit:ch-leak"
+      ]
+    },
+    {
+      "lang": "en",
+      "question": "What should we do first?",
+      "answer": "Start with your unpaid social media posts, which are your biggest leak. They bring 37% of your visits, but only 0.39% of those visitors get in touch, against 1.36% on average. Send them to one dedicated page with a single clear next step instead of general pages. The cause is only a hypothesis (pages that don't match what the post promised), not a measurement. Next in line is the /pricing page, with 1,676 visits and a 0.42% enquiry rate. After that, test the enquiry path on a phone: mobile visitors enquire at 0.81% against 2.27% on desktop. All of this rests on demo data.",
+      "support": [
+        "audit:ch-leak",
+        "audit:page-leak",
+        "audit:mobile-gap",
+        "metric:enquiry_rate"
+      ]
+    },
+    {
+      "lang": "en",
+      "question": "Is email worth more effort?",
+      "answer": "Probably yes, as a measured test rather than a big bet. Email visitors get in touch most often: 8 enquiries from 265 visits (3.02%), against a site average of 1.36%. The sample is small, though, at only 8 enquiries. Spend is not measured, so the cost of email versus other channels cannot be compared. The per-channel lead comparison also has no email figures, so I can't say how many leads or qualified leads email brought. 27% of the 48 leads have no recorded source, which can hide email's real contribution. This advice rests on demo data. A sensible next step is to put more into email and add a required \"How did you hear about us?\" field to track the result.",
+      "support": [
+        "audit:ch-best",
+        "audit:src-unknown",
+        "metric:enquiry_rate",
+        "metric:spend"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "لماذا نحصل على زيارات واستفسارات قليلة؟",
+      "answer": "هذه الإجابة مبنية على بيانات تجريبية للفترة من 2026-09-21 إلى 2026-10-18. في هذه الفترة سجّلت 4774 زيارة و65 استفسارًا، أي معدل استفسار 1.36%. الزيارات لا تتحول إلى استفسارات في ثلاثة أماكن. أولًا، 37% من زياراتك تأتي من منشوراتك على السوشيال، لكن 0.39% فقط من هؤلاء الزوار يتواصلون معك. ثانيًا، الزيارات من الجوال تمثل 62% وفيها معدل الاستفسار 0.81% مقابل 2.27% على سطح المكتب. ثالثًا، صفحة /pricing لها 1676 زيارة (35%) ومعدل الاستفسار فيها 0.42%. وقد توقف النشر 19 يومًا، وانخفض التفاعل إلى 3.1% مقابل 4.1% في الفترة السابقة، والسبب غير معروف. كما أن مصدر 27% من العملاء المحتملين غير مسجل، فيصعب نسب النتائج إلى القنوات. ابدأ بتوجيه زوار السوشيال إلى صفحة واحدة مخصصة بخطوة واضحة، ثم اختبر مسار الاستفسار على الجوال وراجع صفحة /pricing.",
+      "support": [
+        "metric:sessions",
+        "metric:enquiries",
+        "metric:enquiry_rate",
+        "audit:ch-leak",
+        "audit:mobile-gap",
+        "audit:page-leak",
+        "audit:cadence",
+        "audit:eng-drop",
+        "audit:src-unknown"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "أي قناة يجب أن ننميها أولاً؟",
+      "answer": "ابدأ بالبحث في جوجل (الزيارات غير المدفوعة). الأرقام أدناه للفترة من 2026-09-21 إلى 2026-10-18، وهي مبنية على بيانات تجريبية. جلب البحث في جوجل 1534 زيارة و31 استفساراً، بمعدل استفسار 2.02% مقابل 1.36% متوسط الموقع. حصة العملاء المؤهلين منه 33% (4 من 12 عميلاً محتملاً)، وهي الأعلى بين القنوات التي توجد بياناتها كافية للمقارنة. والفرصة واضحة: عبارة \"برنامج إدارة المهام\" ظهرت 5652 مرة ولم تجلب سوى 49 نقرة، ومتوسط ترتيبها 11.4. تنبيه: معدل الاستفسار من البحث كان 2.6% في الفترة السابقة (40 استفساراً)، أي أنه تراجع. أما البريد الإلكتروني فمعدله أعلى (3.02%، أي 8 استفسارات من 265 زيارة)، لكن العينة صغيرة، فاجعله الخطوة الثانية. أما منشوراتك على السوشيال فتجلب زيارات كثيرة لكن معدل الاستفسار منها 0.39% فقط، فأصلح صفحة الدخول قبل أن تنميها. ولا توجد بيانات مقاسة للينكدإن.",
+      "support": [
+        "channel:search.sessions",
+        "channel:search.enq",
+        "channel:search.enqRate",
+        "channel:search.qshare",
+        "audit:seo-q",
+        "audit:ch-best",
+        "audit:ch-leak"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "كيف كان أداء منشوراتنا على السوشيال في آخر 28 يوماً؟",
+      "answer": "هذه الأرقام مبنية على بيانات تجريبية للفترة من 2026-09-21 إلى 2026-10-18.\n\nوصلت منشوراتك إلى 33,933 شخصاً، وحققت 1,036 تفاعلاً و309 نقرات على الروابط.\n\nمتوسط التفاعل 3.1% من الوصول، مقابل 4.1% في الفترة السابقة، أي أنه أقل من مستواك المعتاد. السبب غير معروف، وقد يكون مزيج المواضيع أو توقف النشر 19 يوماً.\n\nإنستجرام أعلى تفاعلاً بنسبة 3.88% مقابل 2.47% لفيسبوك. أما فيسبوك فهو الأفضل في النقر على الروابط بنسبة 1.12% مقابل 0.61% لإنستجرام.\n\nالمشكلة في التحويل: 37% من زياراتك تأتي من منشوراتك على السوشيال، لكن 0.39% فقط من هؤلاء الزوار يتواصلون معك، مقابل 1.36% في المتوسط العام.\n\nالإنفاق على المنشورات غير مقاس، ولذلك لا يمكن حساب تكلفة العميل المحتمل.",
+      "support": [
+        "metric:reach",
+        "metric:engagements",
+        "metric:link_clicks",
+        "metric:spend",
+        "metric:cost_per_lead",
+        "audit:eng-drop",
+        "audit:cadence",
+        "audit:ch-leak",
+        "channel:instagram.engRate",
+        "channel:facebook.engRate",
+        "channel:facebook.clickRate",
+        "channel:instagram.clickRate"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "بماذا نبدأ؟",
+      "answer": "ابدأ بإصلاح المكان الذي تضيع فيه الاستفسارات، لأن الزوار موجودون أصلًا. هذه النصيحة مبنية على بيانات تجريبية للفترة الحالية.\n1) صفحة /pricing: فيها 1,676 زيارة (35%) ومعدل الاستفسار 0.42% مقابل 1.36% للموقع كله. ضع زر الإجراء الرئيسي في أول الصفحة، واختصر النموذج، واذكر العرض في الشاشة الأولى.\n2) منشوراتك على السوشيال: 37% من الزيارات تأتي منها، لكن 0.39% فقط من هؤلاء الزوار يتواصلون معك. وجّههم إلى صفحة واحدة مخصصة بخطوة تالية واحدة واضحة.\n3) الجوال: 62% من الزيارات ومعدل الاستفسار 0.81% مقابل 2.27% على سطح المكتب. جرّب مسار الاستفسار على الجوال: طول النموذج وحجم الزر وسرعة التحميل.",
+      "support": [
+        "audit:page-leak",
+        "audit:ch-leak",
+        "audit:mobile-gap",
+        "metric:enquiry_rate"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "هل يستحق البريد جهداً أكبر؟",
+      "answer": "نعم، يستحق البريد الإلكتروني جهداً أكبر، لكن بحذر. في الفترة من 2026-09-21 إلى 2026-10-18 جاءت من البريد 8 استفسارات من 265 زيارة، أي معدل استفسار 3.02%. متوسط الموقع كله 1.36% (65 استفساراً من 4,774 زيارة). أي أن زوار البريد يتواصلون معك أكثر من ضعف المتوسط. هذه بيانات تجريبية، والعينة صغيرة (8 استفسارات فقط)، فاعتبرها مؤشراً وليست حكماً نهائياً. كذلك 27% من 48 عميلاً محتملاً بلا مصدر مسجل، ولا يمكن الحكم على جودة العملاء المحتملين من البريد قبل أن يصل أي مصدر إلى 15 عميلاً محتملاً. الخطوة العملية: زد محتوى البريد، وحسّن الصفحات التي يصل إليها القارئ، ووضّح المتابعة بعد الرسالة. وأضف حقلاً إلزامياً \"كيف سمعت عنا؟\" لتعرف أثر البريد بدقة.",
+      "support": [
+        "audit:ch-best",
+        "audit:src-unknown",
+        "audit:src-best",
+        "metric:enquiry_rate"
+      ]
+    },
+    {
+      "lang": "en",
+      "question": "Why do we get visits but few enquiries?",
+      "answer": "This advice rests on demo data. In the 28 days from 2026-09-21 to 2026-10-18 you had 4,774 visits and 65 enquiries, which is 1.36%. The data points to three leaks. First, your unpaid social media posts: 37% of visits come from them, but only 0.39% of those visitors get in touch. Why is not measured. One possible cause is that posts send people to pages that don't match what the post promised. Second, phones: 62% of visits are on phones and only 0.81% of those visitors get in touch, against 2.27% on a computer. Third, the /pricing page: 1,676 visits (35% of all) start there and only 0.42% of those visitors get in touch. Email (3.02%) and unpaid Google search (2.02%) convert better. Also, 27% of leads have no recorded source, so some channels may look weaker than they are.",
+      "support": [
+        "metric:sessions",
+        "metric:enquiries",
+        "metric:enquiry_rate",
+        "audit:ch-leak",
+        "audit:mobile-gap",
+        "audit:page-leak",
+        "audit:ch-best",
+        "audit:src-unknown",
+        "channel:search.enqRate"
+      ]
+    },
+    {
+      "lang": "en",
+      "question": "Which channel should we grow first?",
+      "answer": "Grow email first, and work on unpaid Google search alongside it. Email visitors get in touch most often: 8 enquiries from 265 visits (3.02%), against a site average of 1.36%. That sample is small, so treat it as a promising signal rather than proof. Unpaid Google search is the bigger, steadier channel: 31 enquiries from 1,534 visits (2.02%), and 33% of its leads were qualified, the best share of any channel. Its enquiries were 40 in the previous period, so it needs attention. Unpaid social posts are the weakest place to push: 0.39% of their visitors get in touch. Spend is not measured, so I cannot compare cost per lead. All figures come from demo data.",
+      "support": [
+        "audit:ch-best",
+        "channel:search.enq",
+        "channel:search.qshare",
+        "audit:ch-leak",
+        "metric:spend"
+      ]
+    },
+    {
+      "lang": "en",
+      "question": "How did our unpaid social media posts do in the last 28 days?",
+      "answer": "Your unpaid posts earned attention but converted weakly (demo data, 21 Sep to 18 Oct 2026). Facebook had 10 posts that reached 19,981 people, with 2.47% engagement and a 1.12% link click rate. Instagram had 10 posts that reached 13,952 people, with 3.88% engagement and a 0.61% link click rate. Engagement across all 20 posts was 3.1%, down from 4.1% in the previous period. On the website, 37% of visits come from your unpaid social posts, but only 0.39% of those visitors get in touch, against 1.36% on average. Facebook had 12 recorded leads (3 qualified) and Instagram had 4 (none qualified), but these counts are small and come from the team's own records, not platform tracking. Posting also stopped for 19 days, from 6 to 25 September. Cost per lead cannot be calculated because spend was not measured. LinkedIn has no post data.",
+      "support": [
+        "channel:facebook.reach",
+        "channel:instagram.reach",
+        "audit:ch-leak",
+        "audit:eng-drop",
+        "audit:cadence"
+      ]
+    },
+    {
+      "lang": "en",
+      "question": "What should we do first?",
+      "answer": "Start with the /pricing page. 1,676 visits (35% of all) start there, but only 0.42% of these visitors get in touch, against 1.36% on average. These visitors are already on your site, so this is the cheapest place to gain enquiries. Put the main action button at the top of the page, shorten the form and state the offer on the first screen. Next, test the enquiry path on a phone: 62% of visits come from phones and only 0.81% of those visitors get in touch, against 2.27% on a computer. This advice rests on demo data.",
+      "support": [
+        "audit:page-leak",
+        "audit:mobile-gap",
+        "metric:enquiry_rate"
+      ]
+    },
+    {
+      "lang": "en",
+      "question": "Is email worth more effort?",
+      "answer": "Probably yes, but treat it as a promising signal rather than proof. In the 28 days to 18 October 2026, email visitors got in touch most often: 8 enquiries from 265 visits (3.02%), against a site average of 1.36% (65 enquiries from 4,774 visits). The sample is small, with only 8 enquiries. The context also shows no email lead counts, no email spend and no email figures for the previous period. So I can't say whether email brings qualified leads or what it costs. Lead sources cannot be compared yet, because a source needs 15 or more leads. This advice rests on demo data. A low-risk step is to put more effort into email content and follow-up, and to record the lead source properly so you can check the result.",
+      "support": [
+        "audit:ch-best",
+        "audit:src-best",
+        "metric:enquiry_rate",
+        "metric:spend",
+        "metric:cost_per_lead"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "لماذا نحصل على زيارات واستفسارات قليلة؟",
+      "answer": "هذه الإجابة مبنية على بيانات تجريبية للفترة الحالية. في هذه الفترة بلغت الزيارات 4774 وجاء منها 65 استفسارًا فقط، بمعدل استفسار 1.36%. المشكلة في التحويل أكثر منها في عدد الزيارات، وهذه أبرز الأسباب:\n1) 37% من زياراتك تأتي من منشوراتك على السوشيال، لكن 0.39% فقط من هؤلاء الزوار يتواصلون معك.\n2) 62% من الزيارات من الجوال ولا يتواصل منهم إلا 0.81%، مقابل 2.27% على سطح المكتب.\n3) صفحة /pricing تستقبل 1,676 زيارة (35% من الكل)، لكن 0.42% فقط من زوارها يتواصلون معك.\n4) الزيارات من البحث في جوجل ثابتة تقريبًا: 1534 زيارة مقابل 1537 في الفترة السابقة، لكن الاستفسارات انخفضت إلى 31 مقابل 40 في الفترة السابقة.\nكما توقف النشر 19 يومًا، وقد يكون هذا أحد الأسباب، لكن السبب الفعلي غير مؤكد.",
+      "support": [
+        "metric:sessions",
+        "metric:enquiries",
+        "metric:enquiry_rate",
+        "audit:ch-leak",
+        "audit:mobile-gap",
+        "audit:page-leak",
+        "channel:search.sessions",
+        "channel:search.enq",
+        "audit:cadence"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "أي قناة يجب أن ننميها أولاً؟",
+      "answer": "ابدأ بالبحث في جوجل. في الفترة الحالية (28 يوماً) جاءك منه 1534 زيارة و31 استفساراً، أي معدل استفسار 2.02% مقابل متوسط الموقع 1.36%. ونسبة العملاء المؤهلين بين عملائه المحتملين 33.33%، وهي الأعلى بين القنوات التي لديها بيانات كافية. لكن معدل الاستفسار فيه كان 2.6% في الفترة السابقة، فهناك تراجع يجب إيقافه. والفرصة واضحة: عبارة \"برنامج إدارة المهام\" ظهرت 5652 مرة مقابل 49 نقرة فقط، فحسّن صفحة واحدة لكل عبارة بحث. البريد الإلكتروني أعلى معدلاً بنسبة 3.02% (8 استفسارات من 265 زيارة)، لكن العينة صغيرة، فاجعله خطوتك الثانية. لا تنمِّ منشوراتك على السوشيال أولاً، لأن معدل الاستفسار من زياراتها 0.39% فقط، وأصلح هذا التحويل قبل أي توسع. هذه البيانات تجريبية، والإنفاق غير مقاس، فلا يمكن مقارنة تكلفة القنوات.",
+      "support": [
+        "channel:search.sessions",
+        "channel:search.enq",
+        "channel:search.enqRate",
+        "channel:search.qshare",
+        "audit:seo-q",
+        "audit:ch-best",
+        "audit:ch-leak",
+        "metric:enquiry_rate"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "كيف كان أداء منشوراتنا على السوشيال في آخر 28 يوماً؟",
+      "answer": "هذه الأرقام مبنية على بيانات تجريبية للفترة من 2026-09-21 إلى 2026-10-18.\nوصلت منشوراتك (20 منشوراً) إلى 33933 شخصاً، وحققت 1036 تفاعلاً و309 نقرات على الروابط.\nمعدل التفاعل 3.1% مقابل 4.1% في الفترة السابقة، أي أقل من مستواك المعتاد، والسبب غير معروف.\nفيسبوك: 10 منشورات، وصول 19981، معدل تفاعل 2.47%، و224 نقرة على الروابط (1.12% من الوصول). إنستغرام: 10 منشورات، وصول 13952، معدل تفاعل 3.88%، و85 نقرة (0.61%). إنستغرام الأفضل في التفاعل، وفيسبوك الأفضل في النقرات.\nالإنفاق غير مقاس، لذلك لا يمكن حساب تكلفة العميل المحتمل.\nمن جهة الموقع، 37% من زياراتك تأتي من منشوراتك على السوشيال، لكن 0.39% فقط من هؤلاء الزوار يتواصلون معك مقابل 1.36% في المتوسط.",
+      "support": [
+        "metric:reach",
+        "metric:engagements",
+        "metric:link_clicks",
+        "metric:spend",
+        "audit:eng-drop",
+        "audit:ch-leak",
+        "channel:facebook.reach",
+        "channel:instagram.reach"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "بماذا نبدأ؟",
+      "answer": "ابدأ بصفحة /pricing، لأن الزوار موجودون فيها أصلًا. خلال الفترة المقاسة بدأت 1,676 زيارة (35% من الكل) من هذه الصفحة، لكن 0.42% فقط من هؤلاء الزوار تواصلوا معك، مقابل 1.36% في المتوسط. ضع زر الإجراء الرئيسي في أعلى الصفحة، واختصر النموذج، واذكر العرض في الشاشة الأولى. بعد ذلك اختبر مسار الاستفسار على الجوال: 62% من زياراتك من الجوال و0.81% فقط منهم يتواصلون، مقابل 2.27% على سطح المكتب. ثم وجّه زوار منشوراتك على السوشيال (37% من الزيارات، ومعدل الاستفسار 0.39%) إلى صفحة واحدة مخصصة. هذه النصائح مبنية على بيانات تجريبية.",
+      "support": [
+        "audit:page-leak",
+        "audit:mobile-gap",
+        "audit:ch-leak",
+        "metric:enquiry_rate"
+      ]
+    },
+    {
+      "lang": "ar",
+      "question": "هل يستحق البريد جهداً أكبر؟",
+      "answer": "نعم، تشير البيانات إلى ذلك، لكن بحذر. في الفترة من 2026-09-21 إلى 2026-10-18 جاء من البريد 8 استفسارات من 265 زيارة، أي معدل استفسار 3.02%، مقابل متوسط الموقع 1.36% (65 استفسارًا من 4,774 زيارة). أي أن زوار البريد يتواصلون معك أكثر من غيرهم، والتوسع فيه أقل مخاطرة من إصلاح قناة ضعيفة. التحفظ: العينة صغيرة (8 استفسارات فقط)، وهذه بيانات تجريبية. كما أن قناة البريد غير مدرجة في المقارنة بين القنوات، فلا أستطيع أن أنسب لها عملاء محتملين أو عملاء. ولا توجد بيانات إنفاق، فتكلفة العميل المحتمل غير مقاسة. ابدأ بزيادة محتوى البريد وتحسين الصفحات التي يوجّه إليها وجعل المتابعة أوضح، وراقب هل يبقى المعدل مرتفعًا.",
+      "support": [
+        "audit:ch-best",
+        "metric:enquiry_rate",
+        "metric:enquiries",
+        "metric:sessions",
+        "metric:spend",
+        "metric:cost_per_lead",
+        "audit:no-spend"
+      ]
+    }
+  ]
+}
