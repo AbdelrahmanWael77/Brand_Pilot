@@ -9,18 +9,34 @@
   },
   "scripts": {
     "start": "node server/index.js",
-    "dev": "node --watch server/index.js",
-    "test": "npm run test:node && npm run typecheck",
+    "dev": "node scripts/dev.js",
+    "dev:server": "node --watch server/index.js",
+    "build": "vite build --config web/vite.config.ts",
+    "test": "npm run test:node && npm run test:web && npm run typecheck",
     "test:node": "node --test \"test/**/*.test.js\"",
-    "typecheck": "tsc -p tsconfig.json",
+    "test:web": "vitest run --config web/vite.config.ts",
+    "typecheck": "tsc -p tsconfig.json && tsc -p web/tsconfig.json",
     "seed:dev": "node scripts/seed-dev-user.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.7",
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
     "@types/node": "^24.19.4",
-    "typescript": "^5.9.3"
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^29.1.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
   }
 }

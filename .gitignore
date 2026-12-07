@@ -9,3 +9,4 @@ ShipSafe*/
 shipsafe*/
 *.zip
 !docs/handoff-pack/BrandPilot_Agent_Handoff_Pack.zip
+web/dist/

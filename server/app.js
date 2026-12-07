@@ -1,5 +1,6 @@
 import express from 'express';
 import path from 'node:path';
+import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { openDb } from './db.js';
 import { createAuth } from './auth.js';
@@ -32,7 +33,7 @@ export function parseTrustProxy(v) {
  * production uses the defaults (`ai` is built from ANTHROPIC_API_KEY / AI_MODEL). `meta` and `google` take
  * { config, fetch, syncLimit, now } for createMeta / createGoogle (tests pass a stubbed network).
  */
-export function createApp({ db = openDb(), authLimits, fetchUrl, fetchLimit, ai = createAi(), imageAi = createImageAi(), imageLimit = { max: 20, windowMs: 10 * 60_000 }, visualLimit = { max: 30, windowMs: 10 * 60_000 }, askLimit, reportLimit, extractLimit, meta: metaOptions, google: googleOptions, canva: canvaOptions, trustProxy = parseTrustProxy(process.env.TRUST_PROXY) } = {}) {
+export function createApp({ db = openDb(), authLimits, fetchUrl, fetchLimit, ai = createAi(), imageAi = createImageAi(), imageLimit = { max: 20, windowMs: 10 * 60_000 }, visualLimit = { max: 30, windowMs: 10 * 60_000 }, askLimit, reportLimit, extractLimit, meta: metaOptions, google: googleOptions, canva: canvaOptions, trustProxy = parseTrustProxy(process.env.TRUST_PROXY), webDist = path.join(root, 'web', 'dist') } = {}) {
   const app = express();
   app.disable('x-powered-by');
   // Behind a reverse proxy the client's address is in X-Forwarded-For; trusted only when the owner says so
@@ -120,6 +121,13 @@ export function createApp({ db = openDb(), authLimits, fetchUrl, fetchLimit, ai 
   app.get('/favicon.ico', (_req, res) => res.sendFile(path.join(root, 'public', 'favicon.svg')));
   // Frontend: public/index.html is the working copy of the BrandPilot.html prototype.
   app.use(express.static(path.join(root, 'public')));
+  // New frontend (web/, React): its build is served at /app until switch-over. A path without a file
+  // extension is a client-side route and gets index.html; a missing asset stays a 404.
+  const webIndex = path.join(webDist, 'index.html');
+  if (existsSync(webIndex)) {
+    app.use('/app', express.static(webDist));
+    app.get(['/app', '/app/{*rest}'], (req, res, next) => (path.extname(req.path) ? next() : res.sendFile(webIndex)));
+  }
 
   app.use('/api', (_req, res) => res.status(404).json({ error: 'not_found' }));
 
