@@ -28,7 +28,7 @@ test('no findings shows the empty state with a link to Sources', async () => {
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Company info');
   expect(screen.getByText('No knowledge yet')).toBeInTheDocument();
   await userEvent.click(screen.getByRole('button', { name: 'Add a source' }));
-  expect(screen.getByTestId('not-moved')).toHaveAttribute('data-view', 'onboard');
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Company sources');
 });
 
 test('rows are grouped by chapter and category, with status dots in the contents', () => {
