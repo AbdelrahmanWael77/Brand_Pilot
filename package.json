@@ -17,7 +17,9 @@
     "test:web": "vitest run --config web/vite.config.ts",
     "typecheck": "tsc -p tsconfig.json && tsc -p web/tsconfig.json",
     "seed:dev": "node scripts/seed-dev-user.js",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:ui": "node --test --test-concurrency=1 \"ui-tests/*.ui.mjs\"",
+    "baseline:flownest": "node scripts/flownest-baseline.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",
@@ -39,6 +41,7 @@
     "jsdom": "^29.1.1",
     "typescript": "^5.9.3",
     "vite": "^8.4.1",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "playwright-core": "1.47.2"
   }
 }

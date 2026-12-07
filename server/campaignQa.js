@@ -10,8 +10,9 @@
  * stay browser-only and are reported in `notChecked`.
  */
 import { createCampaigns } from './campaigns.js';
-import { approvedFacts } from './knowledge.js';
+import { approvedFacts, createKnowledge } from './knowledge.js';
 import { audit } from './audit.js';
+import { factPool, checkText } from './numcheck.js';
 
 /** Wording that claims a ranking, a guarantee, a percentage or a customer count (same pattern as the browser). */
 export const RISK = /(#\s?1\b|number one|\bbest\b|guarantee|\bdouble\b|award|\d+\s?%|\d[\d,]*\+\s*(customers|clients|users)|الأفضل|رقم ?1|مضمون|ضمان)/i;
@@ -24,7 +25,7 @@ const txt = (a) => Object.values(a.fields).map((f) => f.v).join('\n');
  * Pure. `campaign` from the mirror, `facts` from `approvedFacts`, `auditItems` from `audit(...).items`.
  * → `{ checks: [{ id, pass, basis, affected, detail }], passed, failed, exportable, notChecked }`
  */
-export function computeCampaignQa(campaign, facts, auditItems) {
+export function computeCampaignQa(campaign, facts, auditItems, allFacts = null) {
   const b = campaign.brief;
   const as = campaign.assets;
   const copy = as.filter((a) => a.type !== 'guide');
@@ -94,6 +95,24 @@ export function computeCampaignQa(campaign, facts, auditItems) {
     );
   }
 
+  // P4: every fact the campaign uses is still approved (not rejected, withdrawn or past its review date)
+  if (allFacts && campaign.factIds && campaign.factIds.length) {
+    const by = new Map(allFacts.map((f) => [f.id, f]));
+    chk('facts-current', 'facts', campaign.factIds.filter((id) => by.get(id)?.status !== 'approved'), 'Every fact the campaign uses is still approved and not past its review date.');
+  }
+
+  // P3: every number in the copy is checked against the approved facts (copy states offers and facts, not data).
+  // Owner 2026-11-20: an unverified number blocks downloads, like an unapproved fact.
+  if (facts) {
+    const pool = factPool(facts);
+    const bad = [];
+    const found = [];
+    for (const a of copy) {
+      const nums = checkText(txt(a), pool).numbers.filter((n) => n.status !== 'verified');
+      if (nums.length) { bad.push(a.id); found.push(...nums.map((n) => n.raw)); }
+    }
+    checks.push({ id: 'numbers', pass: bad.length === 0, basis: 'facts', affected: bad, numbers: [...new Set(found)].slice(0, 20), detail: 'Every number in the copy is found in an approved fact (the number check).' });
+  }
   const failed = checks.filter((c) => !c.pass).length;
   return {
     checks,
@@ -111,6 +130,6 @@ export function campaignQa(db, companyId, campaignId) {
   if (!campaign) return null;
   return {
     campaign: { id: campaign.id, name: campaign.name, rec: campaign.rec },
-    ...computeCampaignQa(campaign, approvedFacts(db, companyId), audit(db, companyId).items),
+    ...computeCampaignQa(campaign, approvedFacts(db, companyId), audit(db, companyId).items, createKnowledge(db).listFacts(companyId)),
   };
 }
