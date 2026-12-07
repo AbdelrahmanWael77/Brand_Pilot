@@ -2,7 +2,7 @@
    so the React port can be tested against exactly what the old code does.
    Usage: npm run golden:record <module>   (cases in scripts/golden/cases/<module>.mjs → web/src/lib/golden/<module>.json)
    Each case: { fn, expr }. `expr` is a JavaScript expression evaluated in the old page with its globals
-   (newCompany, applyDemo, extract, …) that returns { in: [...], out }. Before every case Math.random is seeded
+   (newCompany, applyDemo, extract, …) that returns { in: [...], out } (or a promise of it). Before every case Math.random is seeded
    (mulberry32, seed 1; a case may call __reseed() after its setup) and Date is fixed at 2026-12-07T10:00:00Z, so ids and dates are stable. */
 import { spawn } from 'node:child_process';
 import { mkdtempSync, writeFileSync } from 'node:fs';
@@ -35,7 +35,7 @@ try {
   for (const c of cases) {
     let r;
     try {
-      r = await page.evaluate(`(()=>{${SEED};return JSON.parse(JSON.stringify((()=>(${c.expr}))()))})()`);
+      r = await page.evaluate(`(()=>{${SEED};return Promise.resolve((()=>(${c.expr}))()).then((v)=>JSON.parse(JSON.stringify(v)))})()`);
     } catch (e) {
       throw new Error(`case ${out.length + 1} (${c.fn}) failed: ${String(e.message).split(/\r?\n/)[0]}`);
     }

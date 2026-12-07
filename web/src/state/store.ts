@@ -5,6 +5,8 @@ import { ApiError, setUnauthorizedHandler } from '../api/client.ts';
 import { applyDocumentLang, loadPrefs, pick, savePrefs, type Lang } from '../i18n/lang.ts';
 import { applyDowngrade, companyBody, normalizeCompany, type Company } from './company.ts';
 import { createSync, type SaveStatus } from './sync.ts';
+import { createApprovalSync } from './approvals.ts';
+import type { ApprovalEntry } from '../lib/knowledge.ts';
 
 export type Boot = 'loading' | 'signedOut' | 'ready' | 'offline';
 
@@ -21,6 +23,8 @@ export type AppState = {
   /** Sign-out was asked for while an edit is still unsaved: the user chooses to sign out anyway or stay. */
   signOutBlocked: boolean;
   boot: Boot;
+  /** Fact statuses recorded on the server, per company (memory only, never saved in the company). */
+  facts: Record<string, ApprovalEntry>;
   /** Why start-up failed: the server could not be reached, or it answered with an error. */
   bootError: 'network' | 'other';
   bootstrap(): Promise<void>;
@@ -35,6 +39,8 @@ export type AppState = {
   newCompany(): Promise<void>;
   updateCompany(id: string, recipe: (c: Company) => void): void;
   clearNotice(): void;
+  /** Read the server's fact statuses for a company and send pending decisions (also runs after each save). */
+  syncApprovals(id: string): Promise<void>;
 };
 
 const prefs = loadPrefs();
@@ -54,6 +60,7 @@ export const useApp = create<AppState>()((set, get) => {
       set({ saveStatus, ...(saveStatus === 'saved' && (n === say(SAVE_RETRY) || n === say(SAVE_TOO_LARGE)) ? { notice: null } : {}) });
     },
     onFail: (kind) => set({ notice: say(kind === 'too_large' ? SAVE_TOO_LARGE : SAVE_RETRY) }),
+    onSaved: (id) => { void approvals(id); },
     onDowngrade: (id, ids) => {
       const c = get().companies[id];
       if (!c) return;
@@ -70,6 +77,14 @@ export const useApp = create<AppState>()((set, get) => {
       });
       sync.schedule(copy);
     },
+  });
+
+  const approvals = createApprovalSync({
+    listFacts: (id) => ep.listFacts(id),
+    sendDecisions: (id, ds) => ep.sendDecisions(id, ds),
+    getCompany: (id) => get().companies[id],
+    clearDecs: (id, ids) => { if (ids.length) get().updateCompany(id, (c) => c.findings.forEach((f) => { if (ids.includes(f.id)) delete f.dec; })); },
+    setEntry: (id, entry) => set({ facts: { ...get().facts, [id]: entry } }),
   });
 
   if (typeof document !== 'undefined') {
@@ -95,6 +110,7 @@ export const useApp = create<AppState>()((set, get) => {
     signOutBlocked: false,
     boot: 'loading',
     bootError: 'network',
+    facts: {},
 
     async bootstrap() {
       set({ boot: 'loading' });
@@ -204,6 +220,10 @@ export const useApp = create<AppState>()((set, get) => {
 
     clearNotice() {
       set({ notice: null });
+    },
+
+    syncApprovals(id) {
+      return approvals(id);
     },
   };
 });

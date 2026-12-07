@@ -10,6 +10,8 @@ export type SyncDeps = {
   onStatus(s: SaveStatus): void;
   onDowngrade(id: string, ids: string[]): void;
   onFail?(kind: SaveFailure): void;
+  /** after each successful PUT of a company (the old page ran decSync here) */
+  onSaved?(id: string): void;
 };
 
 const DEBOUNCE_MS = 800;
@@ -60,6 +62,7 @@ export function createSync(deps: SyncDeps) {
         put = true;
         const down = r?.knowledge?.downgraded;
         if (down && down.length) deps.onDowngrade(id, down);
+        deps.onSaved?.(id);
       } catch (e) {
         failed = true;
         const status = e instanceof ApiError ? e.status : 0;

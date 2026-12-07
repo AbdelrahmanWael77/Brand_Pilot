@@ -25,3 +25,16 @@ export const getState = async (id: string) =>
   (await api<{ state: Record<string, unknown> | null }>('GET', `/api/companies/${encodeURIComponent(id)}/state`)).state;
 export const putState = (id: string, body: string, keepalive = false) =>
   api<PutStateResult>('PUT', `/api/companies/${encodeURIComponent(id)}/state`, body, { keepalive });
+
+/* ---- Facts recorded on the server (newDesign P4): server/companies.js 554–590 ---- */
+export type ServerApproval = { by?: string | null; at?: string; reviewBy?: string; legacy?: boolean };
+export type ServerFact = { id: string; status: 'approved' | 'expired' | 'rejected' | 'pending' | string; approval?: ServerApproval; [k: string]: unknown };
+export type Decision = { id: string; status: 'approved' | 'rejected' | 'pending'; reviewBy?: string };
+export type DecisionResult = { id: string; fact?: ServerFact; error?: 'not_found' | 'no_evidence' | 'invalid_review' | string };
+
+export const listFacts = (id: string) =>
+  api<{ facts: ServerFact[]; tracked?: boolean }>('GET', `/api/companies/${encodeURIComponent(id)}/facts`);
+export const sendDecisions = (id: string, decisions: Decision[]) =>
+  api<{ results: DecisionResult[] }>('POST', `/api/companies/${encodeURIComponent(id)}/facts/decisions`, { decisions });
+export const demoExpire = (id: string, fid: string) =>
+  api<{ fact: ServerFact }>('POST', `/api/companies/${encodeURIComponent(id)}/facts/${encodeURIComponent(fid)}/demo-expire`);

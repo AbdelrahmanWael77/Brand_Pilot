@@ -18,10 +18,16 @@ export function goldenEnv<T>(fn: () => T): T {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   });
   vi.useFakeTimers({ now: Date.parse('2026-12-07T10:00:00Z'), toFake: ['Date'] });
+  const restore = () => { vi.useRealTimers(); rnd.mockRestore(); };
+  let out: T;
   try {
-    return fn();
-  } finally {
-    vi.useRealTimers();
-    rnd.mockRestore();
+    out = fn();
+  } catch (e) {
+    restore();
+    throw e;
   }
+  /* An async call keeps the seeded random numbers and the fixed clock until it settles. */
+  if (out && typeof (out as { then?: unknown }).then === 'function') return (out as unknown as Promise<unknown>).finally(restore) as T;
+  restore();
+  return out;
 }

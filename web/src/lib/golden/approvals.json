@@ -1,0 +1,954 @@
+[
+ {
+  "fn": "decSync",
+  "in": [
+   {
+    "id": "c1",
+    "name": "Nile",
+    "industry": "",
+    "website": "",
+    "objective": "",
+    "socials": {
+     "facebook": "",
+     "instagram": "",
+     "linkedin": ""
+    },
+    "sources": [],
+    "media": [],
+    "findings": [
+     {
+      "id": "r1",
+      "cat": "tone",
+      "text": "Warm",
+      "type": "fact",
+      "status": "rejected",
+      "dec": "r"
+     },
+     {
+      "id": "p1",
+      "cat": "tone",
+      "text": "Back",
+      "type": "fact",
+      "status": "pending",
+      "dec": "p"
+     },
+     {
+      "id": "p2",
+      "cat": "tone",
+      "text": "Back, never approved",
+      "type": "fact",
+      "status": "pending",
+      "dec": "p"
+     },
+     {
+      "id": "ra",
+      "cat": "tone",
+      "text": "Re-approve",
+      "type": "fact",
+      "status": "approved",
+      "dec": "ra"
+     },
+     {
+      "id": "a1",
+      "cat": "tone",
+      "text": "New approval",
+      "type": "fact",
+      "status": "approved",
+      "dec": "a"
+     },
+     {
+      "id": "u1",
+      "cat": "tone",
+      "text": "Typed by a person",
+      "type": "user",
+      "status": "approved"
+     },
+     {
+      "id": "a2",
+      "cat": "tone",
+      "text": "Already approved there",
+      "type": "fact",
+      "status": "approved",
+      "dec": "a"
+     },
+     {
+      "id": "e1",
+      "cat": "tone",
+      "text": "Refused by the server",
+      "type": "fact",
+      "status": "approved",
+      "dec": "a"
+     },
+     {
+      "id": "x1",
+      "cat": "tone",
+      "text": "Unknown to the server",
+      "type": "fact",
+      "status": "approved",
+      "dec": "a"
+     },
+     {
+      "id": "n1",
+      "cat": "tone",
+      "text": "Untouched",
+      "type": "fact",
+      "status": "approved"
+     }
+    ],
+    "kver": [],
+    "kdirty": false,
+    "data": {
+     "meta": [],
+     "ga4": [],
+     "gsc": [],
+     "leads": []
+    },
+    "imports": [],
+    "tasks": [],
+    "experiments": [],
+    "campaigns": [],
+    "activeCamp": null,
+    "activity": [],
+    "chat": [],
+    "threads": [],
+    "learn": [],
+    "weekly": [],
+    "defs": {
+     "lead": "",
+     "qualified": "",
+     "customer": ""
+    },
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "logos": [],
+     "logo": null
+    },
+    "auto": {
+     "weekly": false,
+     "last": 0
+    },
+    "demo": null
+   },
+   [
+    {
+     "id": "r1",
+     "status": "approved",
+     "approval": {
+      "by": "owner@nile.example",
+      "at": "2026-11-30T21:30:00.000Z",
+      "reviewBy": "2027-11-30",
+      "legacy": false
+     }
+    },
+    {
+     "id": "p1",
+     "status": "approved",
+     "approval": {
+      "by": "owner@nile.example",
+      "at": "2026-11-30T21:30:00.000Z",
+      "reviewBy": "2027-11-30",
+      "legacy": false
+     }
+    },
+    {
+     "id": "p2",
+     "status": "pending"
+    },
+    {
+     "id": "ra",
+     "status": "expired",
+     "approval": {
+      "by": "owner@nile.example",
+      "at": "2026-11-30T21:30:00.000Z",
+      "reviewBy": "2026-12-01",
+      "legacy": false
+     }
+    },
+    {
+     "id": "a1",
+     "status": "pending"
+    },
+    {
+     "id": "u1",
+     "status": "pending"
+    },
+    {
+     "id": "a2",
+     "status": "approved",
+     "approval": {
+      "by": "owner@nile.example",
+      "at": "2026-11-30T21:30:00.000Z",
+      "reviewBy": "2027-11-30",
+      "legacy": false
+     }
+    },
+    {
+     "id": "e1",
+     "status": "pending"
+    },
+    {
+     "id": "n1",
+     "status": "approved",
+     "approval": {
+      "by": "owner@nile.example",
+      "at": "2026-11-30T21:30:00.000Z",
+      "reviewBy": "2027-11-30",
+      "legacy": true
+     }
+    }
+   ],
+   true
+  ],
+  "out": {
+   "posted": [
+    {
+     "decisions": [
+      {
+       "id": "r1",
+       "status": "rejected"
+      },
+      {
+       "id": "p1",
+       "status": "pending"
+      },
+      {
+       "id": "ra",
+       "status": "approved",
+       "reviewBy": "2027-12-07"
+      },
+      {
+       "id": "a1",
+       "status": "approved"
+      },
+      {
+       "id": "u1",
+       "status": "approved"
+      },
+      {
+       "id": "e1",
+       "status": "approved"
+      }
+     ]
+    }
+   ],
+   "decLeft": [
+    "p2",
+    "a2",
+    "e1",
+    "x1"
+   ],
+   "entry": {
+    "tracked": true,
+    "map": {
+     "r1": {
+      "id": "r1",
+      "status": "approved",
+      "approval": {
+       "by": "owner@nile.example",
+       "at": "2026-11-30T21:30:00.000Z",
+       "reviewBy": "2027-11-30",
+       "legacy": false
+      }
+     },
+     "p1": {
+      "id": "p1",
+      "status": "approved",
+      "approval": {
+       "by": "owner@nile.example",
+       "at": "2026-11-30T21:30:00.000Z",
+       "reviewBy": "2027-11-30",
+       "legacy": false
+      }
+     },
+     "p2": {
+      "id": "p2",
+      "status": "pending"
+     },
+     "ra": {
+      "id": "ra",
+      "status": "expired",
+      "approval": {
+       "by": "owner@nile.example",
+       "at": "2026-11-30T21:30:00.000Z",
+       "reviewBy": "2026-12-01",
+       "legacy": false
+      }
+     },
+     "a1": {
+      "id": "a1",
+      "status": "pending"
+     },
+     "u1": {
+      "id": "u1",
+      "status": "pending"
+     },
+     "a2": {
+      "id": "a2",
+      "status": "approved",
+      "approval": {
+       "by": "owner@nile.example",
+       "at": "2026-11-30T21:30:00.000Z",
+       "reviewBy": "2027-11-30",
+       "legacy": false
+      }
+     },
+     "e1": {
+      "id": "e1",
+      "status": "pending"
+     },
+     "n1": {
+      "id": "n1",
+      "status": "approved",
+      "approval": {
+       "by": "owner@nile.example",
+       "at": "2026-11-30T21:30:00.000Z",
+       "reviewBy": "2027-11-30",
+       "legacy": true
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "fn": "decSync",
+  "in": [
+   {
+    "id": "c1",
+    "name": "Nile",
+    "industry": "",
+    "website": "",
+    "objective": "",
+    "socials": {
+     "facebook": "",
+     "instagram": "",
+     "linkedin": ""
+    },
+    "sources": [],
+    "media": [],
+    "findings": [
+     {
+      "id": "r1",
+      "cat": "tone",
+      "text": "Warm",
+      "type": "fact",
+      "status": "rejected",
+      "dec": "r"
+     },
+     {
+      "id": "p1",
+      "cat": "tone",
+      "text": "Back",
+      "type": "fact",
+      "status": "pending",
+      "dec": "p"
+     },
+     {
+      "id": "p2",
+      "cat": "tone",
+      "text": "Back, never approved",
+      "type": "fact",
+      "status": "pending",
+      "dec": "p"
+     },
+     {
+      "id": "ra",
+      "cat": "tone",
+      "text": "Re-approve",
+      "type": "fact",
+      "status": "approved",
+      "dec": "ra"
+     },
+     {
+      "id": "a1",
+      "cat": "tone",
+      "text": "New approval",
+      "type": "fact",
+      "status": "approved",
+      "dec": "a"
+     },
+     {
+      "id": "u1",
+      "cat": "tone",
+      "text": "Typed by a person",
+      "type": "user",
+      "status": "approved"
+     },
+     {
+      "id": "a2",
+      "cat": "tone",
+      "text": "Already approved there",
+      "type": "fact",
+      "status": "approved",
+      "dec": "a"
+     },
+     {
+      "id": "e1",
+      "cat": "tone",
+      "text": "Refused by the server",
+      "type": "fact",
+      "status": "approved",
+      "dec": "a"
+     },
+     {
+      "id": "x1",
+      "cat": "tone",
+      "text": "Unknown to the server",
+      "type": "fact",
+      "status": "approved",
+      "dec": "a"
+     },
+     {
+      "id": "n1",
+      "cat": "tone",
+      "text": "Untouched",
+      "type": "fact",
+      "status": "approved"
+     }
+    ],
+    "kver": [],
+    "kdirty": false,
+    "data": {
+     "meta": [],
+     "ga4": [],
+     "gsc": [],
+     "leads": []
+    },
+    "imports": [],
+    "tasks": [],
+    "experiments": [],
+    "campaigns": [],
+    "activeCamp": null,
+    "activity": [],
+    "chat": [],
+    "threads": [],
+    "learn": [],
+    "weekly": [],
+    "defs": {
+     "lead": "",
+     "qualified": "",
+     "customer": ""
+    },
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "logos": [],
+     "logo": null
+    },
+    "auto": {
+     "weekly": false,
+     "last": 0
+    },
+    "demo": null
+   },
+   [
+    {
+     "id": "r1",
+     "status": "approved",
+     "approval": {
+      "by": "owner@nile.example",
+      "at": "2026-11-30T21:30:00.000Z",
+      "reviewBy": "2027-11-30",
+      "legacy": false
+     }
+    },
+    {
+     "id": "p1",
+     "status": "approved",
+     "approval": {
+      "by": "owner@nile.example",
+      "at": "2026-11-30T21:30:00.000Z",
+      "reviewBy": "2027-11-30",
+      "legacy": false
+     }
+    },
+    {
+     "id": "p2",
+     "status": "pending"
+    },
+    {
+     "id": "ra",
+     "status": "expired",
+     "approval": {
+      "by": "owner@nile.example",
+      "at": "2026-11-30T21:30:00.000Z",
+      "reviewBy": "2026-12-01",
+      "legacy": false
+     }
+    },
+    {
+     "id": "a1",
+     "status": "pending"
+    },
+    {
+     "id": "u1",
+     "status": "pending"
+    },
+    {
+     "id": "a2",
+     "status": "approved",
+     "approval": {
+      "by": "owner@nile.example",
+      "at": "2026-11-30T21:30:00.000Z",
+      "reviewBy": "2027-11-30",
+      "legacy": false
+     }
+    },
+    {
+     "id": "e1",
+     "status": "pending"
+    },
+    {
+     "id": "n1",
+     "status": "approved",
+     "approval": {
+      "by": "owner@nile.example",
+      "at": "2026-11-30T21:30:00.000Z",
+      "reviewBy": "2027-11-30",
+      "legacy": true
+     }
+    }
+   ],
+   false
+  ],
+  "out": {
+   "posted": [
+    {
+     "decisions": [
+      {
+       "id": "r1",
+       "status": "rejected"
+      },
+      {
+       "id": "p1",
+       "status": "pending"
+      },
+      {
+       "id": "ra",
+       "status": "approved",
+       "reviewBy": "2027-12-07"
+      },
+      {
+       "id": "a1",
+       "status": "approved"
+      },
+      {
+       "id": "e1",
+       "status": "approved"
+      }
+     ]
+    }
+   ],
+   "decLeft": [
+    "p2",
+    "a2",
+    "e1",
+    "x1"
+   ],
+   "entry": {
+    "tracked": false,
+    "map": {
+     "r1": {
+      "id": "r1",
+      "status": "approved",
+      "approval": {
+       "by": "owner@nile.example",
+       "at": "2026-11-30T21:30:00.000Z",
+       "reviewBy": "2027-11-30",
+       "legacy": false
+      }
+     },
+     "p1": {
+      "id": "p1",
+      "status": "approved",
+      "approval": {
+       "by": "owner@nile.example",
+       "at": "2026-11-30T21:30:00.000Z",
+       "reviewBy": "2027-11-30",
+       "legacy": false
+      }
+     },
+     "p2": {
+      "id": "p2",
+      "status": "pending"
+     },
+     "ra": {
+      "id": "ra",
+      "status": "expired",
+      "approval": {
+       "by": "owner@nile.example",
+       "at": "2026-11-30T21:30:00.000Z",
+       "reviewBy": "2026-12-01",
+       "legacy": false
+      }
+     },
+     "a1": {
+      "id": "a1",
+      "status": "pending"
+     },
+     "u1": {
+      "id": "u1",
+      "status": "pending"
+     },
+     "a2": {
+      "id": "a2",
+      "status": "approved",
+      "approval": {
+       "by": "owner@nile.example",
+       "at": "2026-11-30T21:30:00.000Z",
+       "reviewBy": "2027-11-30",
+       "legacy": false
+      }
+     },
+     "e1": {
+      "id": "e1",
+      "status": "pending"
+     },
+     "n1": {
+      "id": "n1",
+      "status": "approved",
+      "approval": {
+       "by": "owner@nile.example",
+       "at": "2026-11-30T21:30:00.000Z",
+       "reviewBy": "2027-11-30",
+       "legacy": true
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "fn": "apprLine",
+  "in": [
+   [
+    {
+     "id": "l1",
+     "type": "fact",
+     "status": "approved"
+    },
+    {
+     "id": "s1",
+     "type": "fact",
+     "status": "approved",
+     "dec": "a"
+    },
+    {
+     "id": "s2",
+     "type": "fact",
+     "status": "approved"
+    },
+    {
+     "id": "x1",
+     "type": "fact",
+     "status": "approved"
+    },
+    {
+     "id": "u1",
+     "type": "fact",
+     "status": "approved"
+    },
+    {
+     "id": "ok",
+     "type": "fact",
+     "status": "approved"
+    },
+    {
+     "id": "pe",
+     "type": "fact",
+     "status": "pending"
+    },
+    {
+     "id": "co",
+     "type": "conflict",
+     "status": "approved"
+    }
+   ],
+   null
+  ],
+  "out": [
+   [
+    "l1",
+    null,
+    ""
+   ],
+   [
+    "s1",
+    null,
+    ""
+   ],
+   [
+    "s2",
+    null,
+    ""
+   ],
+   [
+    "x1",
+    null,
+    ""
+   ],
+   [
+    "u1",
+    null,
+    ""
+   ],
+   [
+    "ok",
+    null,
+    ""
+   ],
+   [
+    "pe",
+    null,
+    ""
+   ],
+   [
+    "co",
+    null,
+    ""
+   ]
+  ]
+ },
+ {
+  "fn": "apprLine",
+  "in": [
+   [
+    {
+     "id": "l1",
+     "type": "fact",
+     "status": "approved"
+    },
+    {
+     "id": "s1",
+     "type": "fact",
+     "status": "approved",
+     "dec": "a"
+    },
+    {
+     "id": "s2",
+     "type": "fact",
+     "status": "approved"
+    },
+    {
+     "id": "x1",
+     "type": "fact",
+     "status": "approved"
+    },
+    {
+     "id": "u1",
+     "type": "fact",
+     "status": "approved"
+    },
+    {
+     "id": "ok",
+     "type": "fact",
+     "status": "approved"
+    },
+    {
+     "id": "pe",
+     "type": "fact",
+     "status": "pending"
+    },
+    {
+     "id": "co",
+     "type": "conflict",
+     "status": "approved"
+    }
+   ],
+   {
+    "tracked": false,
+    "map": {}
+   }
+  ],
+  "out": [
+   [
+    "l1",
+    "legacy",
+    "Approved before tracking began."
+   ],
+   [
+    "s1",
+    "legacy",
+    "Approved before tracking began."
+   ],
+   [
+    "s2",
+    "legacy",
+    "Approved before tracking began."
+   ],
+   [
+    "x1",
+    "legacy",
+    "Approved before tracking began."
+   ],
+   [
+    "u1",
+    "legacy",
+    "Approved before tracking began."
+   ],
+   [
+    "ok",
+    "legacy",
+    "Approved before tracking began."
+   ],
+   [
+    "pe",
+    null,
+    ""
+   ],
+   [
+    "co",
+    null,
+    ""
+   ]
+  ]
+ },
+ {
+  "fn": "apprLine",
+  "in": [
+   [
+    {
+     "id": "l1",
+     "type": "fact",
+     "status": "approved"
+    },
+    {
+     "id": "s1",
+     "type": "fact",
+     "status": "approved",
+     "dec": "a"
+    },
+    {
+     "id": "s2",
+     "type": "fact",
+     "status": "approved"
+    },
+    {
+     "id": "x1",
+     "type": "fact",
+     "status": "approved"
+    },
+    {
+     "id": "u1",
+     "type": "fact",
+     "status": "approved"
+    },
+    {
+     "id": "ok",
+     "type": "fact",
+     "status": "approved"
+    },
+    {
+     "id": "pe",
+     "type": "fact",
+     "status": "pending"
+    },
+    {
+     "id": "co",
+     "type": "conflict",
+     "status": "approved"
+    }
+   ],
+   {
+    "tracked": true,
+    "map": {
+     "l1": {
+      "id": "l1",
+      "status": "approved",
+      "approval": {
+       "by": "owner@nile.example",
+       "at": "2026-11-30T21:30:00.000Z",
+       "reviewBy": "2027-11-30",
+       "legacy": true
+      }
+     },
+     "s1": {
+      "id": "s1",
+      "status": "pending"
+     },
+     "x1": {
+      "id": "x1",
+      "status": "expired",
+      "approval": {
+       "by": "owner@nile.example",
+       "at": "2026-11-30T21:30:00.000Z",
+       "reviewBy": "2026-12-01",
+       "legacy": false
+      }
+     },
+     "u1": {
+      "id": "u1",
+      "status": "pending"
+     },
+     "ok": {
+      "id": "ok",
+      "status": "approved",
+      "approval": {
+       "by": "owner@nile.example",
+       "at": "2026-11-30T21:30:00.000Z",
+       "reviewBy": "2027-11-30",
+       "legacy": false
+      }
+     },
+     "pe": {
+      "id": "pe",
+      "status": "pending"
+     }
+    }
+   }
+  ],
+  "out": [
+   [
+    "l1",
+    "legacy",
+    "Approved before tracking began."
+   ],
+   [
+    "s1",
+    "saving",
+    "Recording your approval…"
+   ],
+   [
+    "s2",
+    "saving",
+    "Recording your approval…"
+   ],
+   [
+    "x1",
+    "expired",
+    " Review due since 2026-12-01. Not used until you re-approve it.Re-approve for 12 months"
+   ],
+   [
+    "u1",
+    "unrecorded",
+    "This approval was not recorded on the server, so it is not used. Approve it here to record it.Approve"
+   ],
+   [
+    "ok",
+    "recorded",
+    "Approved by owner@nile.example on 2026-11-30 · review by 2027-11-30"
+   ],
+   [
+    "pe",
+    null,
+    ""
+   ],
+   [
+    "co",
+    null,
+    ""
+   ]
+  ]
+ }
+]
