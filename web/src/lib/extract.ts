@@ -54,7 +54,7 @@ export function extract(c: Company): number {
       if ((m = /^\[(button|زر)\]\s*(.+)/i.exec(line))) { add({ cat: 'ctas', text: m[2], src: s.id, ev: line }); return; }
       if (!cat) return;
       const item = line.replace(/^[-*•]\s+/, '');
-      if (/trial|تجربة/i.test(item)) (item.match(/\d+[- ]?day/gi) || []).concat(item.match(/\d+ ?(يوم|أيام)/g) || []).forEach((x) => trials.push({ n: parseInt(x), src: s.title }));
+      if (/trial|تجربة/i.test(item)) ([...(item.match(/\d+[- ]?day/gi) || [])] as string[]).concat(item.match(/\d+ ?(يوم|أيام)/g) || []).forEach((x) => trials.push({ n: parseInt(x), src: s.title }));
       if (cat === 'brandid') {
         const hx = item.match(/#[0-9a-f]{6}\b/gi);
         add(hx ? { cat, text: 'Brand colours: ' + hx.join(', '), src: s.id, ev: line, colors: hx.map((x) => x.toUpperCase()) } : { cat, text: item, src: s.id, ev: line });
