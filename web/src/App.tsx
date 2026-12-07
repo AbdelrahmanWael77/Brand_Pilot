@@ -7,10 +7,13 @@ import { Shell } from './shell/Shell.tsx';
 import { NotMovedYet } from './shell/NotMovedYet.tsx';
 import { Offline } from './shell/Offline.tsx';
 import { isView } from './shell/nav.ts';
+import { KnowScreen } from './screens/Know/KnowScreen.tsx';
+import { Toasts } from './ui/Toasts.tsx';
 
 function ViewRoute() {
   const { view } = useParams();
   if (!isView(view) || view === 'dash') return <Navigate to="/" replace />;
+  if (view === 'know') return <KnowScreen />;
   return <NotMovedYet view={view} />;
 }
 
@@ -47,6 +50,7 @@ export default function App() {
           </div>
         </main>
       )}
+      <Toasts />
     </div>
   );
 }

@@ -1,7 +1,7 @@
 /* Company-knowledge rules, ported from public/index.html (approveF 2646, K/srvOk 2615–2620, confOpts 3454,
    postThemes 3456, supF 3459, kScope 3461, KCH 3475, kLane 3478, kMatch 3484, kStat 3487, kSrcS 3490, kFold 3507,
    kSum 3516, publishK 5028, the knowledge export 5270, aiPieces 5311, aiAddFacts 5312). Golden-tested. */
-import { REQ } from '../../../shared/categories.ts';
+import { CATS, REQ } from '../../../shared/categories.ts';
 import type { Company, Finding, Source } from '../state/company.ts';
 import { applyBrand, BRAND_DEF } from './brand.ts';
 import { isAr, norm } from './text.ts';
@@ -186,3 +186,24 @@ export function aiAddFacts(c: Company, s: Source, facts: AiFact[]): { n: number;
   });
   return { n, known };
 }
+
+/** A category's name as [English, Arabic]; an unknown id is shown as it is. */
+export function catName(id: string | undefined): [string, string] {
+  const c = CATS.find((x) => x.id === id);
+  return c ? [c.en, c.ar] : [String(id), String(id)];
+}
+/** The essential question of a category as [English, Arabic], or null. */
+export function reqQ(cat: string | undefined): [string, string] | null {
+  const r = REQ.find((x) => x.cat === cat);
+  return r ? [r.en, r.ar] : null;
+}
+/** The badge of a finding type: [English, Arabic, badge class] (the old TYPES). */
+export const TYPES: Record<string, [string, string, string]> = {
+  fact: ['Stated in source', 'مذكور في المصدر', 'b-fact'],
+  interp: ['Interpretation', 'تفسير', 'b-int'],
+  hyp: ['Hypothesis', 'فرضية', 'b-hyp'],
+  unknown: ['Unknown', 'غير معروف', 'b-unk'],
+  claim: ['Claim — needs proof', 'ادعاء يحتاج إثباتاً', 'b-bad'],
+  conflict: ['Conflict between sources', 'تعارض بين المصادر', 'b-bad'],
+  user: ['Provided by you', 'مقدَّم منك', 'b-fact'],
+};
