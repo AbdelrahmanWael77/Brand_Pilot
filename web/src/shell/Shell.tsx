@@ -104,6 +104,14 @@ export function Shell() {
           <span className="sp"></span>
         </header>
         <main id="main" tabIndex={-1}>
+          {s.signOutBlocked && (
+            <div className="err row" role="alert">
+              <span>{L('Your latest changes are not saved yet. Sign out anyway?', 'آخر تغييراتك لم تُحفظ بعد. هل تريد تسجيل الخروج على أي حال؟')}</span>
+              <span className="sp"></span>
+              <button className="btn sm" onClick={s.keepSignedIn}>{L('Stay signed in', 'ابقَ مسجلاً')}</button>
+              <button className="btn sm dng" onClick={() => void s.signOut(true)}>{L('Sign out anyway', 'سجّل الخروج على أي حال')}</button>
+            </div>
+          )}
           {s.notice && (
             <div className="err row">
               <span>{s.notice}</span>

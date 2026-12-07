@@ -170,3 +170,73 @@ test('newCompany creates it on the server and makes it active', async () => {
   expect(useApp.getState().active).toBe('n2');
   expect(useApp.getState().order).toEqual(['a', 'n2']);
 });
+
+/* ---- final-review fixes ---- */
+const oneCompany = (id = 'a') => {
+  ep.listCompanies.mockResolvedValue([{ id, name: 'A', role: 'owner' }]);
+  ep.getState.mockResolvedValue({ name: 'A' });
+};
+
+test('signOut keeps the user signed in when the save fails, and signs out when forced', async () => {
+  signedIn(); oneCompany();
+  const useApp = await load();
+  await useApp.getState().bootstrap();
+  ep.putState.mockRejectedValue(new (await import('../api/client.ts')).ApiError(500));
+  useApp.getState().updateCompany('a', (c) => { c.industry = 'Food'; });
+  await useApp.getState().signOut();
+  expect(ep.logout).not.toHaveBeenCalled();
+  expect(useApp.getState().boot).toBe('ready');
+  expect(useApp.getState().signOutBlocked).toBe(true);
+  await useApp.getState().signOut(true);
+  expect(ep.logout).toHaveBeenCalledOnce();
+  expect(useApp.getState().boot).toBe('signedOut');
+  expect(useApp.getState().signOutBlocked).toBe(false);
+});
+
+test('after a 401 the same user signing back in keeps the unsaved edit', async () => {
+  signedIn(); oneCompany();
+  const useApp = await load();
+  await useApp.getState().bootstrap();
+  useApp.getState().updateCompany('a', (c) => { c.industry = 'Food'; });
+  useApp.getState().expireSession();
+  await vi.advanceTimersByTimeAsync(10000);
+  expect(ep.putState).not.toHaveBeenCalled();
+  await useApp.getState().bootstrap();
+  expect(useApp.getState().companies.a.industry).toBe('Food');
+  await vi.advanceTimersByTimeAsync(800);
+  expect(ep.putState).toHaveBeenCalledOnce();
+  expect(JSON.parse(ep.putState.mock.calls[0][1]).state.industry).toBe('Food');
+});
+
+test("a different user signing in does not inherit the previous user's edits", async () => {
+  signedIn(); oneCompany();
+  const useApp = await load();
+  await useApp.getState().bootstrap();
+  useApp.getState().updateCompany('a', (c) => { c.industry = 'Food'; });
+  useApp.getState().expireSession();
+  ep.getMe.mockResolvedValue({ id: 'u2', email: 'other@b.co' });
+  oneCompany('z');
+  await useApp.getState().bootstrap();
+  await vi.advanceTimersByTimeAsync(10000);
+  expect(ep.putState).not.toHaveBeenCalled();
+  useApp.getState().updateCompany('z', (c) => { c.industry = 'Tea'; });
+  await vi.advanceTimersByTimeAsync(800);
+  expect(ep.putState.mock.calls.map((c) => c[0])).toEqual(['z']);
+});
+
+test('a save failure shows the old wording as a notice; too large shows the 5 MB message', async () => {
+  signedIn(); oneCompany();
+  const { ApiError } = await import('../api/client.ts');
+  const useApp = await load();
+  await useApp.getState().bootstrap();
+  ep.putState.mockRejectedValueOnce(new ApiError(500));
+  useApp.getState().updateCompany('a', (c) => { c.industry = 'Food'; });
+  await vi.advanceTimersByTimeAsync(800);
+  expect(useApp.getState().notice).toBe('Could not save to the server. Your latest changes are not saved yet — will retry.');
+  await vi.advanceTimersByTimeAsync(5000);
+  expect(useApp.getState().notice).toBeNull();
+  ep.putState.mockRejectedValueOnce(new ApiError(413, 'too_large'));
+  useApp.getState().updateCompany('a', (c) => { c.industry = 'Big'; });
+  await vi.advanceTimersByTimeAsync(800);
+  expect(useApp.getState().notice).toMatch(/too large to save to the server \(5 MB limit\)/);
+});

@@ -128,3 +128,14 @@ test('sign out calls signOut', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Sign out' }));
   expect(signOut).toHaveBeenCalledOnce();
 });
+
+test('a blocked sign-out offers "Sign out anyway" and "Stay signed in"', async () => {
+  const signOut = vi.fn(async () => {});
+  ready({ signOutBlocked: true, signOut });
+  show();
+  expect(screen.getByText('Your latest changes are not saved yet. Sign out anyway?')).toBeInTheDocument();
+  await userEvent.click(screen.getByRole('button', { name: 'Sign out anyway' }));
+  expect(signOut).toHaveBeenCalledWith(true);
+  await userEvent.click(screen.getByRole('button', { name: 'Stay signed in' }));
+  expect(useApp.getState().signOutBlocked).toBe(false);
+});

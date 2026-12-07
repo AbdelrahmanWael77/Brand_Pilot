@@ -18,10 +18,14 @@ export type AppState = {
   saveStatus: SaveStatus;
   /** A one-off message for the user (e.g. findings returned to review); null when there is none. */
   notice: string | null;
+  /** Sign-out was asked for while an edit is still unsaved: the user chooses to sign out anyway or stay. */
+  signOutBlocked: boolean;
   boot: Boot;
   bootstrap(): Promise<void>;
   signIn(user: User): Promise<void>;
-  signOut(): Promise<void>;
+  /** Saves first; with an unsaved edit left it stays signed in and sets signOutBlocked, unless force. */
+  signOut(force?: boolean): Promise<void>;
+  keepSignedIn(): void;
   /** The session is gone (a 401): show sign-in without any further request. */
   expireSession(): void;
   setActive(id: string): void;
@@ -33,10 +37,21 @@ export type AppState = {
 
 const prefs = loadPrefs();
 
+/* The old page's save-failure wording (syncFail in public/index.html). */
+const SAVE_RETRY: [string, string] = ['Could not save to the server. Your latest changes are not saved yet — will retry.', 'تعذّر الحفظ على الخادم. آخر تغييراتك لم تُحفظ بعد — ستُعاد المحاولة.'];
+const SAVE_TOO_LARGE: [string, string] = ['This company data is too large to save to the server (5 MB limit). Remove large media or imports.', 'بيانات هذه الشركة أكبر من أن تُحفظ على الخادم (الحد 5 ميغابايت). احذف وسائط أو استيرادات كبيرة.'];
+
 export const useApp = create<AppState>()((set, get) => {
+  const say = (t: [string, string]) => pick(get().lang, t[0], t[1]);
+  /** Edits left unsent when the session expired, kept for the same user's next sign-in. */
+  let carry: { userId: string; companies: Company[] } | null = null;
   const sync = createSync({
     putState: ep.putState,
-    onStatus: (saveStatus) => set({ saveStatus }),
+    onStatus: (saveStatus) => {
+      const n = get().notice;
+      set({ saveStatus, ...(saveStatus === 'saved' && (n === say(SAVE_RETRY) || n === say(SAVE_TOO_LARGE)) ? { notice: null } : {}) });
+    },
+    onFail: (kind) => set({ notice: say(kind === 'too_large' ? SAVE_TOO_LARGE : SAVE_RETRY) }),
     onDowngrade: (id, ids) => {
       const c = get().companies[id];
       if (!c) return;
@@ -62,7 +77,7 @@ export const useApp = create<AppState>()((set, get) => {
   }
 
   const remember = () => savePrefs({ lang: get().lang, active: get().active });
-  const signedOut = { user: null, companies: {}, order: [], boot: 'signedOut' as const };
+  const signedOut = { user: null, companies: {}, order: [], boot: 'signedOut' as const, signOutBlocked: false };
 
   return {
     user: null,
@@ -72,6 +87,7 @@ export const useApp = create<AppState>()((set, get) => {
     lang: prefs.lang,
     saveStatus: 'idle',
     notice: null,
+    signOutBlocked: false,
     boot: 'loading',
 
     async bootstrap() {
@@ -79,6 +95,9 @@ export const useApp = create<AppState>()((set, get) => {
       try {
         const user = await ep.getMe();
         if (!user) return set(signedOut);
+        const left = sync.takePending();
+        const kept = carry && carry.userId === user.id ? carry.companies : left.length && get().user?.id === user.id ? left : [];
+        carry = null;
         const list = await ep.listCompanies();
         const companies: Record<string, Company> = {};
         const order: string[] = [];
@@ -99,10 +118,13 @@ export const useApp = create<AppState>()((set, get) => {
           companies[row.id] = fresh;
           order.push(row.id);
         }
+        const resend = kept.filter((c) => companies[c.id]);
+        for (const c of resend) companies[c.id] = c;
         const saved = get().active;
         set({ user, companies, order, active: companies[saved] ? saved : order[0], boot: 'ready' });
         remember();
         if (fresh) sync.schedule(fresh);
+        for (const c of resend) sync.schedule(c);
       } catch (e) {
         if (e instanceof ApiError && e.status === 401) return set(signedOut);
         set({ boot: 'offline' });
@@ -113,8 +135,11 @@ export const useApp = create<AppState>()((set, get) => {
       await get().bootstrap();
     },
 
-    async signOut() {
-      await sync.flush();
+    async signOut(force = false) {
+      const saved = await sync.flush();
+      if (!saved && !force) return set({ signOutBlocked: true });
+      sync.takePending();
+      carry = null;
       try {
         await ep.logout();
       } catch {
@@ -124,7 +149,14 @@ export const useApp = create<AppState>()((set, get) => {
     },
 
     expireSession() {
+      const user = get().user;
+      sync.stop();
+      if (user) carry = { userId: user.id, companies: sync.takePending() };
       set(signedOut);
+    },
+
+    keepSignedIn() {
+      set({ signOutBlocked: false });
     },
 
     setActive(id) {
