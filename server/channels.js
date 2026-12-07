@@ -1,17 +1,14 @@
 /**
  * Channel comparison for server code (task 12): the AI Marketing Director's context gets the same per-channel
- * numbers the Analytics "Compare channels" tab shows. The math is NOT duplicated: `public/compare.js` (a classic
- * browser script, pure, no DOM) is run here in a vm sandbox, so the browser and the server always agree.
+ * numbers the Analytics "Compare channels" tab shows. The math is NOT duplicated: it lives in `shared/compare.ts`,
+ * which the web app imports too (the old page keeps its copy, `public/compare.js`, tested against the same cases).
  * Input rows come only from the trusted read path (`dataRows`), never from the state blob.
  */
-import { readFileSync } from 'node:fs';
-import vm from 'node:vm';
+import { BPCompare } from '../shared/compare.ts';
 import { periods, RANGES } from './metrics.js';
 
-const sandbox = {};
-vm.runInNewContext(readFileSync(new URL('../public/compare.js', import.meta.url), 'utf8'), sandbox, { filename: 'public/compare.js' });
 /** The same object the browser uses as `window.BPCompare`. */
-export const BPCompare = sandbox.BPCompare;
+export { BPCompare };
 
 export { RANGES };
 const KEEP = ['posts', 'reach', 'impr', 'eng', 'engRate', 'clicks', 'clickRate', 'spend', 'cpc', 'sessions', 'enq', 'enqRate', 'leads', 'qual', 'qshare', 'cpl', 'simpr', 'sclicks', 'sctr', 'pos'];
