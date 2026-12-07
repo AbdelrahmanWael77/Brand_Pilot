@@ -7,39 +7,15 @@
 import { parseReply } from './director.js';
 import { AiError } from './ai.js';
 import { RISK } from './campaignQa.js';
+import { CATS } from '../shared/categories.ts';
 
 export const EXTRACT = { text: 60_000, facts: 60, fact: 300, quote: 400, title: 200, minQuote: 3 };
 export const KINDS = ['website', 'document', 'portfolio', 'plan', 'brand'];
 const LANG_NAMES = { en: 'English', ar: 'Arabic' };
 
-/**
- * Company knowledge categories: id, English name, and the one-line meaning given to the model.
- * The ids and names are a copy of `CATS` in public/index.html (there is no build step to share one list);
- * test/extract.test.js fails when the two lists differ.
- */
-export const CATEGORIES = [
-  ['model', 'Business model', 'how the company earns money: who pays, for what, how it is sold'],
-  ['acquisition', 'Customer acquisition', 'how customers find and contact the company today'],
-  ['campaigns', 'Past campaigns', 'marketing campaigns the company has already run'],
-  ['personality', 'Brand personality', 'character traits of the brand'],
-  ['tone', 'Tone of voice', 'how the brand writes and speaks'],
-  ['themes', 'Content themes', 'recurring topics of the company\'s posts and content'],
-  ['pillars', 'Messaging pillars', 'the few main messages the company repeats'],
-  ['ctas', 'Calls to action', 'the exact wording of an action the reader is asked to take'],
-  ['channels', 'Marketing channels', 'channels the company uses to reach people'],
-  ['offers', 'Offers', 'offers, prices, trials, packages, discounts'],
-  ['restrictions', 'Restrictions', 'things the company says it must not say or do in marketing'],
-  ['claims', 'Promotional claims', 'rankings, guarantees, percentages, customer counts, awards'],
-  ['brandid', 'Brand identity', 'colours, fonts, logo rules'],
-  ['competitors', 'Competitors & alternatives', 'named competitors or alternatives customers compare with'],
-  ['products', 'Products & services', 'what the company sells or delivers'],
-  ['audiences', 'Target audiences', 'who the company sells to'],
-  ['markets', 'Geographic markets', 'cities, countries or regions served'],
-  ['diff', 'Competitive differentiation', 'what the company says makes it different from alternatives'],
-  ['value', 'Value propositions', 'the benefit a customer gets'],
-  ['positioning', 'Website positioning', 'the tagline or one-line statement of what the company is'],
-  ['overview', 'Company overview', 'what the company is and does, its history and mission'],
-];
+/** Company knowledge categories: [id, English name, the one-line meaning given to the model].
+ *  The list lives in shared/categories.ts (also used by the web app); test/extract.test.js checks the old page's copy. */
+export const CATEGORIES = CATS.map((c) => [c.id, c.en, c.meaning]);
 const CAT_IDS = new Set(CATEGORIES.map((c) => c[0]));
 
 /** Whitespace-normalised text: what a quote is compared against. */

@@ -1,0 +1,52 @@
+/* Golden cases for web/src/lib/text.ts. Each expr runs in the old page and returns { in, out }. */
+const call = (fn, ...args) => ({ fn, expr: `({in:${JSON.stringify(args)},out:${fn}(...${JSON.stringify(args)})})` });
+const long = 'Our clinic in Cairo has served families since 2009 with care. '.repeat(12);
+const ctx = (text, ev) => ({
+  fn: 'kCtx',
+  expr: `(()=>{const c={sources:[{id:'s1',title:'Home page',text:${JSON.stringify(text)},date:'2026-12-01'}]},f={src:'s1',ev:${JSON.stringify(ev)}};return{in:[${JSON.stringify(text)},${JSON.stringify(ev)}],out:kCtx(c,f)}})()`,
+});
+export const cases = [
+  call('decEnt', 'Rock &#039;n&#039; roll'),
+  call('decEnt', 'It&rsquo;s here'),
+  call('decEnt', 'Say &amp;quot;hi&amp;quot;'),
+  call('decEnt', 'a&nbsp;b &unknown; &#x1F600; &#7;'),
+  call('decEnt', 'نص عربي &amp; English'),
+  call('htmlToText', '<html><head><style>a{}</style><script>x()</script></head><body><h1>Nile Clinics</h1><h2>Our services</h2><ul><li>Dental</li><li>Skin care</li></ul><p>We&rsquo;re open &amp; ready.</p><button>Book now</button><a class="btn primary" href="#">Call us</a></body></html>'),
+  call('htmlToText', '<div><h3>من نحن</h3><p>عيادات&nbsp;النيل</p></div>'),
+  call('headCat', 'about us'),
+  call('headCat', 'why customers choose us'),
+  call('headCat', 'why us'),
+  call('headCat', 'our pricing plans'),
+  call('headCat', 'من نحن'),
+  call('headCat', 'random words'),
+  call('norm', '  Hello   WORLD \n again '),
+  call('isAr', 'مرحبا'),
+  call('isAr', 'hello'),
+  call('isUrl', 'https://nile.example'),
+  call('isUrl', 'www.nile.example/about'),
+  call('isUrl', 'nile clinics'),
+  call('isUrl', 'nile.example'),
+  call('guessName', 'Home | Nile Clinics — Care for families', 'https://www.nileclinics.com/'),
+  call('guessName', 'Welcome', 'https://flownest.io/'),
+  call('guessName', 'Acme: Tools for teams', 'not a url'),
+  ...[
+    'We help small teams grow their',
+    'We help small teams grow.',
+    'Plans start at 99',
+    'Short and',
+    'نقدم خدمات طبية للعائلات في',
+    'Our product is built for teams that value speed and',
+    'Trusted by over 2,000 clinics (2026)',
+    'Join us today: book a visit with the team',
+  ].map((t) => ({ fn: 'kCut', expr: `({in:[${JSON.stringify(t)}],out:kCut({text:${JSON.stringify(t)}})})` })),
+  ...[
+    ['Same text.', 'same text'],
+    ['- Same text…', 'Same   text'],
+    ['A quote', 'A different statement'],
+    ['', ''],
+  ].map(([ev, t]) => ({ fn: 'kSame', expr: `({in:[${JSON.stringify(ev)},${JSON.stringify(t)}],out:kSame({ev:${JSON.stringify(ev)},text:${JSON.stringify(t)}})})` })),
+  ctx(long + 'We offer a 14-day free trial. ' + long, 'We offer a 14-day free trial.'),
+  ctx('Intro. WE OFFER A 14-DAY FREE TRIAL. Outro.', 'we offer a 14-day free trial.'),
+  ctx('Intro text. We offer a fourteen day free trial for every new clinic that joins this month. End.', 'We offer a fourteen day free trial for every new clinic that joins this month, and more…'),
+  ctx('Nothing related here.', 'A quote that does not appear'),
+];

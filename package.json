@@ -19,7 +19,8 @@
     "seed:dev": "node scripts/seed-dev-user.js",
     "test:e2e": "playwright test",
     "test:ui": "node --test --test-concurrency=1 \"ui-tests/*.ui.mjs\"",
-    "baseline:flownest": "node scripts/flownest-baseline.mjs"
+    "baseline:flownest": "node scripts/flownest-baseline.mjs",
+    "golden:record": "node scripts/golden/record.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",

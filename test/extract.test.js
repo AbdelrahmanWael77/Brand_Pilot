@@ -5,6 +5,7 @@ import { createApp } from '../server/app.js';
 import { openDb } from '../server/db.js';
 import { createAi } from '../server/ai.js';
 import { buildExtractPrompt, checkFacts, cleanRequest, CATEGORIES, EXTRACT } from '../server/extract.js';
+import { CATS as SHARED } from '../shared/categories.ts';
 
 // AI fact extraction from a source (task 9.5). The real SDK runs against a stubbed network: no request leaves the machine.
 const KEY = 'test-key-never-real';
@@ -65,14 +66,15 @@ before(async () => {
 });
 after(() => servers.forEach((s) => s.close()));
 
-test('categories: the server list matches CATS in public/index.html (ids and English names)', () => {
+test('categories: the server list comes from shared/categories.ts, which matches CATS in the old page', () => {
+  assert.deepEqual(CATEGORIES, SHARED.map((c) => [c.id, c.en, c.meaning]));
+  assert.ok(CATEGORIES.every((c) => typeof c[2] === 'string' && c[2].length > 10)); // each has a meaning for the model
+  // The old page keeps its own copy until switch-over: ids, names and heading words must stay equal.
   const page = fs.readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   const line = page.split(/\r?\n/).find((l) => l.startsWith('const CATS=['));
   assert.ok(line, 'const CATS=[ … ] not found in public/index.html');
-  const inPage = [...line.matchAll(/\['([a-z]+)','([^']+)','[^']*',\[/g)].map((m) => [m[1], m[2]]);
-  assert.ok(inPage.length >= 20);
-  assert.deepEqual(CATEGORIES.map(([id, name]) => [id, name]), inPage);
-  assert.ok(CATEGORIES.every((c) => typeof c[2] === 'string' && c[2].length > 10)); // each has a meaning for the model
+  const inPage = new Function('return ' + line.slice('const CATS='.length).replace(/;\s*$/, ''))();
+  assert.deepEqual(SHARED.map((c) => [c.id, c.en, c.ar, c.keys]), inPage);
 });
 
 test('cleanRequest: shape, defaults, limits; a long text is cut and reported, not refused', () => {

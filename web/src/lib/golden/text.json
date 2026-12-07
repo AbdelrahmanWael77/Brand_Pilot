@@ -1,0 +1,286 @@
+[
+ {
+  "fn": "decEnt",
+  "in": [
+   "Rock &#039;n&#039; roll"
+  ],
+  "out": "Rock 'n' roll"
+ },
+ {
+  "fn": "decEnt",
+  "in": [
+   "It&rsquo;s here"
+  ],
+  "out": "It’s here"
+ },
+ {
+  "fn": "decEnt",
+  "in": [
+   "Say &amp;quot;hi&amp;quot;"
+  ],
+  "out": "Say \"hi\""
+ },
+ {
+  "fn": "decEnt",
+  "in": [
+   "a&nbsp;b &unknown; &#x1F600; &#7;"
+  ],
+  "out": "a b &unknown; 😀  "
+ },
+ {
+  "fn": "decEnt",
+  "in": [
+   "نص عربي &amp; English"
+  ],
+  "out": "نص عربي & English"
+ },
+ {
+  "fn": "htmlToText",
+  "in": [
+   "<html><head><style>a{}</style><script>x()</script></head><body><h1>Nile Clinics</h1><h2>Our services</h2><ul><li>Dental</li><li>Skin care</li></ul><p>We&rsquo;re open &amp; ready.</p><button>Book now</button><a class=\"btn primary\" href=\"#\">Call us</a></body></html>"
+  ],
+  "out": " \n# Nile Clinics\n\n## Our services\n \n- Dental\n\n- Skin care\n We’re open & ready.\n\n[Button] Book now\n\n[Button] Call us\n "
+ },
+ {
+  "fn": "htmlToText",
+  "in": [
+   "<div><h3>من نحن</h3><p>عيادات&nbsp;النيل</p></div>"
+  ],
+  "out": " \n## من نحن\n عيادات النيل\n\n"
+ },
+ {
+  "fn": "headCat",
+  "in": [
+   "about us"
+  ],
+  "out": "overview"
+ },
+ {
+  "fn": "headCat",
+  "in": [
+   "why customers choose us"
+  ],
+  "out": "value"
+ },
+ {
+  "fn": "headCat",
+  "in": [
+   "why us"
+  ],
+  "out": "value"
+ },
+ {
+  "fn": "headCat",
+  "in": [
+   "our pricing plans"
+  ],
+  "out": "offers"
+ },
+ {
+  "fn": "headCat",
+  "in": [
+   "من نحن"
+  ],
+  "out": "overview"
+ },
+ {
+  "fn": "headCat",
+  "in": [
+   "random words"
+  ],
+  "out": null
+ },
+ {
+  "fn": "norm",
+  "in": [
+   "  Hello   WORLD \n again "
+  ],
+  "out": "hello world again"
+ },
+ {
+  "fn": "isAr",
+  "in": [
+   "مرحبا"
+  ],
+  "out": true
+ },
+ {
+  "fn": "isAr",
+  "in": [
+   "hello"
+  ],
+  "out": false
+ },
+ {
+  "fn": "isUrl",
+  "in": [
+   "https://nile.example"
+  ],
+  "out": true
+ },
+ {
+  "fn": "isUrl",
+  "in": [
+   "www.nile.example/about"
+  ],
+  "out": true
+ },
+ {
+  "fn": "isUrl",
+  "in": [
+   "nile clinics"
+  ],
+  "out": false
+ },
+ {
+  "fn": "isUrl",
+  "in": [
+   "nile.example"
+  ],
+  "out": true
+ },
+ {
+  "fn": "guessName",
+  "in": [
+   "Home | Nile Clinics — Care for families",
+   "https://www.nileclinics.com/"
+  ],
+  "out": "Nile Clinics"
+ },
+ {
+  "fn": "guessName",
+  "in": [
+   "Welcome",
+   "https://flownest.io/"
+  ],
+  "out": "Flownest"
+ },
+ {
+  "fn": "guessName",
+  "in": [
+   "Acme: Tools for teams",
+   "not a url"
+  ],
+  "out": ""
+ },
+ {
+  "fn": "kCut",
+  "in": [
+   "We help small teams grow their"
+  ],
+  "out": false
+ },
+ {
+  "fn": "kCut",
+  "in": [
+   "We help small teams grow."
+  ],
+  "out": false
+ },
+ {
+  "fn": "kCut",
+  "in": [
+   "Plans start at 99"
+  ],
+  "out": false
+ },
+ {
+  "fn": "kCut",
+  "in": [
+   "Short and"
+  ],
+  "out": false
+ },
+ {
+  "fn": "kCut",
+  "in": [
+   "نقدم خدمات طبية للعائلات في"
+  ],
+  "out": true
+ },
+ {
+  "fn": "kCut",
+  "in": [
+   "Our product is built for teams that value speed and"
+  ],
+  "out": true
+ },
+ {
+  "fn": "kCut",
+  "in": [
+   "Trusted by over 2,000 clinics (2026)"
+  ],
+  "out": false
+ },
+ {
+  "fn": "kCut",
+  "in": [
+   "Join us today: book a visit with the team"
+  ],
+  "out": false
+ },
+ {
+  "fn": "kSame",
+  "in": [
+   "Same text.",
+   "same text"
+  ],
+  "out": true
+ },
+ {
+  "fn": "kSame",
+  "in": [
+   "- Same text…",
+   "Same   text"
+  ],
+  "out": true
+ },
+ {
+  "fn": "kSame",
+  "in": [
+   "A quote",
+   "A different statement"
+  ],
+  "out": false
+ },
+ {
+  "fn": "kSame",
+  "in": [
+   "",
+   ""
+  ],
+  "out": true
+ },
+ {
+  "fn": "kCtx",
+  "in": [
+   "Our clinic in Cairo has served families since 2009 with care. Our clinic in Cairo has served families since 2009 with care. Our clinic in Cairo has served families since 2009 with care. Our clinic in Cairo has served families since 2009 with care. Our clinic in Cairo has served families since 2009 with care. Our clinic in Cairo has served families since 2009 with care. Our clinic in Cairo has served families since 2009 with care. Our clinic in Cairo has served families since 2009 with care. Our clinic in Cairo has served families since 2009 with care. Our clinic in Cairo has served families since 2009 with care. Our clinic in Cairo has served families since 2009 with care. Our clinic in Cairo has served families since 2009 with care. We offer a 14-day free trial. Our clinic in Cairo has served families since 2009 with care. Our clinic in Cairo has served families since 2009 with care. Our clinic in Cairo has served families since 2009 with care. Our clinic in Cairo has served families since 2009 with care. Our clinic in Cairo has served families since 2009 with care. Our clinic in Cairo has served families since 2009 with care. Our clinic in Cairo has served families since 2009 with care. Our clinic in Cairo has served families since 2009 with care. Our clinic in Cairo has served families since 2009 with care. Our clinic in Cairo has served families since 2009 with care. Our clinic in Cairo has served families since 2009 with care. Our clinic in Cairo has served families since 2009 with care. ",
+   "We offer a 14-day free trial."
+  ],
+  "out": "<h3 class=\"kev-sh\" dir=\"auto\">Where it appears in Home page</h3><div class=\"kev-ctx\" dir=\"auto\">… families since 2009 with care. Our clinic in Cairo has served families since 2009 with care. Our clinic in Cairo has served families since 2009 with care. Our clinic in Cairo has served families since 2009 with care. Our clinic in Cairo has served families since 2009 with care. <mark>We offer a 14-day free trial.</mark> Our clinic in Cairo has served families since 2009 with care. Our clinic in Cairo has served families since 2009 with care. Our clinic in Cairo has served families since 2009 with care. Our clinic in Cairo has served families since 2009 with care. Our clinic in Cairo has served …</div><p class=\"kr-s\">Source added 2026-12-01</p>"
+ },
+ {
+  "fn": "kCtx",
+  "in": [
+   "Intro. WE OFFER A 14-DAY FREE TRIAL. Outro.",
+   "we offer a 14-day free trial."
+  ],
+  "out": "<h3 class=\"kev-sh\" dir=\"auto\">Where it appears in Home page</h3><div class=\"kev-ctx\" dir=\"auto\">Intro. <mark>WE OFFER A 14-DAY FREE TRIAL.</mark> Outro.</div><p class=\"kr-s\">Source added 2026-12-01</p>"
+ },
+ {
+  "fn": "kCtx",
+  "in": [
+   "Intro text. We offer a fourteen day free trial for every new clinic that joins this month. End.",
+   "We offer a fourteen day free trial for every new clinic that joins this month, and more…"
+  ],
+  "out": "<h3 class=\"kev-sh\" dir=\"auto\">Where it appears in Home page</h3><div class=\"kev-ctx\" dir=\"auto\">Intro text. <mark>We offer a fourteen day free trial for every new clinic that</mark> joins this month. End.</div><p class=\"kr-s\">Source added 2026-12-01</p>"
+ },
+ {
+  "fn": "kCtx",
+  "in": [
+   "Nothing related here.",
+   "A quote that does not appear"
+  ],
+  "out": "<h3 class=\"kev-sh\" dir=\"auto\">Where it appears in Home page</h3><p class=\"ks-empty\">The quote is not found word for word in this source — it may have been shortened. Read the source to check it.</p>"
+ }
+]
