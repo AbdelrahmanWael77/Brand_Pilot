@@ -4,7 +4,8 @@
 import { fetchUrl, websiteBrand, websitePages } from '../api/endpoints.ts';
 import { brandAdd, LOGO_MAX, logoOk, type LogoPng } from '../lib/brand.ts';
 import { hsh, logoPrep, logoWhy } from '../lib/logoPrep.ts';
-import { brandNote, pgKey, siteAdd, siteErr, siteHave } from '../lib/website.ts';
+import { brandNote, pgKey, pgPath, siteAdd, siteErr, siteHave } from '../lib/website.ts';
+import { SRC_MAX } from '../lib/sources.ts';
 import { pick } from '../i18n/lang.ts';
 import { toast } from '../ui/toast.ts';
 import { autoDiscover } from './discover.ts';
@@ -21,6 +22,12 @@ function onCompany<T>(cid: string, fn: (c: Company) => T): T | undefined {
   useApp.getState().updateCompany(cid, (c) => { out = fn(c); });
   return out;
 }
+/** A page longer than 200,000 characters: say only its first part was kept (the old addText toast). */
+const cutToast = (a: false | { title: string; cut: boolean } | undefined) => {
+  if (!a || !a.cut) return;
+  const n = SRC_MAX.toLocaleString('en');
+  toast(a.title + ': ' + L('longer than ' + n + ' characters — only the first ' + n + ' were kept.', 'أطول من ' + n + ' حرف — تم الاحتفاظ بأول ' + n + ' حرف فقط.'));
+};
 export const sitePending = (cid: string) => { const x = useWork.getState().site; return !!(x && x.cid === cid && x.st !== 'done'); };
 
 /** Reads the first page of a website, adds it as a source, and offers the site's other pages to pick. */
@@ -40,7 +47,9 @@ export async function scan(cid: string, url: string): Promise<void> {
   const c0 = company(cid);
   if (!c0) return;
   const have = siteHave(c0), known = have.has(pgKey(r.url));
-  const added = !known && !!onCompany(cid, (c) => siteAdd(c, r, undefined, L));
+  const got = !known ? onCompany(cid, (c) => siteAdd(c, r, undefined, L)) : false;
+  if (got) cutToast(got);
+  const added = !!got;
   if (added) have.add(pgKey(r.url));
   const seen = new Set<string>();
   const links = (Array.isArray(r.links) ? r.links : [])
@@ -83,7 +92,7 @@ export async function readSelected(cid: string): Promise<void> {
   const has = (u: string) => { const c = company(cid); return !!c && siteHave(c).has(pgKey(u)); };
   let nx = 0;
   const page = async (l: { url: string; label: string }) => {
-    const t = l.label || l.url;
+    const t = l.label || pgPath(l.url);
     patchSite({ i: get().i + 1, cur: t });
     if (has(l.url)) { patchSite({ dup: get().dup + 1 }); return; }
     let o = await fetchUrl(cid, l.url);
@@ -91,7 +100,8 @@ export async function readSelected(cid: string): Promise<void> {
     if (!o.r) { patchSite({ fail: [...get().fail, { t, why: siteErr(o.code, L) }] }); return; }
     const r = o.r;
     if (has(r.url)) { patchSite({ dup: get().dup + 1 }); return; }
-    if (onCompany(cid, (c) => siteAdd(c, r, l.label, L))) patchSite({ ok: get().ok + 1 });
+    const added = onCompany(cid, (c) => siteAdd(c, r, l.label, L));
+    if (added) { patchSite({ ok: get().ok + 1 }); cutToast(added); }
     else patchSite({ fail: [...get().fail, { t, why: L('No readable text came back — the page may need JavaScript.', 'لم يعد نص مقروء — ربما تحتاج الصفحة إلى JavaScript.') }] });
   };
   await Promise.all(Array.from({ length: Math.min(4, todo.length) }, async () => { while (nx < todo.length) await page(todo[nx++]); }));
@@ -116,7 +126,7 @@ export function siteGoOn(cid: string): void {
 /** Colours, font and logo versions from the website, proposed as pending findings. Each logo version is stored as a
  *  PNG and measured first; one that cannot be converted is not proposed. */
 export async function brandScan(cid: string, url: string): Promise<void> {
-  if (useWork.getState().brandBusy) return;
+  if (useWork.getState().brandBusy) return toast(L('The brand identity of a website is still being read — try again in a moment.', 'ما زالت قراءة هوية علامة من موقع جارية — حاول بعد قليل.'));
   useWork.setState({ brandBusy: cid, brandNotes: null });
   const o = await websiteBrand(cid, url);
   const bad: string[] = [];

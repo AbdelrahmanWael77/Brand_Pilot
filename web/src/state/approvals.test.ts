@@ -18,7 +18,7 @@ test('the approval sync sends and clears decisions exactly like the old page (go
         return { results: decisions.map((d) => (d.id === 'e1' ? { id: d.id, error: 'no_evidence' } : { id: d.id, fact: {} as ServerFact })) };
       },
       getCompany: () => c,
-      clearDecs: (_id, ids) => c.findings.forEach((f) => { if (ids.includes(f.id)) delete f.dec; }),
+      clearDecs: (_id, sent) => c.findings.forEach((f) => { if (sent.some((x) => x.id === f.id && x.dec === f.dec)) delete f.dec; }),
       setEntry: (_id, e) => { entry = e; },
     });
     await goldenEnv(() => run('c1'));
@@ -106,7 +106,7 @@ test('a sync asked for while one is running runs again afterwards, so a later de
     listFacts: async () => ({ facts, tracked: true }),
     sendDecisions: send,
     getCompany: () => c,
-    clearDecs: (_id, ids) => c.findings.forEach((f) => { if (ids.includes(f.id)) delete f.dec; }),
+    clearDecs: (_id, sent) => c.findings.forEach((f) => { if (sent.some((x) => x.id === f.id && x.dec === f.dec)) delete f.dec; }),
     setEntry: () => {},
   });
   const first = run('c1');
@@ -120,4 +120,37 @@ test('a sync asked for while one is running runs again afterwards, so a later de
   await first;
   await new Promise((r) => setTimeout(r, 0));
   expect(sent).toEqual([['x'], ['y']]);
+});
+
+/* ---- deferred minors ---- */
+test('a decision changed while the POST is in flight is kept (only the decision that was sent is cleared)', async () => {
+  vi.useRealTimers();
+  const c = normalizeCompany({ id: 'c1', findings: [{ id: 'x', type: 'fact', status: 'rejected', dec: 'r' }] });
+  let release!: () => void;
+  const run = createApprovalSync({
+    listFacts: async () => ({ facts: [{ id: 'x', status: 'approved', approval: { by: 'a' } }], tracked: true }),
+    sendDecisions: async (_id, ds) => { await new Promise<void>((r) => { release = r; }); return { results: ds.map((d) => ({ id: d.id, fact: {} as ServerFact })) }; },
+    getCompany: () => c,
+    clearDecs: (_id, sent) => c.findings.forEach((f) => { const s = sent.find((x) => x.id === f.id); if (s && f.dec === s.dec) delete f.dec; }),
+    setEntry: () => {},
+  });
+  const p = run('c1');
+  await new Promise((r) => setTimeout(r, 0));
+  c.findings[0].status = 'approved';
+  c.findings[0].dec = 'a';
+  release();
+  await p;
+  expect(c.findings[0].dec).toBe('a');
+});
+
+test('clearing sent decisions is saved without another round of approval checks', async () => {
+  const useApp = await load();
+  await useApp.getState().bootstrap();
+  useApp.getState().updateCompany('a', (c) => { c.findings[0].status = 'approved'; c.findings[0].dec = 'a'; });
+  await vi.advanceTimersByTimeAsync(800);
+  await vi.advanceTimersByTimeAsync(800);
+  await vi.advanceTimersByTimeAsync(800);
+  expect(ep.putState).toHaveBeenCalledTimes(2);
+  expect(JSON.parse(ep.putState.mock.calls[1][1]).state.findings[0].dec).toBeUndefined();
+  expect(ep.listFacts).toHaveBeenCalledTimes(2);
 });

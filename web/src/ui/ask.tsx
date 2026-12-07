@@ -15,11 +15,13 @@ export function AskBox() {
   const L = useL();
   const cur = useAsk((s) => s.cur);
   const okRef = useRef<HTMLButtonElement>(null);
+  const cancelRef = useRef<HTMLButtonElement>(null);
   const prev = useRef<Element | null>(null);
   useEffect(() => {
     if (!cur) return;
     prev.current = document.activeElement;
-    okRef.current?.focus();
+    /* a destructive question starts on Cancel */
+    (cur.danger ? cancelRef : okRef).current?.focus();
     return () => { if (prev.current instanceof HTMLElement && prev.current.isConnected) prev.current.focus(); };
   }, [cur]);
   if (!cur) return null;
@@ -33,7 +35,7 @@ export function AskBox() {
           {cur.body && <p id="ab-b" dir="auto">{cur.body}</p>}
         </div>
         <div className="ab-a">
-          <button type="button" className="btn" onClick={() => done(false)}>{cur.cancel || L('Cancel', 'إلغاء')}</button>
+          <button type="button" ref={cancelRef} className="btn" onClick={() => done(false)}>{cur.cancel || L('Cancel', 'إلغاء')}</button>
           <button type="button" ref={okRef} className={'btn ' + (cur.danger ? 'dng' : 'pri')} onClick={() => done(true)}>{cur.ok || L('OK', 'حسناً')}</button>
         </div>
       </div>

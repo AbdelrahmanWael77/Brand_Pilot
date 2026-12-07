@@ -54,3 +54,9 @@ test('PDF headings: larger short lines become ## headings, the tallest on page 1
   ]);
   expect(text).toBe('# Nile Clinics\n## About us\nWe run family clinics in Cairo since 2009 and more text here.\nOpen daily.\n\n## Services\nDental care for children and adults.');
 });
+
+test('a source without a title gets the fallback title given by the caller (Arabic when the page is Arabic)', () => {
+  const c = { sources: [] } as unknown as Company;
+  const r = addText(c, '  ', 'document', 'نص', 'المصدر');
+  expect(r.ok && r.source.title).toBe('المصدر');
+});

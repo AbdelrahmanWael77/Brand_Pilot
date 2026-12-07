@@ -36,8 +36,8 @@ export function addSource(c: Company, title: string, kind: string, text: string 
 export type AddText = { ok: true; source: Source; cut: boolean } | { ok: false; why: 'empty' | 'binary' };
 /** Text from an upload or a paste: refuses empty and non-text content (more than 2 % control or replacement
  *  characters) instead of listing it as readable. */
-export function addText(c: Company, title: string, kind: string, text: string): AddText {
-  const t = String(text == null ? '' : text), nm = String(title || '').trim() || 'Source';
+export function addText(c: Company, title: string, kind: string, text: string, fallback = 'Source'): AddText {
+  const t = String(text == null ? '' : text), nm = String(title || '').trim() || fallback;
   if (!t.trim()) return { ok: false, why: 'empty' };
   const bad = (t.match(/[�\u0000-\u0008\u000E-\u001F]/g) || []).length;
   if (bad > t.length * 0.02) return { ok: false, why: 'binary' };

@@ -26,6 +26,8 @@ const bytes = (s: string) => new TextEncoder().encode(s).length;
  *  makes it smaller), a 400/404 is dropped. A network error, 5xx or 401 stops the round. */
 export function createSync(deps: SyncDeps) {
   const pending = new Map<string, Company>();
+  /** companies whose pending change only clears recorded decisions: saved, but no new approval round after */
+  const quiet = new Set<string>();
   const sent = new Map<string, string>();
   let timer: ReturnType<typeof setTimeout> | null = null;
   let running: Promise<boolean> | null = null;
@@ -62,7 +64,8 @@ export function createSync(deps: SyncDeps) {
         put = true;
         const down = r?.knowledge?.downgraded;
         if (down && down.length) deps.onDowngrade(id, down);
-        deps.onSaved?.(id);
+        if (quiet.has(id)) quiet.delete(id);
+        else deps.onSaved?.(id);
       } catch (e) {
         failed = true;
         const status = e instanceof ApiError ? e.status : 0;
@@ -123,7 +126,8 @@ export function createSync(deps: SyncDeps) {
   }
 
   return {
-    schedule(c: Company): void {
+    schedule(c: Company, opts: { quiet?: boolean } = {}): void {
+      if (opts.quiet) { if (!pending.has(c.id)) quiet.add(c.id); } else quiet.delete(c.id);
       pending.set(c.id, c);
       arm(DEBOUNCE_MS);
     },

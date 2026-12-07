@@ -94,3 +94,13 @@ test('fact finding waits while the website pages are being chosen', async () => 
   await vi.advanceTimersByTimeAsync(600);
   expect(co().findings).toHaveLength(0);
 });
+
+test('sources added to two companies within 500 ms are both analysed', async () => {
+  useApp.getState().updateCompany('b', (c) => { c.sources.push({ id: 's2', title: 'B notes', kind: 'document', text: TEXT, date: '2026-12-01' }); });
+  D.autoDiscover('a');
+  useApp.getState().setActive('b');
+  D.autoDiscover('b');
+  await vi.advanceTimersByTimeAsync(500);
+  expect(co('a').findings.length).toBeGreaterThan(0);
+  expect(co('b').findings.length).toBeGreaterThan(0);
+});

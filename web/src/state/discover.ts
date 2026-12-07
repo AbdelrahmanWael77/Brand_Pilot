@@ -58,19 +58,21 @@ export function discover(cid: string): void {
   setTimeout(tick, 380);
 }
 
-let autoT: ReturnType<typeof setTimeout> | undefined;
-/** After a source is added: wait 500 ms (more may come), then find the facts in what is new — unless the company is
- *  no longer open, a run is going on, or website pages are still being chosen or read. */
+const autoT = new Map<string, ReturnType<typeof setTimeout>>();
+/** After a source is added: wait 500 ms (more may come), then find the facts in what is new — unless a run is going
+ *  on or website pages are still being chosen or read. Each company has its own wait, and a company the person has
+ *  left is still analysed (its results stay with it). */
 export function autoDiscover(cid: string): void {
-  clearTimeout(autoT);
-  autoT = setTimeout(() => {
+  clearTimeout(autoT.get(cid));
+  autoT.set(cid, setTimeout(() => {
+    autoT.delete(cid);
     const c = company(cid), w = useWork.getState();
-    if (useApp.getState().active !== cid || !c || w.disc || sitePending(cid) || !c.sources.some((s) => s.text && !s.an)) return;
+    if (!c || w.disc || sitePending(cid) || !c.sources.some((s) => s.text && !s.an)) return;
     const n = rulesRun(cid);
     useWork.setState({ discDone: { cid, n } });
     toast(n ? L(`${n} new finding(s) extracted from your sources — they wait for your review in Company info.`, `استُخرجت ${n} نتيجة جديدة من مصادرك — بانتظار مراجعتك في معلومات الشركة.`) : L('The new source was analysed: it adds no new statements.', 'تم تحليل المصدر الجديد: لا يضيف عبارات جديدة.'), n ? 'ok' : '');
     void aiDisc(cid);
-  }, 500);
+  }, 500));
 }
 
 /** AI reading of the sources not read by the AI yet (one run at a time). */

@@ -8,8 +8,8 @@ import type { Msg } from '../Know/knowActions.ts';
 const uid = (p: string) => p + Math.random().toString(36).slice(2, 9);
 
 /** Adds text as a source; the messages say why nothing was added, or that a long text was cut. */
-export function addTextMsgs(c: Company, title: string, kind: string, text: string): { ok: boolean; msgs: Msg[] } {
-  const nm = String(title || '').trim() || 'Source';
+export function addTextMsgs(c: Company, title: string, kind: string, text: string, fallback = 'Source'): { ok: boolean; msgs: Msg[] } {
+  const nm = String(title || '').trim() || fallback;
   const r = addText(c, nm, kind, text);
   if (!r.ok) {
     return {

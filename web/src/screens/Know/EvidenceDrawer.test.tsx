@@ -109,3 +109,20 @@ test('adding a theme over the limit or a duplicate is refused with the old messa
   expect(useToasts.getState().list.map((t) => t.text)).toContain('This theme is already in the list.');
   expect(co().findings.filter((f) => f.cat === 'themes')).toHaveLength(1);
 });
+
+test('the drawer closes on Escape even when focus has left it, and Tab skips controls inside closed sections', async () => {
+  ready(company());
+  show('/know?f=f1');
+  const dlg = screen.getByRole('dialog');
+  const closedDetails = dlg.querySelector('details:not([open])')!;
+  const hidden = closedDetails.querySelector('input, button, a');
+  const last = [...dlg.querySelectorAll<HTMLElement>('button, summary')].filter((x) => !x.closest('details:not([open])') || x.tagName === 'SUMMARY').at(-1)!;
+  last.focus();
+  await userEvent.tab();
+  expect(document.activeElement).not.toBe(hidden);
+  expect(dlg.contains(document.activeElement)).toBe(true);
+  (document.activeElement as HTMLElement).blur();
+  document.body.focus();
+  await userEvent.keyboard('{Escape}');
+  expect(screen.queryByRole('dialog')).toBeNull();
+});

@@ -132,7 +132,7 @@ export function BrandKit({ onDetails, onScan, busy = false, notes }: { onDetails
   const nm = [L('Primary', 'أساسي'), L('Secondary', 'ثانوي'), L('Dark text', 'نص داكن'), L('Light background', 'خلفية فاتحة'), L('Accent', 'مميز')];
   const fm = brandFont(b.font);
   const del = async (id: string) => {
-    if (await askBox(L('Remove this logo version from your brand? Existing campaigns keep theirs.', 'إزالة هذه النسخة من الشعار من هويتك؟ الحملات الحالية تحتفظ بشعارها.'))) run((x) => logoDel(x, id));
+    if (await askBox(L('Remove this logo version from your brand? Existing campaigns keep theirs.', 'إزالة هذه النسخة من الشعار من هويتك؟ الحملات الحالية تحتفظ بشعارها.'), { danger: true, ok: L('Remove', 'أزل') })) run((x) => logoDel(x, id));
   };
   return (
     <div className="bk" id="k-brand">

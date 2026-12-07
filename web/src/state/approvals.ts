@@ -51,8 +51,9 @@ export type ApprovalSyncDeps = {
   listFacts(id: string): Promise<{ facts: ServerFact[]; tracked?: boolean }>;
   sendDecisions(id: string, decisions: Decision[]): Promise<{ results: DecisionResult[] }>;
   getCompany(id: string): Company | undefined;
-  /** remove `dec` from these findings (the server accepted their decisions) */
-  clearDecs(id: string, ids: string[]): void;
+  /** remove `dec` from these findings (the server accepted their decisions) — only where `dec` is still the one that
+   *  was sent: a decision changed while the request was in flight is kept for the next run */
+  clearDecs(id: string, sent: { id: string; dec: Finding['dec'] }[]): void;
   setEntry(id: string, entry: ApprovalEntry): void;
 };
 
@@ -67,10 +68,12 @@ export function createApprovalSync(deps: ApprovalSyncDeps) {
     busy.add(id);
     try {
       let r = await deps.listFacts(id);
-      const dec = decisionsFor(deps.getCompany(id) || c, r.facts, !!r.tracked, new Date().toISOString().slice(0, 10));
+      const cur = deps.getCompany(id) || c;
+      const dec = decisionsFor(cur, r.facts, !!r.tracked, new Date().toISOString().slice(0, 10));
       if (dec.length) {
+        const was = new Map(cur.findings.map((f) => [f.id, f.dec]));
         const res = await deps.sendDecisions(id, dec.slice(0, 500));
-        deps.clearDecs(id, (res.results || []).filter((x) => !x.error).map((x) => x.id));
+        deps.clearDecs(id, (res.results || []).filter((x) => !x.error).map((x) => ({ id: x.id, dec: was.get(x.id) })));
         r = await deps.listFacts(id);
       }
       deps.setEntry(id, { tracked: !!r.tracked, map: Object.fromEntries(r.facts.map((f) => [f.id, f])) });

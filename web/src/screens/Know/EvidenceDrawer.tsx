@@ -8,6 +8,14 @@ import { FindingCard, SourceContext } from './FindingCard.tsx';
 import { kAdd } from './knowActions.ts';
 import { useKnow } from './useKnow.ts';
 
+/** A control a person can reach: enabled, not hidden, and not inside a closed <details> (other than its summary). */
+const visible = (x: HTMLElement) => {
+  if (x.hasAttribute('disabled') || x.closest('[hidden]')) return false;
+  const d = x.closest('details');
+  if (!d || d.open) return true;
+  return x.tagName === 'SUMMARY' && x.parentElement === d;
+};
+
 export function EvidenceDrawer() {
   const { L, c } = useKnow();
   const [params, setParams] = useSearchParams();
@@ -16,29 +24,41 @@ export function EvidenceDrawer() {
   const asideRef = useRef<HTMLElement>(null);
   const opener = useRef<Element | null>(null);
 
+  /* closing replaces the history entry, so Back does not reopen the drawer */
+  const close = () => setParams((p) => { const n = new URLSearchParams(p); n.delete('f'); return n; }, { replace: true });
+  const closeRef = useRef(close);
+  closeRef.current = close;
+
   useEffect(() => {
     if (!f) return;
     opener.current = document.activeElement;
     document.getElementById('kev-h')?.focus();
-    return () => { const o = opener.current; if (o instanceof HTMLElement && o.isConnected) o.focus(); };
+    /* Escape and Tab at page level (as the old page): they work even when focus has left the drawer */
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { e.preventDefault(); closeRef.current(); return; }
+      const box = asideRef.current;
+      if (e.key !== 'Tab' || !box) return;
+      const items = [...box.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, summary, [tabindex]:not([tabindex="-1"])')].filter(visible);
+      if (!items.length) return;
+      const first = items[0], last = items[items.length - 1], at = items.indexOf(document.activeElement as HTMLElement);
+      if (at < 0) { e.preventDefault(); (e.shiftKey ? last : first).focus(); return; }
+      e.preventDefault();
+      items[(at + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      const o = opener.current;
+      if (o instanceof HTMLElement && o.isConnected) o.focus();
+    };
   }, [f?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!f) return null;
-  const close = () => setParams((p) => { const n = new URLSearchParams(p); n.delete('f'); return n; });
   const h = f.status === 'approved' ? L('Confirmed knowledge', 'معلومة مؤكدة') : f.status === 'rejected' ? L('Dismissed statement', 'عبارة مستبعدة') : L('Check this statement', 'تحقق من هذه العبارة');
   const n = catName(f.cat);
-  const onKey = (e: React.KeyboardEvent) => {
-    if (e.key === 'Escape') { e.stopPropagation(); close(); return; }
-    if (e.key !== 'Tab' || !asideRef.current) return;
-    const items = [...asideRef.current.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, summary, [tabindex]:not([tabindex="-1"])')].filter((x) => !x.hasAttribute('disabled'));
-    if (!items.length) return;
-    const first = items[0], last = items[items.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  };
   return <>
     <div className="kev-scrim" onClick={close}></div>
-    <aside className="kev" role="dialog" aria-modal="true" aria-labelledby="kev-h" ref={asideRef} onKeyDown={onKey}>
+    <aside className="kev" role="dialog" aria-modal="true" aria-labelledby="kev-h" ref={asideRef}>
       <header className="kev-hd">
         <div><span className="kev-c">{L(n[0], n[1])}</span><h2 id="kev-h" tabIndex={-1}>{h}</h2></div>
         <button className="btn ghost kev-x" onClick={close} aria-label={L('Close', 'أغلق')}><Icon name="x" size={20} /></button>

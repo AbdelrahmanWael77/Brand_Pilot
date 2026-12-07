@@ -40,7 +40,7 @@ export function siteErr(code: string | undefined, L: L): string {
 
 /** One read page → its own website source ("Title — url"). False when no readable text came back
  *  (a page that holds only its <title>, built by scripts, counts as empty). */
-export function siteAdd(c: Company, r: { url: string; title?: string; text?: string }, label: string | undefined, L: L): boolean {
+export function siteAdd(c: Company, r: { url: string; title?: string; text?: string }, label: string | undefined, L: L): false | { title: string; cut: boolean } {
   const t = String(r.text || '');
   const plain = /<\w+[^>]*>/.test(t) ? htmlToText(t.replace(/<head[\s>][\s\S]*?<\/head>/i, ' ').replace(/<title[\s>][\s\S]*?<\/title>/gi, ' ')) : t;
   if (!plain.trim()) return false;
@@ -48,7 +48,7 @@ export function siteAdd(c: Company, r: { url: string; title?: string; text?: str
   const a = addText(c, dec(r.title || label || L('Website', 'الموقع')) + ' — ' + r.url, 'website', t);
   if (!a.ok) return false;
   a.source.url = r.url;
-  return true;
+  return { title: String(a.source.title), cut: a.cut };
 }
 
 export const siteGoTxt = (n: number, L: L) => (n ? L(`Read ${n} page(s)`, n === 1 ? 'اقرأ صفحة واحدة' : `اقرأ ${n} صفحات`) : L('Tick at least one page', 'حدّد صفحة واحدة على الأقل'));

@@ -39,7 +39,8 @@ export type AppState = {
   setActive(id: string): void;
   setLang(lang: Lang): void;
   newCompany(): Promise<void>;
-  updateCompany(id: string, recipe: (c: Company) => void): void;
+  /** quiet: the change only clears recorded decisions — saved without another approval round */
+  updateCompany(id: string, recipe: (c: Company) => void, opts?: { quiet?: boolean }): void;
   clearNotice(): void;
   /** Read the server's fact statuses for a company and send pending decisions (also runs after each save). */
   syncApprovals(id: string): Promise<void>;
@@ -85,7 +86,10 @@ export const useApp = create<AppState>()((set, get) => {
     listFacts: (id) => ep.listFacts(id),
     sendDecisions: (id, ds) => ep.sendDecisions(id, ds),
     getCompany: (id) => get().companies[id],
-    clearDecs: (id, ids) => { if (ids.length) get().updateCompany(id, (c) => c.findings.forEach((f) => { if (ids.includes(f.id)) delete f.dec; })); },
+    clearDecs: (id, sent) => {
+      if (!sent.length) return;
+      get().updateCompany(id, (c) => c.findings.forEach((f) => { if (sent.some((x) => x.id === f.id && x.dec === f.dec)) delete f.dec; }), { quiet: true });
+    },
     setEntry: (id, entry) => set({ facts: { ...get().facts, [id]: entry } }),
   });
 
@@ -213,13 +217,13 @@ export const useApp = create<AppState>()((set, get) => {
       sync.schedule(c);
     },
 
-    updateCompany(id, recipe) {
+    updateCompany(id, recipe, opts) {
       const cur = get().companies[id];
       if (!cur) return;
       const copy = structuredClone(cur);
       recipe(copy);
       set({ companies: { ...get().companies, [id]: copy } });
-      sync.schedule(copy);
+      sync.schedule(copy, opts);
     },
 
     clearNotice() {

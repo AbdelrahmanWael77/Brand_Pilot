@@ -81,3 +81,14 @@ test('the colour editors act when the picker closes (change), not on every drag 
   expect(f('col').colors![0]).toBe('#111111');
   expect((f('col').evs ?? []).some((e) => e.hex === '#ABCDEF')).toBe(false);
 });
+
+test('removing a logo version asks first, with Cancel focused', async () => {
+  const c = useApp.getState().companies.c1;
+  useApp.setState({ companies: { c1: { ...c, brand: { ...c.brand, logos: [{ id: 'm1', use: 'auto', from: 'user' }], logo: 'm1' } } } });
+  show('/know');
+  await userEvent.click(screen.getByRole('button', { name: 'Remove this logo version' }));
+  const ask = screen.getByRole('alertdialog');
+  expect(document.activeElement).toBe(within(ask).getByRole('button', { name: 'Cancel' }));
+  await userEvent.click(within(ask).getByRole('button', { name: 'Cancel' }));
+  expect(useApp.getState().companies.c1.brand.logos).toHaveLength(1);
+});

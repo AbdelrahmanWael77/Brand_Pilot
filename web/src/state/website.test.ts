@@ -128,3 +128,24 @@ test('a logo that could not be measured keeps lum null (never "measuring…")', 
   expect(f.lum).toBeNull();
   expect(co().media.find((m) => m.id === f.logo)!.lum).toBeNull();
 });
+
+test('page labels fall back to the page path, and a page over 200,000 characters says it was cut', async () => {
+  ep.websitePages.mockResolvedValue({ r: { url: 'https://nile.example/', title: 'Home', text: 'Home text here', links: [{ url: 'https://nile.example/about-us', label: '' }], chosen: ['https://nile.example/about-us'] } });
+  await W.scan('a', 'https://nile.example');
+  ep.fetchUrl.mockResolvedValue({ r: { url: 'https://nile.example/about-us', title: 'About', text: 'x'.repeat(210000) } });
+  const p = W.readSelected('a');
+  await vi.advanceTimersByTimeAsync(0);
+  await p;
+  expect(toasts()).toContain('About — https://nile.example/about-us: longer than 200,000 characters — only the first 200,000 were kept.');
+  ep.fetchUrl.mockResolvedValue({ code: 'timeout', wait: 0 });
+  useWork.setState({ site: { ...useWork.getState().site!, st: 'pick', sel: ['https://nile.example/x'], links: [{ url: 'https://nile.example/x', label: '' }] } });
+  await W.readSelected('a');
+  expect(useWork.getState().site!.fail[0].t).toBe('/x');
+});
+
+test('a brand scan asked for while another runs says to try again', async () => {
+  useWork.setState({ brandBusy: 'b' });
+  await W.brandScan('a', 'https://nile.example');
+  expect(toasts()).toContain('The brand identity of a website is still being read — try again in a moment.');
+  expect(ep.websiteBrand).not.toHaveBeenCalled();
+});
