@@ -15,7 +15,7 @@ const LANG_NAMES = { en: 'English', ar: 'Arabic' };
 
 /** Company knowledge categories: [id, English name, the one-line meaning given to the model].
  *  The list lives in shared/categories.ts (also used by the web app); test/extract.test.js checks the old page's copy. */
-export const CATEGORIES = CATS.map((c) => [c.id, c.en, c.meaning]);
+export const CATEGORIES = CATS.filter((c) => c.meaning).map((c) => [c.id, c.en, c.meaning]);
 const CAT_IDS = new Set(CATEGORIES.map((c) => c[0]));
 
 /** Whitespace-normalised text: what a quote is compared against. */

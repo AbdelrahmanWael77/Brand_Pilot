@@ -3,7 +3,7 @@
    Usage: npm run golden:record <module>   (cases in scripts/golden/cases/<module>.mjs → web/src/lib/golden/<module>.json)
    Each case: { fn, expr }. `expr` is a JavaScript expression evaluated in the old page with its globals
    (newCompany, applyDemo, extract, …) that returns { in: [...], out }. Before every case Math.random is seeded
-   (mulberry32, seed 1) and Date is fixed at 2026-12-07T10:00:00Z, so ids and dates are stable. */
+   (mulberry32, seed 1; a case may call __reseed() after its setup) and Date is fixed at 2026-12-07T10:00:00Z, so ids and dates are stable. */
 import { spawn } from 'node:child_process';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -28,7 +28,7 @@ try {
   const page = await browser.newPage();
   await page.goto(`http://127.0.0.1:${PORT}/`);
   await page.waitForFunction(() => typeof globalThis.newCompany === 'function' || typeof newCompany === 'function');
-  const SEED = `(()=>{let a=1;Math.random=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const SEED = `(()=>{let a=1;globalThis.__reseed=()=>{a=1};Math.random=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
     const RD=globalThis.__RealDate||(globalThis.__RealDate=Date),FIX=Date.parse('2026-12-07T10:00:00Z');
     globalThis.Date=class extends RD{constructor(...a){super(...(a.length?a:[FIX]))}static now(){return FIX}};})();`;
   const out = [];

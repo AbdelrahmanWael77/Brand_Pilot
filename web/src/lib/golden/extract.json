@@ -1,0 +1,3128 @@
+[
+ {
+  "fn": "extract",
+  "in": [
+   {
+    "id": "c1",
+    "name": "FlowNest",
+    "industry": "B2B SaaS — team productivity",
+    "website": "https://flownest.example",
+    "objective": "Increase qualified free-trial sign-ups from Egyptian SMBs",
+    "socials": {
+     "facebook": "https://facebook.com/flownest.example",
+     "instagram": "https://instagram.com/flownest.example",
+     "linkedin": "https://linkedin.com/company/flownest-example"
+    },
+    "sources": [
+     {
+      "id": "s03jmylj",
+      "title": "Website — home page (EN)",
+      "kind": "website",
+      "text": "# FlowNest — Team tasks, finally in one place\n## About\nFlowNest is a browser-based productivity platform that helps small and medium-sized businesses in Egypt organise team work.\nFounded in Cairo in 2022.\n## Mission\nMake everyday team coordination simple for growing businesses.\n## Features\n- Shared team task boards\n- Task assignments\n- Reminders\n- Browser-based dashboard\n## Who it is for\n- Small and medium-sized businesses in Egypt\n- Operations and project leads who coordinate teams\n## Why FlowNest\n- One place for tasks, owners and deadlines\n- Works in the browser with nothing to install\n## Offer\n14-day free trial\n## Call to action\n[Button] Start your free trial\n[Button] Contact sales\n## Channels\nFacebook, Instagram, LinkedIn, Email newsletter",
+      "date": "2026-12-07",
+      "demo": true
+     },
+     {
+      "id": "sizkkhjr",
+      "title": "Website — الصفحة العربية",
+      "kind": "website",
+      "text": "# فلو نست — مهام فريقك في مكان واحد\n## المميزات\n- لوحات مهام مشتركة للفريق\n- توزيع المهام على أعضاء الفريق\n- تذكيرات بالمواعيد\n- لوحة تحكم تعمل من المتصفح\n## لمن\n- الشركات الصغيرة والمتوسطة في مصر\n## العرض\nتجربة مجانية لمدة 14 يوم\n## الدعوة لاتخاذ إجراء\n[زر] ابدأ تجربتك المجانية",
+      "date": "2026-12-07",
+      "demo": true
+     },
+     {
+      "id": "szbfwwgp",
+      "title": "Company brochure 2024 (PDF text)",
+      "kind": "document",
+      "text": "# FlowNest Company Brochure 2024\n## Overview\nFlowNest gives teams shared task boards with assignments and reminders.\n## Offer\nTry FlowNest with a 7-day free trial.\n## Claims\n- The #1 task management tool in Egypt\n- Guaranteed to double your team's productivity\n## Call to action\n[Button] Request a demo",
+      "date": "2026-12-07",
+      "demo": true
+     },
+     {
+      "id": "syv0n0fe",
+      "title": "Brand guidelines",
+      "kind": "brand",
+      "text": "# FlowNest Brand Guidelines\n## Brand personality\n- Clear, organised, encouraging\n## Tone of voice\n- Plain, friendly and practical. Avoid jargon and exaggerated promises.\n## Messaging pillars\n- Clarity: everyone knows who is doing what\n- Momentum: reminders keep work moving\n- Simplicity: open the browser and start\n## Colors\nPrimary #1D4ED8, Secondary #4338CA, Ink #0F172A, Surface #FFFFFF, Accent #38BDF8\n## Restrictions\n- Do not quote customer numbers, rankings or guaranteed results\n- Always state the trial length as 14 days",
+      "date": "2026-12-07",
+      "demo": true
+     },
+     {
+      "id": "sa4b5xvt",
+      "title": "Marketing plan 2026 (internal)",
+      "kind": "plan",
+      "text": "# FlowNest Marketing Plan 2026\n## Business model\nB2B SaaS subscription with a self-serve free trial.\n## Customer acquisition\n- Trial sign-ups from the website\n- Enquiries through the contact form\n- Referrals from existing customers\n## Past campaigns\n- \"Back to work\" September campaign on Facebook and Instagram\n- How-to tips content series\n## Differentiation\n- Built for Egyptian SMB teams, with onboarding focused on simplicity",
+      "date": "2026-12-07",
+      "demo": true
+     },
+     {
+      "id": "sm28lyek",
+      "title": "Company CV & project portfolio 2026",
+      "kind": "portfolio",
+      "text": "# FlowNest Company CV\n## Projects\n- Team workspace rollout for a Cairo creative agency | Agencies | Shared team task boards | 2025 | Whole account team moved from chat threads to one board\n- Campaign production tracking for a digital marketing agency | Agencies | Task assignments | 2026 | \n- Branch task coordination for a retail chain in Giza | Retail | Reminders | 2024 | Daily store checklists run from the dashboard\n- Sprint board setup for a software studio in Alexandria | Software | Shared team task boards | 2025 | \n- Delivery follow-up board for a logistics operator | Logistics | Task assignments | 2023 | \n## Industries\n- Marketing and creative agencies\n- Retail\n- Software and IT services",
+      "date": "2026-12-07",
+      "demo": true
+     }
+    ],
+    "media": [],
+    "findings": [],
+    "kver": [],
+    "kdirty": false,
+    "data": {
+     "meta": [],
+     "ga4": [],
+     "gsc": [],
+     "leads": []
+    },
+    "imports": [],
+    "tasks": [],
+    "experiments": [],
+    "campaigns": [],
+    "activeCamp": null,
+    "activity": [],
+    "chat": [],
+    "threads": [],
+    "learn": [],
+    "weekly": [],
+    "defs": {
+     "lead": "A person who starts a free trial or sends the contact form",
+     "qualified": "A lead from a company with 5+ team members that activates a task board during the trial",
+     "customer": "An account that pays for a subscription after the trial"
+    },
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "logos": [],
+     "logo": null
+    },
+    "auto": {
+     "weekly": false,
+     "last": 0
+    },
+    "demo": "flownest"
+   },
+   1
+  ],
+  "out": {
+   "ret": 51,
+   "after": {
+    "id": "c1",
+    "name": "FlowNest",
+    "industry": "B2B SaaS — team productivity",
+    "website": "https://flownest.example",
+    "objective": "Increase qualified free-trial sign-ups from Egyptian SMBs",
+    "socials": {
+     "facebook": "https://facebook.com/flownest.example",
+     "instagram": "https://instagram.com/flownest.example",
+     "linkedin": "https://linkedin.com/company/flownest-example"
+    },
+    "sources": [
+     {
+      "id": "s03jmylj",
+      "title": "Website — home page (EN)",
+      "kind": "website",
+      "text": "# FlowNest — Team tasks, finally in one place\n## About\nFlowNest is a browser-based productivity platform that helps small and medium-sized businesses in Egypt organise team work.\nFounded in Cairo in 2022.\n## Mission\nMake everyday team coordination simple for growing businesses.\n## Features\n- Shared team task boards\n- Task assignments\n- Reminders\n- Browser-based dashboard\n## Who it is for\n- Small and medium-sized businesses in Egypt\n- Operations and project leads who coordinate teams\n## Why FlowNest\n- One place for tasks, owners and deadlines\n- Works in the browser with nothing to install\n## Offer\n14-day free trial\n## Call to action\n[Button] Start your free trial\n[Button] Contact sales\n## Channels\nFacebook, Instagram, LinkedIn, Email newsletter",
+      "date": "2026-12-07",
+      "demo": true
+     },
+     {
+      "id": "sizkkhjr",
+      "title": "Website — الصفحة العربية",
+      "kind": "website",
+      "text": "# فلو نست — مهام فريقك في مكان واحد\n## المميزات\n- لوحات مهام مشتركة للفريق\n- توزيع المهام على أعضاء الفريق\n- تذكيرات بالمواعيد\n- لوحة تحكم تعمل من المتصفح\n## لمن\n- الشركات الصغيرة والمتوسطة في مصر\n## العرض\nتجربة مجانية لمدة 14 يوم\n## الدعوة لاتخاذ إجراء\n[زر] ابدأ تجربتك المجانية",
+      "date": "2026-12-07",
+      "demo": true
+     },
+     {
+      "id": "szbfwwgp",
+      "title": "Company brochure 2024 (PDF text)",
+      "kind": "document",
+      "text": "# FlowNest Company Brochure 2024\n## Overview\nFlowNest gives teams shared task boards with assignments and reminders.\n## Offer\nTry FlowNest with a 7-day free trial.\n## Claims\n- The #1 task management tool in Egypt\n- Guaranteed to double your team's productivity\n## Call to action\n[Button] Request a demo",
+      "date": "2026-12-07",
+      "demo": true
+     },
+     {
+      "id": "syv0n0fe",
+      "title": "Brand guidelines",
+      "kind": "brand",
+      "text": "# FlowNest Brand Guidelines\n## Brand personality\n- Clear, organised, encouraging\n## Tone of voice\n- Plain, friendly and practical. Avoid jargon and exaggerated promises.\n## Messaging pillars\n- Clarity: everyone knows who is doing what\n- Momentum: reminders keep work moving\n- Simplicity: open the browser and start\n## Colors\nPrimary #1D4ED8, Secondary #4338CA, Ink #0F172A, Surface #FFFFFF, Accent #38BDF8\n## Restrictions\n- Do not quote customer numbers, rankings or guaranteed results\n- Always state the trial length as 14 days",
+      "date": "2026-12-07",
+      "demo": true
+     },
+     {
+      "id": "sa4b5xvt",
+      "title": "Marketing plan 2026 (internal)",
+      "kind": "plan",
+      "text": "# FlowNest Marketing Plan 2026\n## Business model\nB2B SaaS subscription with a self-serve free trial.\n## Customer acquisition\n- Trial sign-ups from the website\n- Enquiries through the contact form\n- Referrals from existing customers\n## Past campaigns\n- \"Back to work\" September campaign on Facebook and Instagram\n- How-to tips content series\n## Differentiation\n- Built for Egyptian SMB teams, with onboarding focused on simplicity",
+      "date": "2026-12-07",
+      "demo": true
+     },
+     {
+      "id": "sm28lyek",
+      "title": "Company CV & project portfolio 2026",
+      "kind": "portfolio",
+      "text": "# FlowNest Company CV\n## Projects\n- Team workspace rollout for a Cairo creative agency | Agencies | Shared team task boards | 2025 | Whole account team moved from chat threads to one board\n- Campaign production tracking for a digital marketing agency | Agencies | Task assignments | 2026 | \n- Branch task coordination for a retail chain in Giza | Retail | Reminders | 2024 | Daily store checklists run from the dashboard\n- Sprint board setup for a software studio in Alexandria | Software | Shared team task boards | 2025 | \n- Delivery follow-up board for a logistics operator | Logistics | Task assignments | 2023 | \n## Industries\n- Marketing and creative agencies\n- Retail\n- Software and IT services",
+      "date": "2026-12-07",
+      "demo": true
+     }
+    ],
+    "media": [],
+    "findings": [
+     {
+      "id": "fmkorf98",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s03jmylj",
+      "ev": "# FlowNest — Team tasks, finally in one place",
+      "cat": "positioning",
+      "text": "FlowNest — Team tasks, finally in one place"
+     },
+     {
+      "id": "f03jmylj",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s03jmylj",
+      "ev": "FlowNest is a browser-based productivity platform that helps small and medium-sized businesses in Egypt organise team work.",
+      "cat": "overview",
+      "text": "FlowNest is a browser-based productivity platform that helps small and medium-sized businesses in Egypt organise team work."
+     },
+     {
+      "id": "fizkkhjr",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s03jmylj",
+      "ev": "Founded in Cairo in 2022.",
+      "cat": "overview",
+      "text": "Founded in Cairo in 2022."
+     },
+     {
+      "id": "fzbfwwgp",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s03jmylj",
+      "ev": "Make everyday team coordination simple for growing businesses.",
+      "cat": "overview",
+      "text": "Make everyday team coordination simple for growing businesses."
+     },
+     {
+      "id": "fyv0n0fe",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s03jmylj",
+      "ev": "- Shared team task boards",
+      "cat": "products",
+      "text": "Shared team task boards"
+     },
+     {
+      "id": "fa4b5xvt",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s03jmylj",
+      "ev": "- Small and medium-sized businesses in Egypt",
+      "cat": "audiences",
+      "text": "Small and medium-sized businesses in Egypt"
+     },
+     {
+      "id": "fm28lyek",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s03jmylj",
+      "ev": "- Operations and project leads who coordinate teams",
+      "cat": "audiences",
+      "text": "Operations and project leads who coordinate teams"
+     },
+     {
+      "id": "fpy2zpmf",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s03jmylj",
+      "ev": "- One place for tasks, owners and deadlines",
+      "cat": "value",
+      "text": "One place for tasks, owners and deadlines"
+     },
+     {
+      "id": "ffbtzdg1",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s03jmylj",
+      "ev": "- Works in the browser with nothing to install",
+      "cat": "value",
+      "text": "Works in the browser with nothing to install"
+     },
+     {
+      "id": "fztagjbl",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s03jmylj",
+      "ev": "[Button] Start your free trial",
+      "cat": "ctas",
+      "text": "Start your free trial"
+     },
+     {
+      "id": "fge14o3p",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s03jmylj",
+      "ev": "[Button] Contact sales",
+      "cat": "ctas",
+      "text": "Contact sales"
+     },
+     {
+      "id": "fhlgwofe",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s03jmylj",
+      "ev": "Facebook, Instagram, LinkedIn, Email newsletter",
+      "cat": "channels",
+      "text": "Facebook, Instagram, LinkedIn, Email newsletter"
+     },
+     {
+      "id": "f50232i7",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sizkkhjr",
+      "ev": "# فلو نست — مهام فريقك في مكان واحد",
+      "cat": "positioning",
+      "text": "فلو نست — مهام فريقك في مكان واحد"
+     },
+     {
+      "id": "fej9460w",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sizkkhjr",
+      "ev": "- لوحات مهام مشتركة للفريق",
+      "cat": "products",
+      "text": "لوحات مهام مشتركة للفريق"
+     },
+     {
+      "id": "f8wsh3he",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sizkkhjr",
+      "ev": "- توزيع المهام على أعضاء الفريق",
+      "cat": "products",
+      "text": "توزيع المهام على أعضاء الفريق"
+     },
+     {
+      "id": "f5k81535",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sizkkhjr",
+      "ev": "- لوحة تحكم تعمل من المتصفح",
+      "cat": "products",
+      "text": "لوحة تحكم تعمل من المتصفح"
+     },
+     {
+      "id": "fhlxhwvd",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sizkkhjr",
+      "ev": "تجربة مجانية لمدة 14 يوم",
+      "cat": "offers",
+      "text": "تجربة مجانية لمدة 14 يوم"
+     },
+     {
+      "id": "f2fb7j87",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sizkkhjr",
+      "ev": "[زر] ابدأ تجربتك المجانية",
+      "cat": "ctas",
+      "text": "ابدأ تجربتك المجانية"
+     },
+     {
+      "id": "fe7fcx0p",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "szbfwwgp",
+      "ev": "FlowNest gives teams shared task boards with assignments and reminders.",
+      "cat": "overview",
+      "text": "FlowNest gives teams shared task boards with assignments and reminders."
+     },
+     {
+      "id": "frm66wwp",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "szbfwwgp",
+      "ev": "Try FlowNest with a 7-day free trial.",
+      "cat": "offers",
+      "text": "Try FlowNest with a 7-day free trial."
+     },
+     {
+      "id": "faah5u9h",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "claim",
+      "needs": true,
+      "isNew": false,
+      "src": "szbfwwgp",
+      "ev": "- The #1 task management tool in Egypt",
+      "cat": "claims",
+      "text": "The #1 task management tool in Egypt"
+     },
+     {
+      "id": "f6vdebdx",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "claim",
+      "needs": true,
+      "isNew": false,
+      "src": "szbfwwgp",
+      "ev": "- Guaranteed to double your team's productivity",
+      "cat": "claims",
+      "text": "Guaranteed to double your team's productivity"
+     },
+     {
+      "id": "f1jdli5x",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "szbfwwgp",
+      "ev": "[Button] Request a demo",
+      "cat": "ctas",
+      "text": "Request a demo"
+     },
+     {
+      "id": "ffdvxkk2",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "syv0n0fe",
+      "ev": "- Clear, organised, encouraging",
+      "cat": "personality",
+      "text": "Clear, organised, encouraging"
+     },
+     {
+      "id": "fl94vvqz",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "syv0n0fe",
+      "ev": "- Plain, friendly and practical. Avoid jargon and exaggerated promises.",
+      "cat": "tone",
+      "text": "Plain, friendly and practical. Avoid jargon and exaggerated promises."
+     },
+     {
+      "id": "fsr3escn",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "syv0n0fe",
+      "ev": "- Clarity: everyone knows who is doing what",
+      "cat": "pillars",
+      "text": "Clarity: everyone knows who is doing what"
+     },
+     {
+      "id": "fam5g5ic",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "syv0n0fe",
+      "ev": "- Momentum: reminders keep work moving",
+      "cat": "pillars",
+      "text": "Momentum: reminders keep work moving"
+     },
+     {
+      "id": "f7eaeca6",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "syv0n0fe",
+      "ev": "- Simplicity: open the browser and start",
+      "cat": "pillars",
+      "text": "Simplicity: open the browser and start"
+     },
+     {
+      "id": "fnoxp2x4",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "syv0n0fe",
+      "ev": "Primary #1D4ED8, Secondary #4338CA, Ink #0F172A, Surface #FFFFFF, Accent #38BDF8",
+      "cat": "brandid",
+      "text": "Brand colours: #1D4ED8, #4338CA, #0F172A, #FFFFFF, #38BDF8",
+      "colors": [
+       "#1D4ED8",
+       "#4338CA",
+       "#0F172A",
+       "#FFFFFF",
+       "#38BDF8"
+      ]
+     },
+     {
+      "id": "fjnq0o6q",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "syv0n0fe",
+      "ev": "- Do not quote customer numbers, rankings or guaranteed results",
+      "cat": "restrictions",
+      "text": "Do not quote customer numbers, rankings or guaranteed results"
+     },
+     {
+      "id": "fraxwqa5",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "syv0n0fe",
+      "ev": "- Always state the trial length as 14 days",
+      "cat": "restrictions",
+      "text": "Always state the trial length as 14 days"
+     },
+     {
+      "id": "f6xvxj55",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sa4b5xvt",
+      "ev": "B2B SaaS subscription with a self-serve free trial.",
+      "cat": "model",
+      "text": "B2B SaaS subscription with a self-serve free trial."
+     },
+     {
+      "id": "fpycjcfn",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sa4b5xvt",
+      "ev": "- Trial sign-ups from the website",
+      "cat": "acquisition",
+      "text": "Trial sign-ups from the website"
+     },
+     {
+      "id": "fgck64ag",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sa4b5xvt",
+      "ev": "- Enquiries through the contact form",
+      "cat": "acquisition",
+      "text": "Enquiries through the contact form"
+     },
+     {
+      "id": "frqgfdwr",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sa4b5xvt",
+      "ev": "- Referrals from existing customers",
+      "cat": "acquisition",
+      "text": "Referrals from existing customers"
+     },
+     {
+      "id": "fzswz7yw",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sa4b5xvt",
+      "ev": "- \"Back to work\" September campaign on Facebook and Instagram",
+      "cat": "campaigns",
+      "text": "\"Back to work\" September campaign on Facebook and Instagram"
+     },
+     {
+      "id": "f8m6c2ud",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sa4b5xvt",
+      "ev": "- How-to tips content series",
+      "cat": "campaigns",
+      "text": "How-to tips content series"
+     },
+     {
+      "id": "fr92nhh8",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sa4b5xvt",
+      "ev": "- Built for Egyptian SMB teams, with onboarding focused on simplicity",
+      "cat": "diff",
+      "text": "Built for Egyptian SMB teams, with onboarding focused on simplicity"
+     },
+     {
+      "id": "f5in0br0",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sm28lyek",
+      "ev": "- Team workspace rollout for a Cairo creative agency | Agencies | Shared team task boards | 2025 | Whole account team moved from chat threads to one board",
+      "cat": "projects",
+      "text": "Team workspace rollout for a Cairo creative agency | Agencies | Shared team task boards | 2025 | Whole account team moved from chat threads to one board"
+     },
+     {
+      "id": "fbn1cym8",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sm28lyek",
+      "ev": "- Campaign production tracking for a digital marketing agency | Agencies | Task assignments | 2026 |",
+      "cat": "projects",
+      "text": "Campaign production tracking for a digital marketing agency | Agencies | Task assignments | 2026 |"
+     },
+     {
+      "id": "fevi490r",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sm28lyek",
+      "ev": "- Branch task coordination for a retail chain in Giza | Retail | Reminders | 2024 | Daily store checklists run from the dashboard",
+      "cat": "projects",
+      "text": "Branch task coordination for a retail chain in Giza | Retail | Reminders | 2024 | Daily store checklists run from the dashboard"
+     },
+     {
+      "id": "f8yz9khx",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sm28lyek",
+      "ev": "- Sprint board setup for a software studio in Alexandria | Software | Shared team task boards | 2025 |",
+      "cat": "projects",
+      "text": "Sprint board setup for a software studio in Alexandria | Software | Shared team task boards | 2025 |"
+     },
+     {
+      "id": "f5h3tw7t",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sm28lyek",
+      "ev": "- Delivery follow-up board for a logistics operator | Logistics | Task assignments | 2023 |",
+      "cat": "projects",
+      "text": "Delivery follow-up board for a logistics operator | Logistics | Task assignments | 2023 |"
+     },
+     {
+      "id": "fq515adu",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sm28lyek",
+      "ev": "- Marketing and creative agencies",
+      "cat": "industries",
+      "text": "Marketing and creative agencies"
+     },
+     {
+      "id": "fkqxsbha",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sm28lyek",
+      "ev": "- Retail",
+      "cat": "industries",
+      "text": "Retail"
+     },
+     {
+      "id": "f4kv5ez5",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sm28lyek",
+      "ev": "- Software and IT services",
+      "cat": "industries",
+      "text": "Software and IT services"
+     },
+     {
+      "id": "f9izv6fm",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "interp",
+      "needs": true,
+      "isNew": false,
+      "src": null,
+      "ev": "Place names found in the source text. No source states the served markets explicitly, so this is an interpretation.",
+      "cat": "markets",
+      "text": "Egypt, Cairo, مصر, Alexandria, Giza"
+     },
+     {
+      "id": "f1r58pl3",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "interp",
+      "needs": true,
+      "isNew": false,
+      "src": null,
+      "ev": "Sources include both Arabic and English pages.",
+      "cat": "channels",
+      "text": "Publishes in both Arabic and English"
+     },
+     {
+      "id": "fmeeaqic",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "hyp",
+      "needs": true,
+      "isNew": false,
+      "src": null,
+      "ev": "The business model mentions B2B and LinkedIn is listed as a channel. No performance data supports this yet.",
+      "cat": "channels",
+      "text": "LinkedIn may be a relevant channel for reaching business buyers — test before investing"
+     },
+     {
+      "id": "fv61gm45",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "conflict",
+      "needs": true,
+      "isNew": false,
+      "src": null,
+      "ev": "Different numbers appear next to the word “trial”. Approve the correct offer and reject the outdated one.",
+      "cat": "offers",
+      "text": "Sources disagree on the trial length: 14 days (Website — home page (EN)) vs 7 days (Company brochure 2024 (PDF text))"
+     },
+     {
+      "id": "f8l36omb",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": false,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "competitors",
+      "text": "Which alternatives do customers compare you with?"
+     }
+    ],
+    "kver": [],
+    "kdirty": false,
+    "data": {
+     "meta": [],
+     "ga4": [],
+     "gsc": [],
+     "leads": []
+    },
+    "imports": [],
+    "tasks": [],
+    "experiments": [],
+    "campaigns": [],
+    "activeCamp": null,
+    "activity": [],
+    "chat": [],
+    "threads": [],
+    "learn": [],
+    "weekly": [],
+    "defs": {
+     "lead": "A person who starts a free trial or sends the contact form",
+     "qualified": "A lead from a company with 5+ team members that activates a task board during the trial",
+     "customer": "An account that pays for a subscription after the trial"
+    },
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "logos": [],
+     "logo": null
+    },
+    "auto": {
+     "weekly": false,
+     "last": 0
+    },
+    "demo": "flownest"
+   }
+  }
+ },
+ {
+  "fn": "extract",
+  "in": [
+   {
+    "id": "c1",
+    "name": "FlowNest",
+    "industry": "B2B SaaS — team productivity",
+    "website": "https://flownest.example",
+    "objective": "Increase qualified free-trial sign-ups from Egyptian SMBs",
+    "socials": {
+     "facebook": "https://facebook.com/flownest.example",
+     "instagram": "https://instagram.com/flownest.example",
+     "linkedin": "https://linkedin.com/company/flownest-example"
+    },
+    "sources": [
+     {
+      "id": "s03jmylj",
+      "title": "Website — home page (EN)",
+      "kind": "website",
+      "text": "# FlowNest — Team tasks, finally in one place\n## About\nFlowNest is a browser-based productivity platform that helps small and medium-sized businesses in Egypt organise team work.\nFounded in Cairo in 2022.\n## Mission\nMake everyday team coordination simple for growing businesses.\n## Features\n- Shared team task boards\n- Task assignments\n- Reminders\n- Browser-based dashboard\n## Who it is for\n- Small and medium-sized businesses in Egypt\n- Operations and project leads who coordinate teams\n## Why FlowNest\n- One place for tasks, owners and deadlines\n- Works in the browser with nothing to install\n## Offer\n14-day free trial\n## Call to action\n[Button] Start your free trial\n[Button] Contact sales\n## Channels\nFacebook, Instagram, LinkedIn, Email newsletter",
+      "date": "2026-12-07",
+      "demo": true
+     },
+     {
+      "id": "sizkkhjr",
+      "title": "Website — الصفحة العربية",
+      "kind": "website",
+      "text": "# فلو نست — مهام فريقك في مكان واحد\n## المميزات\n- لوحات مهام مشتركة للفريق\n- توزيع المهام على أعضاء الفريق\n- تذكيرات بالمواعيد\n- لوحة تحكم تعمل من المتصفح\n## لمن\n- الشركات الصغيرة والمتوسطة في مصر\n## العرض\nتجربة مجانية لمدة 14 يوم\n## الدعوة لاتخاذ إجراء\n[زر] ابدأ تجربتك المجانية",
+      "date": "2026-12-07",
+      "demo": true
+     },
+     {
+      "id": "szbfwwgp",
+      "title": "Company brochure 2024 (PDF text)",
+      "kind": "document",
+      "text": "# FlowNest Company Brochure 2024\n## Overview\nFlowNest gives teams shared task boards with assignments and reminders.\n## Offer\nTry FlowNest with a 7-day free trial.\n## Claims\n- The #1 task management tool in Egypt\n- Guaranteed to double your team's productivity\n## Call to action\n[Button] Request a demo",
+      "date": "2026-12-07",
+      "demo": true
+     },
+     {
+      "id": "syv0n0fe",
+      "title": "Brand guidelines",
+      "kind": "brand",
+      "text": "# FlowNest Brand Guidelines\n## Brand personality\n- Clear, organised, encouraging\n## Tone of voice\n- Plain, friendly and practical. Avoid jargon and exaggerated promises.\n## Messaging pillars\n- Clarity: everyone knows who is doing what\n- Momentum: reminders keep work moving\n- Simplicity: open the browser and start\n## Colors\nPrimary #1D4ED8, Secondary #4338CA, Ink #0F172A, Surface #FFFFFF, Accent #38BDF8\n## Restrictions\n- Do not quote customer numbers, rankings or guaranteed results\n- Always state the trial length as 14 days",
+      "date": "2026-12-07",
+      "demo": true
+     },
+     {
+      "id": "sa4b5xvt",
+      "title": "Marketing plan 2026 (internal)",
+      "kind": "plan",
+      "text": "# FlowNest Marketing Plan 2026\n## Business model\nB2B SaaS subscription with a self-serve free trial.\n## Customer acquisition\n- Trial sign-ups from the website\n- Enquiries through the contact form\n- Referrals from existing customers\n## Past campaigns\n- \"Back to work\" September campaign on Facebook and Instagram\n- How-to tips content series\n## Differentiation\n- Built for Egyptian SMB teams, with onboarding focused on simplicity",
+      "date": "2026-12-07",
+      "demo": true
+     },
+     {
+      "id": "sm28lyek",
+      "title": "Company CV & project portfolio 2026",
+      "kind": "portfolio",
+      "text": "# FlowNest Company CV\n## Projects\n- Team workspace rollout for a Cairo creative agency | Agencies | Shared team task boards | 2025 | Whole account team moved from chat threads to one board\n- Campaign production tracking for a digital marketing agency | Agencies | Task assignments | 2026 | \n- Branch task coordination for a retail chain in Giza | Retail | Reminders | 2024 | Daily store checklists run from the dashboard\n- Sprint board setup for a software studio in Alexandria | Software | Shared team task boards | 2025 | \n- Delivery follow-up board for a logistics operator | Logistics | Task assignments | 2023 | \n## Industries\n- Marketing and creative agencies\n- Retail\n- Software and IT services",
+      "date": "2026-12-07",
+      "demo": true
+     }
+    ],
+    "media": [],
+    "findings": [],
+    "kver": [],
+    "kdirty": false,
+    "data": {
+     "meta": [],
+     "ga4": [],
+     "gsc": [],
+     "leads": []
+    },
+    "imports": [],
+    "tasks": [],
+    "experiments": [],
+    "campaigns": [],
+    "activeCamp": null,
+    "activity": [],
+    "chat": [],
+    "threads": [],
+    "learn": [],
+    "weekly": [],
+    "defs": {
+     "lead": "A person who starts a free trial or sends the contact form",
+     "qualified": "A lead from a company with 5+ team members that activates a task board during the trial",
+     "customer": "An account that pays for a subscription after the trial"
+    },
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "logos": [],
+     "logo": null
+    },
+    "auto": {
+     "weekly": false,
+     "last": 0
+    },
+    "demo": "flownest"
+   },
+   2
+  ],
+  "out": {
+   "ret": 1,
+   "after": {
+    "id": "c1",
+    "name": "FlowNest",
+    "industry": "B2B SaaS — team productivity",
+    "website": "https://flownest.example",
+    "objective": "Increase qualified free-trial sign-ups from Egyptian SMBs",
+    "socials": {
+     "facebook": "https://facebook.com/flownest.example",
+     "instagram": "https://instagram.com/flownest.example",
+     "linkedin": "https://linkedin.com/company/flownest-example"
+    },
+    "sources": [
+     {
+      "id": "s03jmylj",
+      "title": "Website — home page (EN)",
+      "kind": "website",
+      "text": "# FlowNest — Team tasks, finally in one place\n## About\nFlowNest is a browser-based productivity platform that helps small and medium-sized businesses in Egypt organise team work.\nFounded in Cairo in 2022.\n## Mission\nMake everyday team coordination simple for growing businesses.\n## Features\n- Shared team task boards\n- Task assignments\n- Reminders\n- Browser-based dashboard\n## Who it is for\n- Small and medium-sized businesses in Egypt\n- Operations and project leads who coordinate teams\n## Why FlowNest\n- One place for tasks, owners and deadlines\n- Works in the browser with nothing to install\n## Offer\n14-day free trial\n## Call to action\n[Button] Start your free trial\n[Button] Contact sales\n## Channels\nFacebook, Instagram, LinkedIn, Email newsletter",
+      "date": "2026-12-07",
+      "demo": true
+     },
+     {
+      "id": "sizkkhjr",
+      "title": "Website — الصفحة العربية",
+      "kind": "website",
+      "text": "# فلو نست — مهام فريقك في مكان واحد\n## المميزات\n- لوحات مهام مشتركة للفريق\n- توزيع المهام على أعضاء الفريق\n- تذكيرات بالمواعيد\n- لوحة تحكم تعمل من المتصفح\n## لمن\n- الشركات الصغيرة والمتوسطة في مصر\n## العرض\nتجربة مجانية لمدة 14 يوم\n## الدعوة لاتخاذ إجراء\n[زر] ابدأ تجربتك المجانية",
+      "date": "2026-12-07",
+      "demo": true
+     },
+     {
+      "id": "szbfwwgp",
+      "title": "Company brochure 2024 (PDF text)",
+      "kind": "document",
+      "text": "# FlowNest Company Brochure 2024\n## Overview\nFlowNest gives teams shared task boards with assignments and reminders.\n## Offer\nTry FlowNest with a 7-day free trial.\n## Claims\n- The #1 task management tool in Egypt\n- Guaranteed to double your team's productivity\n## Call to action\n[Button] Request a demo",
+      "date": "2026-12-07",
+      "demo": true
+     },
+     {
+      "id": "syv0n0fe",
+      "title": "Brand guidelines",
+      "kind": "brand",
+      "text": "# FlowNest Brand Guidelines\n## Brand personality\n- Clear, organised, encouraging\n## Tone of voice\n- Plain, friendly and practical. Avoid jargon and exaggerated promises.\n## Messaging pillars\n- Clarity: everyone knows who is doing what\n- Momentum: reminders keep work moving\n- Simplicity: open the browser and start\n## Colors\nPrimary #1D4ED8, Secondary #4338CA, Ink #0F172A, Surface #FFFFFF, Accent #38BDF8\n## Restrictions\n- Do not quote customer numbers, rankings or guaranteed results\n- Always state the trial length as 14 days",
+      "date": "2026-12-07",
+      "demo": true
+     },
+     {
+      "id": "sa4b5xvt",
+      "title": "Marketing plan 2026 (internal)",
+      "kind": "plan",
+      "text": "# FlowNest Marketing Plan 2026\n## Business model\nB2B SaaS subscription with a self-serve free trial.\n## Customer acquisition\n- Trial sign-ups from the website\n- Enquiries through the contact form\n- Referrals from existing customers\n## Past campaigns\n- \"Back to work\" September campaign on Facebook and Instagram\n- How-to tips content series\n## Differentiation\n- Built for Egyptian SMB teams, with onboarding focused on simplicity",
+      "date": "2026-12-07",
+      "demo": true
+     },
+     {
+      "id": "sm28lyek",
+      "title": "Company CV & project portfolio 2026",
+      "kind": "portfolio",
+      "text": "# FlowNest Company CV\n## Projects\n- Team workspace rollout for a Cairo creative agency | Agencies | Shared team task boards | 2025 | Whole account team moved from chat threads to one board\n- Campaign production tracking for a digital marketing agency | Agencies | Task assignments | 2026 | \n- Branch task coordination for a retail chain in Giza | Retail | Reminders | 2024 | Daily store checklists run from the dashboard\n- Sprint board setup for a software studio in Alexandria | Software | Shared team task boards | 2025 | \n- Delivery follow-up board for a logistics operator | Logistics | Task assignments | 2023 | \n## Industries\n- Marketing and creative agencies\n- Retail\n- Software and IT services",
+      "date": "2026-12-07",
+      "demo": true
+     }
+    ],
+    "media": [],
+    "findings": [
+     {
+      "id": "fmkorf98",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s03jmylj",
+      "ev": "# FlowNest — Team tasks, finally in one place",
+      "cat": "positioning",
+      "text": "FlowNest — Team tasks, finally in one place"
+     },
+     {
+      "id": "f03jmylj",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s03jmylj",
+      "ev": "FlowNest is a browser-based productivity platform that helps small and medium-sized businesses in Egypt organise team work.",
+      "cat": "overview",
+      "text": "FlowNest is a browser-based productivity platform that helps small and medium-sized businesses in Egypt organise team work."
+     },
+     {
+      "id": "fizkkhjr",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s03jmylj",
+      "ev": "Founded in Cairo in 2022.",
+      "cat": "overview",
+      "text": "Founded in Cairo in 2022."
+     },
+     {
+      "id": "fzbfwwgp",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s03jmylj",
+      "ev": "Make everyday team coordination simple for growing businesses.",
+      "cat": "overview",
+      "text": "Make everyday team coordination simple for growing businesses."
+     },
+     {
+      "id": "fyv0n0fe",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s03jmylj",
+      "ev": "- Shared team task boards",
+      "cat": "products",
+      "text": "Shared team task boards"
+     },
+     {
+      "id": "fa4b5xvt",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s03jmylj",
+      "ev": "- Small and medium-sized businesses in Egypt",
+      "cat": "audiences",
+      "text": "Small and medium-sized businesses in Egypt"
+     },
+     {
+      "id": "fm28lyek",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s03jmylj",
+      "ev": "- Operations and project leads who coordinate teams",
+      "cat": "audiences",
+      "text": "Operations and project leads who coordinate teams"
+     },
+     {
+      "id": "fpy2zpmf",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s03jmylj",
+      "ev": "- One place for tasks, owners and deadlines",
+      "cat": "value",
+      "text": "One place for tasks, owners and deadlines"
+     },
+     {
+      "id": "ffbtzdg1",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s03jmylj",
+      "ev": "- Works in the browser with nothing to install",
+      "cat": "value",
+      "text": "Works in the browser with nothing to install"
+     },
+     {
+      "id": "fztagjbl",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s03jmylj",
+      "ev": "[Button] Start your free trial",
+      "cat": "ctas",
+      "text": "Start your free trial"
+     },
+     {
+      "id": "fge14o3p",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s03jmylj",
+      "ev": "[Button] Contact sales",
+      "cat": "ctas",
+      "text": "Contact sales"
+     },
+     {
+      "id": "fhlgwofe",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s03jmylj",
+      "ev": "Facebook, Instagram, LinkedIn, Email newsletter",
+      "cat": "channels",
+      "text": "Facebook, Instagram, LinkedIn, Email newsletter"
+     },
+     {
+      "id": "f50232i7",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sizkkhjr",
+      "ev": "# فلو نست — مهام فريقك في مكان واحد",
+      "cat": "positioning",
+      "text": "فلو نست — مهام فريقك في مكان واحد"
+     },
+     {
+      "id": "fej9460w",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sizkkhjr",
+      "ev": "- لوحات مهام مشتركة للفريق",
+      "cat": "products",
+      "text": "لوحات مهام مشتركة للفريق"
+     },
+     {
+      "id": "f8wsh3he",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sizkkhjr",
+      "ev": "- توزيع المهام على أعضاء الفريق",
+      "cat": "products",
+      "text": "توزيع المهام على أعضاء الفريق"
+     },
+     {
+      "id": "f5k81535",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sizkkhjr",
+      "ev": "- لوحة تحكم تعمل من المتصفح",
+      "cat": "products",
+      "text": "لوحة تحكم تعمل من المتصفح"
+     },
+     {
+      "id": "fhlxhwvd",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sizkkhjr",
+      "ev": "تجربة مجانية لمدة 14 يوم",
+      "cat": "offers",
+      "text": "تجربة مجانية لمدة 14 يوم"
+     },
+     {
+      "id": "f2fb7j87",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sizkkhjr",
+      "ev": "[زر] ابدأ تجربتك المجانية",
+      "cat": "ctas",
+      "text": "ابدأ تجربتك المجانية"
+     },
+     {
+      "id": "fe7fcx0p",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "szbfwwgp",
+      "ev": "FlowNest gives teams shared task boards with assignments and reminders.",
+      "cat": "overview",
+      "text": "FlowNest gives teams shared task boards with assignments and reminders."
+     },
+     {
+      "id": "frm66wwp",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "szbfwwgp",
+      "ev": "Try FlowNest with a 7-day free trial.",
+      "cat": "offers",
+      "text": "Try FlowNest with a 7-day free trial."
+     },
+     {
+      "id": "faah5u9h",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "claim",
+      "needs": true,
+      "isNew": false,
+      "src": "szbfwwgp",
+      "ev": "- The #1 task management tool in Egypt",
+      "cat": "claims",
+      "text": "The #1 task management tool in Egypt"
+     },
+     {
+      "id": "f6vdebdx",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "claim",
+      "needs": true,
+      "isNew": false,
+      "src": "szbfwwgp",
+      "ev": "- Guaranteed to double your team's productivity",
+      "cat": "claims",
+      "text": "Guaranteed to double your team's productivity"
+     },
+     {
+      "id": "f1jdli5x",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "szbfwwgp",
+      "ev": "[Button] Request a demo",
+      "cat": "ctas",
+      "text": "Request a demo"
+     },
+     {
+      "id": "ffdvxkk2",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "syv0n0fe",
+      "ev": "- Clear, organised, encouraging",
+      "cat": "personality",
+      "text": "Clear, organised, encouraging"
+     },
+     {
+      "id": "fl94vvqz",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "syv0n0fe",
+      "ev": "- Plain, friendly and practical. Avoid jargon and exaggerated promises.",
+      "cat": "tone",
+      "text": "Plain, friendly and practical. Avoid jargon and exaggerated promises."
+     },
+     {
+      "id": "fsr3escn",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "syv0n0fe",
+      "ev": "- Clarity: everyone knows who is doing what",
+      "cat": "pillars",
+      "text": "Clarity: everyone knows who is doing what"
+     },
+     {
+      "id": "fam5g5ic",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "syv0n0fe",
+      "ev": "- Momentum: reminders keep work moving",
+      "cat": "pillars",
+      "text": "Momentum: reminders keep work moving"
+     },
+     {
+      "id": "f7eaeca6",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "syv0n0fe",
+      "ev": "- Simplicity: open the browser and start",
+      "cat": "pillars",
+      "text": "Simplicity: open the browser and start"
+     },
+     {
+      "id": "fnoxp2x4",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "syv0n0fe",
+      "ev": "Primary #1D4ED8, Secondary #4338CA, Ink #0F172A, Surface #FFFFFF, Accent #38BDF8",
+      "cat": "brandid",
+      "text": "Brand colours: #1D4ED8, #4338CA, #0F172A, #FFFFFF, #38BDF8",
+      "colors": [
+       "#1D4ED8",
+       "#4338CA",
+       "#0F172A",
+       "#FFFFFF",
+       "#38BDF8"
+      ]
+     },
+     {
+      "id": "fjnq0o6q",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "syv0n0fe",
+      "ev": "- Do not quote customer numbers, rankings or guaranteed results",
+      "cat": "restrictions",
+      "text": "Do not quote customer numbers, rankings or guaranteed results"
+     },
+     {
+      "id": "fraxwqa5",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "syv0n0fe",
+      "ev": "- Always state the trial length as 14 days",
+      "cat": "restrictions",
+      "text": "Always state the trial length as 14 days"
+     },
+     {
+      "id": "f6xvxj55",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sa4b5xvt",
+      "ev": "B2B SaaS subscription with a self-serve free trial.",
+      "cat": "model",
+      "text": "B2B SaaS subscription with a self-serve free trial."
+     },
+     {
+      "id": "fpycjcfn",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sa4b5xvt",
+      "ev": "- Trial sign-ups from the website",
+      "cat": "acquisition",
+      "text": "Trial sign-ups from the website"
+     },
+     {
+      "id": "fgck64ag",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sa4b5xvt",
+      "ev": "- Enquiries through the contact form",
+      "cat": "acquisition",
+      "text": "Enquiries through the contact form"
+     },
+     {
+      "id": "frqgfdwr",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sa4b5xvt",
+      "ev": "- Referrals from existing customers",
+      "cat": "acquisition",
+      "text": "Referrals from existing customers"
+     },
+     {
+      "id": "fzswz7yw",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sa4b5xvt",
+      "ev": "- \"Back to work\" September campaign on Facebook and Instagram",
+      "cat": "campaigns",
+      "text": "\"Back to work\" September campaign on Facebook and Instagram"
+     },
+     {
+      "id": "f8m6c2ud",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sa4b5xvt",
+      "ev": "- How-to tips content series",
+      "cat": "campaigns",
+      "text": "How-to tips content series"
+     },
+     {
+      "id": "fr92nhh8",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sa4b5xvt",
+      "ev": "- Built for Egyptian SMB teams, with onboarding focused on simplicity",
+      "cat": "diff",
+      "text": "Built for Egyptian SMB teams, with onboarding focused on simplicity"
+     },
+     {
+      "id": "f5in0br0",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sm28lyek",
+      "ev": "- Team workspace rollout for a Cairo creative agency | Agencies | Shared team task boards | 2025 | Whole account team moved from chat threads to one board",
+      "cat": "projects",
+      "text": "Team workspace rollout for a Cairo creative agency | Agencies | Shared team task boards | 2025 | Whole account team moved from chat threads to one board"
+     },
+     {
+      "id": "fbn1cym8",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sm28lyek",
+      "ev": "- Campaign production tracking for a digital marketing agency | Agencies | Task assignments | 2026 |",
+      "cat": "projects",
+      "text": "Campaign production tracking for a digital marketing agency | Agencies | Task assignments | 2026 |"
+     },
+     {
+      "id": "fevi490r",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sm28lyek",
+      "ev": "- Branch task coordination for a retail chain in Giza | Retail | Reminders | 2024 | Daily store checklists run from the dashboard",
+      "cat": "projects",
+      "text": "Branch task coordination for a retail chain in Giza | Retail | Reminders | 2024 | Daily store checklists run from the dashboard"
+     },
+     {
+      "id": "f8yz9khx",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sm28lyek",
+      "ev": "- Sprint board setup for a software studio in Alexandria | Software | Shared team task boards | 2025 |",
+      "cat": "projects",
+      "text": "Sprint board setup for a software studio in Alexandria | Software | Shared team task boards | 2025 |"
+     },
+     {
+      "id": "f5h3tw7t",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sm28lyek",
+      "ev": "- Delivery follow-up board for a logistics operator | Logistics | Task assignments | 2023 |",
+      "cat": "projects",
+      "text": "Delivery follow-up board for a logistics operator | Logistics | Task assignments | 2023 |"
+     },
+     {
+      "id": "fq515adu",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sm28lyek",
+      "ev": "- Marketing and creative agencies",
+      "cat": "industries",
+      "text": "Marketing and creative agencies"
+     },
+     {
+      "id": "fkqxsbha",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sm28lyek",
+      "ev": "- Retail",
+      "cat": "industries",
+      "text": "Retail"
+     },
+     {
+      "id": "f4kv5ez5",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "sm28lyek",
+      "ev": "- Software and IT services",
+      "cat": "industries",
+      "text": "Software and IT services"
+     },
+     {
+      "id": "f9izv6fm",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "interp",
+      "needs": true,
+      "isNew": false,
+      "src": null,
+      "ev": "Place names found in the source text. No source states the served markets explicitly, so this is an interpretation.",
+      "cat": "markets",
+      "text": "Egypt, Cairo, مصر, Alexandria, Giza"
+     },
+     {
+      "id": "f1r58pl3",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "interp",
+      "needs": true,
+      "isNew": false,
+      "src": null,
+      "ev": "Sources include both Arabic and English pages.",
+      "cat": "channels",
+      "text": "Publishes in both Arabic and English"
+     },
+     {
+      "id": "fmeeaqic",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "hyp",
+      "needs": true,
+      "isNew": false,
+      "src": null,
+      "ev": "The business model mentions B2B and LinkedIn is listed as a channel. No performance data supports this yet.",
+      "cat": "channels",
+      "text": "LinkedIn may be a relevant channel for reaching business buyers — test before investing"
+     },
+     {
+      "id": "fv61gm45",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "conflict",
+      "needs": true,
+      "isNew": false,
+      "src": null,
+      "ev": "Different numbers appear next to the word “trial”. Approve the correct offer and reject the outdated one.",
+      "cat": "offers",
+      "text": "Sources disagree on the trial length: 14 days (Website — home page (EN)) vs 7 days (Company brochure 2024 (PDF text))"
+     },
+     {
+      "id": "fzm8e9bb",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": false,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "competitors",
+      "text": "Which alternatives do customers compare you with?"
+     }
+    ],
+    "kver": [],
+    "kdirty": false,
+    "data": {
+     "meta": [],
+     "ga4": [],
+     "gsc": [],
+     "leads": []
+    },
+    "imports": [],
+    "tasks": [],
+    "experiments": [],
+    "campaigns": [],
+    "activeCamp": null,
+    "activity": [],
+    "chat": [],
+    "threads": [],
+    "learn": [],
+    "weekly": [],
+    "defs": {
+     "lead": "A person who starts a free trial or sends the contact form",
+     "qualified": "A lead from a company with 5+ team members that activates a task board during the trial",
+     "customer": "An account that pays for a subscription after the trial"
+    },
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "logos": [],
+     "logo": null
+    },
+    "auto": {
+     "weekly": false,
+     "last": 0
+    },
+    "demo": "flownest"
+   }
+  }
+ },
+ {
+  "fn": "extract",
+  "in": [
+   {
+    "id": "c1",
+    "name": "Test",
+    "industry": "",
+    "website": "",
+    "objective": "",
+    "socials": {
+     "facebook": "",
+     "instagram": "",
+     "linkedin": ""
+    },
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "website",
+      "title": "Home — https://nile.example",
+      "text": "# Nile Clinics — family care in Cairo\n## About us\nNile Clinics runs three family clinics in Cairo and Giza.\nHome\nLearn more\n## Our services\n- Dental care for children and adults\n- Skin care\n- 24/7 $99 +20 100 200 300\n[Button] Book a visit\n[Button] Book a visit\n[Button] Call us\n## Brand colours\nPrimary #1F4FD6 and accent #E8833A on white\n## Pricing\nStart a 14-day free trial today, no card needed\nWe are the best clinic in Egypt with 10,000+ customers",
+      "date": "2026-12-01",
+      "url": "https://nile.example"
+     }
+    ],
+    "media": [],
+    "findings": [],
+    "kver": [],
+    "kdirty": false,
+    "data": {
+     "meta": [],
+     "ga4": [],
+     "gsc": [],
+     "leads": []
+    },
+    "imports": [],
+    "tasks": [],
+    "experiments": [],
+    "campaigns": [],
+    "activeCamp": null,
+    "activity": [],
+    "chat": [],
+    "threads": [],
+    "learn": [],
+    "weekly": [],
+    "defs": {
+     "lead": "",
+     "qualified": "",
+     "customer": ""
+    },
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "logos": [],
+     "logo": null
+    },
+    "auto": {
+     "weekly": false,
+     "last": 0
+    },
+    "demo": null
+   },
+   1
+  ],
+  "out": {
+   "ret": 14,
+   "after": {
+    "id": "c1",
+    "name": "Test",
+    "industry": "",
+    "website": "",
+    "objective": "",
+    "socials": {
+     "facebook": "",
+     "instagram": "",
+     "linkedin": ""
+    },
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "website",
+      "title": "Home — https://nile.example",
+      "text": "# Nile Clinics — family care in Cairo\n## About us\nNile Clinics runs three family clinics in Cairo and Giza.\nHome\nLearn more\n## Our services\n- Dental care for children and adults\n- Skin care\n- 24/7 $99 +20 100 200 300\n[Button] Book a visit\n[Button] Book a visit\n[Button] Call us\n## Brand colours\nPrimary #1F4FD6 and accent #E8833A on white\n## Pricing\nStart a 14-day free trial today, no card needed\nWe are the best clinic in Egypt with 10,000+ customers",
+      "date": "2026-12-01",
+      "url": "https://nile.example"
+     }
+    ],
+    "media": [],
+    "findings": [
+     {
+      "id": "fmkorf98",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s1",
+      "ev": "# Nile Clinics — family care in Cairo",
+      "cat": "positioning",
+      "text": "Nile Clinics — family care in Cairo"
+     },
+     {
+      "id": "f03jmylj",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s1",
+      "ev": "Nile Clinics runs three family clinics in Cairo and Giza.",
+      "cat": "overview",
+      "text": "Nile Clinics runs three family clinics in Cairo and Giza."
+     },
+     {
+      "id": "fizkkhjr",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s1",
+      "ev": "- Dental care for children and adults",
+      "cat": "products",
+      "text": "Dental care for children and adults"
+     },
+     {
+      "id": "fzbfwwgp",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s1",
+      "ev": "[Button] Book a visit",
+      "cat": "ctas",
+      "text": "Book a visit"
+     },
+     {
+      "id": "fyv0n0fe",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s1",
+      "ev": "[Button] Call us",
+      "cat": "ctas",
+      "text": "Call us"
+     },
+     {
+      "id": "fa4b5xvt",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s1",
+      "ev": "Primary #1F4FD6 and accent #E8833A on white",
+      "cat": "brandid",
+      "text": "Brand colours: #1F4FD6, #E8833A",
+      "colors": [
+       "#1F4FD6",
+       "#E8833A"
+      ]
+     },
+     {
+      "id": "fm28lyek",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s1",
+      "ev": "Start a 14-day free trial today, no card needed",
+      "cat": "offers",
+      "text": "Start a 14-day free trial today, no card needed"
+     },
+     {
+      "id": "fpy2zpmf",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "claim",
+      "needs": true,
+      "isNew": false,
+      "src": "s1",
+      "ev": "We are the best clinic in Egypt with 10,000+ customers",
+      "cat": "claims",
+      "text": "We are the best clinic in Egypt with 10,000+ customers"
+     },
+     {
+      "id": "ffbtzdg1",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "interp",
+      "needs": true,
+      "isNew": false,
+      "src": null,
+      "ev": "Place names found in the source text. No source states the served markets explicitly, so this is an interpretation.",
+      "cat": "markets",
+      "text": "Egypt, Cairo, Giza"
+     },
+     {
+      "id": "fztagjbl",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": false,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "audiences",
+      "text": "Who are your best customers?"
+     },
+     {
+      "id": "fge14o3p",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": false,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "diff",
+      "text": "Why do customers choose you over alternatives?"
+     },
+     {
+      "id": "fhlgwofe",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": false,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "tone",
+      "text": "How should the brand sound?"
+     },
+     {
+      "id": "f50232i7",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": false,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "acquisition",
+      "text": "How do customers currently find and contact you?"
+     },
+     {
+      "id": "fej9460w",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": false,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "competitors",
+      "text": "Which alternatives do customers compare you with?"
+     }
+    ],
+    "kver": [],
+    "kdirty": false,
+    "data": {
+     "meta": [],
+     "ga4": [],
+     "gsc": [],
+     "leads": []
+    },
+    "imports": [],
+    "tasks": [],
+    "experiments": [],
+    "campaigns": [],
+    "activeCamp": null,
+    "activity": [],
+    "chat": [],
+    "threads": [],
+    "learn": [],
+    "weekly": [],
+    "defs": {
+     "lead": "",
+     "qualified": "",
+     "customer": ""
+    },
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "logos": [],
+     "logo": null
+    },
+    "auto": {
+     "weekly": false,
+     "last": 0
+    },
+    "demo": null
+   }
+  }
+ },
+ {
+  "fn": "extract",
+  "in": [
+   {
+    "id": "c1",
+    "name": "Test",
+    "industry": "",
+    "website": "",
+    "objective": "",
+    "socials": {
+     "facebook": "",
+     "instagram": "",
+     "linkedin": ""
+    },
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "document",
+      "title": "ملف الشركة",
+      "text": "# عيادات النيل\n## من نحن\nنقدم رعاية طبية للعائلات في القاهرة منذ 2009\n## الجمهور\nالعائلات الشابة في القاهرة والإسكندرية\n## الأسعار\nتجربة مجانية لمدة 7 أيام\n## قيود\nلا نعد بنتائج مضمونة",
+      "date": "2026-12-01"
+     }
+    ],
+    "media": [],
+    "findings": [],
+    "kver": [],
+    "kdirty": false,
+    "data": {
+     "meta": [],
+     "ga4": [],
+     "gsc": [],
+     "leads": []
+    },
+    "imports": [],
+    "tasks": [],
+    "experiments": [],
+    "campaigns": [],
+    "activeCamp": null,
+    "activity": [],
+    "chat": [],
+    "threads": [],
+    "learn": [],
+    "weekly": [],
+    "defs": {
+     "lead": "",
+     "qualified": "",
+     "customer": ""
+    },
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "logos": [],
+     "logo": null
+    },
+    "auto": {
+     "weekly": false,
+     "last": 0
+    },
+    "demo": null
+   },
+   1
+  ],
+  "out": {
+   "ret": 11,
+   "after": {
+    "id": "c1",
+    "name": "Test",
+    "industry": "",
+    "website": "",
+    "objective": "",
+    "socials": {
+     "facebook": "",
+     "instagram": "",
+     "linkedin": ""
+    },
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "document",
+      "title": "ملف الشركة",
+      "text": "# عيادات النيل\n## من نحن\nنقدم رعاية طبية للعائلات في القاهرة منذ 2009\n## الجمهور\nالعائلات الشابة في القاهرة والإسكندرية\n## الأسعار\nتجربة مجانية لمدة 7 أيام\n## قيود\nلا نعد بنتائج مضمونة",
+      "date": "2026-12-01"
+     }
+    ],
+    "media": [],
+    "findings": [
+     {
+      "id": "fmkorf98",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s1",
+      "ev": "نقدم رعاية طبية للعائلات في القاهرة منذ 2009",
+      "cat": "overview",
+      "text": "نقدم رعاية طبية للعائلات في القاهرة منذ 2009"
+     },
+     {
+      "id": "f03jmylj",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s1",
+      "ev": "العائلات الشابة في القاهرة والإسكندرية",
+      "cat": "audiences",
+      "text": "العائلات الشابة في القاهرة والإسكندرية"
+     },
+     {
+      "id": "fizkkhjr",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s1",
+      "ev": "تجربة مجانية لمدة 7 أيام",
+      "cat": "offers",
+      "text": "تجربة مجانية لمدة 7 أيام"
+     },
+     {
+      "id": "fzbfwwgp",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s1",
+      "ev": "لا نعد بنتائج مضمونة",
+      "cat": "restrictions",
+      "text": "لا نعد بنتائج مضمونة"
+     },
+     {
+      "id": "fyv0n0fe",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "interp",
+      "needs": true,
+      "isNew": false,
+      "src": null,
+      "ev": "Place names found in the source text. No source states the served markets explicitly, so this is an interpretation.",
+      "cat": "markets",
+      "text": "القاهرة, الإسكندرية"
+     },
+     {
+      "id": "fa4b5xvt",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": false,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "products",
+      "text": "Which products or services do you sell?"
+     },
+     {
+      "id": "fm28lyek",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": false,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "diff",
+      "text": "Why do customers choose you over alternatives?"
+     },
+     {
+      "id": "fpy2zpmf",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": false,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "tone",
+      "text": "How should the brand sound?"
+     },
+     {
+      "id": "ffbtzdg1",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": false,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "ctas",
+      "text": "What is the one action you most want visitors to take?"
+     },
+     {
+      "id": "fztagjbl",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": false,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "acquisition",
+      "text": "How do customers currently find and contact you?"
+     },
+     {
+      "id": "fge14o3p",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": false,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "competitors",
+      "text": "Which alternatives do customers compare you with?"
+     }
+    ],
+    "kver": [],
+    "kdirty": false,
+    "data": {
+     "meta": [],
+     "ga4": [],
+     "gsc": [],
+     "leads": []
+    },
+    "imports": [],
+    "tasks": [],
+    "experiments": [],
+    "campaigns": [],
+    "activeCamp": null,
+    "activity": [],
+    "chat": [],
+    "threads": [],
+    "learn": [],
+    "weekly": [],
+    "defs": {
+     "lead": "",
+     "qualified": "",
+     "customer": ""
+    },
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "logos": [],
+     "logo": null
+    },
+    "auto": {
+     "weekly": false,
+     "last": 0
+    },
+    "demo": null
+   }
+  }
+ },
+ {
+  "fn": "extract",
+  "in": [
+   {
+    "id": "c1",
+    "name": "Test",
+    "industry": "",
+    "website": "",
+    "objective": "",
+    "socials": {
+     "facebook": "",
+     "instagram": "",
+     "linkedin": ""
+    },
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "document",
+      "title": "Sales deck",
+      "text": "## Offers\nTry it free for 14-day trial\n## Business model\nB2B subscription for clinics\n## Channels\nLinkedIn and WhatsApp",
+      "date": "2026-12-01"
+     },
+     {
+      "id": "s2",
+      "kind": "website",
+      "title": "Pricing — https://x.example",
+      "text": "## Pricing\nEvery plan includes a 30-day trial for new teams",
+      "date": "2026-12-01"
+     }
+    ],
+    "media": [],
+    "findings": [],
+    "kver": [],
+    "kdirty": false,
+    "data": {
+     "meta": [],
+     "ga4": [],
+     "gsc": [],
+     "leads": []
+    },
+    "imports": [],
+    "tasks": [],
+    "experiments": [],
+    "campaigns": [],
+    "activeCamp": null,
+    "activity": [],
+    "chat": [],
+    "threads": [],
+    "learn": [],
+    "weekly": [],
+    "defs": {
+     "lead": "",
+     "qualified": "",
+     "customer": ""
+    },
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "logos": [],
+     "logo": null
+    },
+    "auto": {
+     "weekly": false,
+     "last": 0
+    },
+    "demo": null
+   },
+   1
+  ],
+  "out": {
+   "ret": 15,
+   "after": {
+    "id": "c1",
+    "name": "Test",
+    "industry": "",
+    "website": "",
+    "objective": "",
+    "socials": {
+     "facebook": "",
+     "instagram": "",
+     "linkedin": ""
+    },
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "document",
+      "title": "Sales deck",
+      "text": "## Offers\nTry it free for 14-day trial\n## Business model\nB2B subscription for clinics\n## Channels\nLinkedIn and WhatsApp",
+      "date": "2026-12-01"
+     },
+     {
+      "id": "s2",
+      "kind": "website",
+      "title": "Pricing — https://x.example",
+      "text": "## Pricing\nEvery plan includes a 30-day trial for new teams",
+      "date": "2026-12-01"
+     }
+    ],
+    "media": [],
+    "findings": [
+     {
+      "id": "fmkorf98",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s1",
+      "ev": "Try it free for 14-day trial",
+      "cat": "offers",
+      "text": "Try it free for 14-day trial"
+     },
+     {
+      "id": "f03jmylj",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s1",
+      "ev": "B2B subscription for clinics",
+      "cat": "model",
+      "text": "B2B subscription for clinics"
+     },
+     {
+      "id": "fizkkhjr",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s1",
+      "ev": "LinkedIn and WhatsApp",
+      "cat": "channels",
+      "text": "LinkedIn and WhatsApp"
+     },
+     {
+      "id": "fzbfwwgp",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": false,
+      "src": "s2",
+      "ev": "Every plan includes a 30-day trial for new teams",
+      "cat": "offers",
+      "text": "Every plan includes a 30-day trial for new teams"
+     },
+     {
+      "id": "fyv0n0fe",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "hyp",
+      "needs": true,
+      "isNew": false,
+      "src": null,
+      "ev": "The business model mentions B2B and LinkedIn is listed as a channel. No performance data supports this yet.",
+      "cat": "channels",
+      "text": "LinkedIn may be a relevant channel for reaching business buyers — test before investing"
+     },
+     {
+      "id": "fa4b5xvt",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "hyp",
+      "needs": true,
+      "isNew": false,
+      "src": null,
+      "ev": "WhatsApp appears in channels or acquisition notes. No tracking data confirms the volume.",
+      "cat": "acquisition",
+      "text": "WhatsApp and DM conversations may be the main enquiry path — confirm and track them as leads"
+     },
+     {
+      "id": "fm28lyek",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "conflict",
+      "needs": true,
+      "isNew": false,
+      "src": null,
+      "ev": "Different numbers appear next to the word “trial”. Approve the correct offer and reject the outdated one.",
+      "cat": "offers",
+      "text": "Sources disagree on the trial length: 14 days (Sales deck) vs 30 days (Pricing — https://x.example)"
+     },
+     {
+      "id": "fpy2zpmf",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": false,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "overview",
+      "text": "What does the company do, in one or two sentences?"
+     },
+     {
+      "id": "ffbtzdg1",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": false,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "products",
+      "text": "Which products or services do you sell?"
+     },
+     {
+      "id": "fztagjbl",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": false,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "audiences",
+      "text": "Who are your best customers?"
+     },
+     {
+      "id": "fge14o3p",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": false,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "markets",
+      "text": "Which cities or countries do you serve?"
+     },
+     {
+      "id": "fhlgwofe",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": false,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "diff",
+      "text": "Why do customers choose you over alternatives?"
+     },
+     {
+      "id": "f50232i7",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": false,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "tone",
+      "text": "How should the brand sound?"
+     },
+     {
+      "id": "fej9460w",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": false,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "ctas",
+      "text": "What is the one action you most want visitors to take?"
+     },
+     {
+      "id": "f8wsh3he",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": false,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "competitors",
+      "text": "Which alternatives do customers compare you with?"
+     }
+    ],
+    "kver": [],
+    "kdirty": false,
+    "data": {
+     "meta": [],
+     "ga4": [],
+     "gsc": [],
+     "leads": []
+    },
+    "imports": [],
+    "tasks": [],
+    "experiments": [],
+    "campaigns": [],
+    "activeCamp": null,
+    "activity": [],
+    "chat": [],
+    "threads": [],
+    "learn": [],
+    "weekly": [],
+    "defs": {
+     "lead": "",
+     "qualified": "",
+     "customer": ""
+    },
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "logos": [],
+     "logo": null
+    },
+    "auto": {
+     "weekly": false,
+     "last": 0
+    },
+    "demo": null
+   }
+  }
+ },
+ {
+  "fn": "extract",
+  "in": [
+   {
+    "id": "c1",
+    "name": "Test",
+    "industry": "",
+    "website": "",
+    "objective": "",
+    "socials": {
+     "facebook": "",
+     "instagram": "",
+     "linkedin": ""
+    },
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "document",
+      "title": "Notes",
+      "text": "## Overview\nExisting overview\n## Claims\nRanked number one in Egypt\n## Restrictions\nNever promise 100% results",
+      "date": "2026-12-01"
+     }
+    ],
+    "media": [],
+    "findings": [
+     {
+      "id": "f0",
+      "cat": "overview",
+      "text": "Existing overview",
+      "type": "fact",
+      "status": "approved",
+      "src": null,
+      "ev": "x"
+     },
+     {
+      "id": "u0",
+      "cat": "tone",
+      "text": "How should the brand sound?",
+      "type": "unknown",
+      "status": "pending"
+     }
+    ],
+    "kver": [
+     {
+      "n": 1,
+      "at": 1,
+      "count": 0,
+      "keys": [],
+      "added": 0,
+      "removed": 0
+     }
+    ],
+    "kdirty": false,
+    "data": {
+     "meta": [],
+     "ga4": [],
+     "gsc": [],
+     "leads": []
+    },
+    "imports": [],
+    "tasks": [],
+    "experiments": [],
+    "campaigns": [],
+    "activeCamp": null,
+    "activity": [],
+    "chat": [],
+    "threads": [],
+    "learn": [],
+    "weekly": [],
+    "defs": {
+     "lead": "",
+     "qualified": "",
+     "customer": ""
+    },
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "logos": [],
+     "logo": null
+    },
+    "auto": {
+     "weekly": false,
+     "last": 0
+    },
+    "demo": null
+   },
+   1
+  ],
+  "out": {
+   "ret": 10,
+   "after": {
+    "id": "c1",
+    "name": "Test",
+    "industry": "",
+    "website": "",
+    "objective": "",
+    "socials": {
+     "facebook": "",
+     "instagram": "",
+     "linkedin": ""
+    },
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "document",
+      "title": "Notes",
+      "text": "## Overview\nExisting overview\n## Claims\nRanked number one in Egypt\n## Restrictions\nNever promise 100% results",
+      "date": "2026-12-01"
+     }
+    ],
+    "media": [],
+    "findings": [
+     {
+      "id": "f0",
+      "cat": "overview",
+      "text": "Existing overview",
+      "type": "fact",
+      "status": "approved",
+      "src": null,
+      "ev": "x"
+     },
+     {
+      "id": "fmkorf98",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "claim",
+      "needs": true,
+      "isNew": true,
+      "src": "s1",
+      "ev": "Ranked number one in Egypt",
+      "cat": "claims",
+      "text": "Ranked number one in Egypt"
+     },
+     {
+      "id": "f03jmylj",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "fact",
+      "needs": false,
+      "isNew": true,
+      "src": "s1",
+      "ev": "Never promise 100% results",
+      "cat": "restrictions",
+      "text": "Never promise 100% results"
+     },
+     {
+      "id": "fizkkhjr",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "interp",
+      "needs": true,
+      "isNew": true,
+      "src": null,
+      "ev": "Place names found in the source text. No source states the served markets explicitly, so this is an interpretation.",
+      "cat": "markets",
+      "text": "Egypt"
+     },
+     {
+      "id": "fzbfwwgp",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": true,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "products",
+      "text": "Which products or services do you sell?"
+     },
+     {
+      "id": "fyv0n0fe",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": true,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "audiences",
+      "text": "Who are your best customers?"
+     },
+     {
+      "id": "fa4b5xvt",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": true,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "diff",
+      "text": "Why do customers choose you over alternatives?"
+     },
+     {
+      "id": "fm28lyek",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": true,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "tone",
+      "text": "How should the brand sound?"
+     },
+     {
+      "id": "fpy2zpmf",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": true,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "ctas",
+      "text": "What is the one action you most want visitors to take?"
+     },
+     {
+      "id": "ffbtzdg1",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": true,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "acquisition",
+      "text": "How do customers currently find and contact you?"
+     },
+     {
+      "id": "fztagjbl",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": true,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "competitors",
+      "text": "Which alternatives do customers compare you with?"
+     }
+    ],
+    "kver": [
+     {
+      "n": 1,
+      "at": 1,
+      "count": 0,
+      "keys": [],
+      "added": 0,
+      "removed": 0
+     }
+    ],
+    "kdirty": false,
+    "data": {
+     "meta": [],
+     "ga4": [],
+     "gsc": [],
+     "leads": []
+    },
+    "imports": [],
+    "tasks": [],
+    "experiments": [],
+    "campaigns": [],
+    "activeCamp": null,
+    "activity": [],
+    "chat": [],
+    "threads": [],
+    "learn": [],
+    "weekly": [],
+    "defs": {
+     "lead": "",
+     "qualified": "",
+     "customer": ""
+    },
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "logos": [],
+     "logo": null
+    },
+    "auto": {
+     "weekly": false,
+     "last": 0
+    },
+    "demo": null
+   }
+  }
+ },
+ {
+  "fn": "extract",
+  "in": [
+   {
+    "id": "c1",
+    "name": "Test",
+    "industry": "",
+    "website": "",
+    "objective": "",
+    "socials": {
+     "facebook": "",
+     "instagram": "",
+     "linkedin": ""
+    },
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "document",
+      "title": "Empty",
+      "text": null,
+      "date": "2026-12-01"
+     },
+     {
+      "id": "s2",
+      "kind": "document",
+      "title": "Short",
+      "text": "just a line without headings",
+      "date": "2026-12-01"
+     }
+    ],
+    "media": [],
+    "findings": [],
+    "kver": [],
+    "kdirty": false,
+    "data": {
+     "meta": [],
+     "ga4": [],
+     "gsc": [],
+     "leads": []
+    },
+    "imports": [],
+    "tasks": [],
+    "experiments": [],
+    "campaigns": [],
+    "activeCamp": null,
+    "activity": [],
+    "chat": [],
+    "threads": [],
+    "learn": [],
+    "weekly": [],
+    "defs": {
+     "lead": "",
+     "qualified": "",
+     "customer": ""
+    },
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "logos": [],
+     "logo": null
+    },
+    "auto": {
+     "weekly": false,
+     "last": 0
+    },
+    "demo": null
+   },
+   1
+  ],
+  "out": {
+   "ret": 9,
+   "after": {
+    "id": "c1",
+    "name": "Test",
+    "industry": "",
+    "website": "",
+    "objective": "",
+    "socials": {
+     "facebook": "",
+     "instagram": "",
+     "linkedin": ""
+    },
+    "sources": [
+     {
+      "id": "s1",
+      "kind": "document",
+      "title": "Empty",
+      "text": null,
+      "date": "2026-12-01"
+     },
+     {
+      "id": "s2",
+      "kind": "document",
+      "title": "Short",
+      "text": "just a line without headings",
+      "date": "2026-12-01"
+     }
+    ],
+    "media": [],
+    "findings": [
+     {
+      "id": "fmkorf98",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": false,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "overview",
+      "text": "What does the company do, in one or two sentences?"
+     },
+     {
+      "id": "f03jmylj",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": false,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "products",
+      "text": "Which products or services do you sell?"
+     },
+     {
+      "id": "fizkkhjr",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": false,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "audiences",
+      "text": "Who are your best customers?"
+     },
+     {
+      "id": "fzbfwwgp",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": false,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "markets",
+      "text": "Which cities or countries do you serve?"
+     },
+     {
+      "id": "fyv0n0fe",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": false,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "diff",
+      "text": "Why do customers choose you over alternatives?"
+     },
+     {
+      "id": "fa4b5xvt",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": false,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "tone",
+      "text": "How should the brand sound?"
+     },
+     {
+      "id": "fm28lyek",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": false,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "ctas",
+      "text": "What is the one action you most want visitors to take?"
+     },
+     {
+      "id": "fpy2zpmf",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": false,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "acquisition",
+      "text": "How do customers currently find and contact you?"
+     },
+     {
+      "id": "ffbtzdg1",
+      "status": "pending",
+      "date": "2026-12-07",
+      "type": "unknown",
+      "needs": false,
+      "isNew": false,
+      "src": null,
+      "ev": "No provided source mentions this.",
+      "cat": "competitors",
+      "text": "Which alternatives do customers compare you with?"
+     }
+    ],
+    "kver": [],
+    "kdirty": false,
+    "data": {
+     "meta": [],
+     "ga4": [],
+     "gsc": [],
+     "leads": []
+    },
+    "imports": [],
+    "tasks": [],
+    "experiments": [],
+    "campaigns": [],
+    "activeCamp": null,
+    "activity": [],
+    "chat": [],
+    "threads": [],
+    "learn": [],
+    "weekly": [],
+    "defs": {
+     "lead": "",
+     "qualified": "",
+     "customer": ""
+    },
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "logos": [],
+     "logo": null
+    },
+    "auto": {
+     "weekly": false,
+     "last": 0
+    },
+    "demo": null
+   }
+  }
+ }
+]

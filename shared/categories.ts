@@ -3,9 +3,13 @@
    test/extract.test.js fails if the two drift). `keys` are the heading words the rules engine files under the
    category; `meaning` is the one-line description given to the AI model. */
 
-export type Category = { id: string; en: string; ar: string; keys: string[]; meaning: string };
+/** `meaning` is absent for the two company-CV categories: the server's AI reading does not use them (yet). */
+export type Category = { id: string; en: string; ar: string; keys: string[]; meaning?: string };
 
 export const CATS: Category[] = [
+  /* Added in front by the old page's company-CV feature (CATS.unshift, public/index.html 4913). */
+  { "id": "projects", "en": "Projects & experience (company CV)", "ar": "المشاريع والخبرات (السيرة المؤسسية)", "keys": ["project", "case stud", "portfolio", "experience", "track record", "المشاريع", "سابقة الأعمال", "الخبرات"] },
+  { "id": "industries", "en": "Industries served", "ar": "القطاعات التي نخدمها", "keys": ["industr", "sector", "القطاعات"] },
   {
     "id": "model",
     "en": "Business model",
@@ -250,7 +254,7 @@ export const CATS: Category[] = [
 ];
 
 /** The order categories are shown in. */
-export const CAT_ORDER: string[] = ["overview","model","products","audiences","markets","value","diff","positioning","personality","tone","pillars","themes","ctas","offers","channels","acquisition","campaigns","claims","restrictions","brandid","competitors"];
+export const CAT_ORDER: string[] = ["overview","model","products","projects","industries","audiences","markets","value","diff","positioning","personality","tone","pillars","themes","ctas","offers","channels","acquisition","campaigns","claims","restrictions","brandid","competitors"];
 
 /** The 9 essential questions: a category without an approved fact is an open question. */
 export const REQ: { cat: string; en: string; ar: string }[] = [
