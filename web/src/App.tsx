@@ -1,3 +1,46 @@
+import { useEffect } from 'react';
+import { Navigate, Route, Routes, useParams } from 'react-router';
+import { useApp } from './state/store.ts';
+import { applyDocumentLang } from './i18n/lang.ts';
+import { AuthScreen } from './screens/Auth/AuthScreen.tsx';
+import { Shell } from './shell/Shell.tsx';
+import { NotMovedYet } from './shell/NotMovedYet.tsx';
+import { Offline } from './shell/Offline.tsx';
+import { isView } from './shell/nav.ts';
+
+function ViewRoute() {
+  const { view } = useParams();
+  if (!isView(view) || view === 'dash') return <Navigate to="/" replace />;
+  return <NotMovedYet view={view} />;
+}
+
+/** Routes by start-up state: nothing while loading, the network error when offline, sign-in when signed out. */
 export default function App() {
-  return <div data-testid="app-root" />;
+  const boot = useApp((s) => s.boot);
+  const lang = useApp((s) => s.lang);
+  useEffect(() => applyDocumentLang(lang), [lang]);
+
+  return (
+    <div data-testid="app-root">
+      {boot === 'offline' ? (
+        <Offline />
+      ) : boot === 'signedOut' ? (
+        <Routes>
+          <Route path="/login" element={<AuthScreen mode="login" />} />
+          <Route path="/register" element={<AuthScreen mode="register" />} />
+          <Route path="*" element={<Navigate to="/login" replace />} />
+        </Routes>
+      ) : boot === 'ready' ? (
+        <Routes>
+          <Route path="/login" element={<Navigate to="/" replace />} />
+          <Route path="/register" element={<Navigate to="/" replace />} />
+          <Route element={<Shell />}>
+            <Route index element={<NotMovedYet view="dash" />} />
+            <Route path=":view" element={<ViewRoute />} />
+          </Route>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      ) : null}
+    </div>
+  );
 }

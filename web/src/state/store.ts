@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import * as ep from '../api/endpoints.ts';
 import type { User } from '../api/endpoints.ts';
-import { ApiError } from '../api/client.ts';
+import { ApiError, setUnauthorizedHandler } from '../api/client.ts';
 import { applyDocumentLang, loadPrefs, pick, savePrefs, type Lang } from '../i18n/lang.ts';
 import { applyDowngrade, companyBody, normalizeCompany, type Company } from './company.ts';
 import { createSync, type SaveStatus } from './sync.ts';
@@ -163,3 +163,6 @@ export const useApp = create<AppState>()((set, get) => {
     },
   };
 });
+
+/* Any 401 means the session is gone: show sign-in, with no reload and no further request. */
+setUnauthorizedHandler(() => useApp.getState().expireSession());
