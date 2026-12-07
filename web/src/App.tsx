@@ -14,7 +14,7 @@ function ViewRoute() {
   return <NotMovedYet view={view} />;
 }
 
-/** Routes by start-up state: nothing while loading, the network error when offline, sign-in when signed out. */
+/** Routes by start-up state: a loading message while starting, the network error when offline, sign-in when signed out. */
 export default function App() {
   const boot = useApp((s) => s.boot);
   const lang = useApp((s) => s.lang);
@@ -40,7 +40,13 @@ export default function App() {
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-      ) : null}
+      ) : (
+        <main className="auth auth-solo">
+          <div className="card">
+            <p className="muted" role="status">{lang === 'ar' ? 'جارٍ التحميل…' : 'Loading…'}</p>
+          </div>
+        </main>
+      )}
     </div>
   );
 }

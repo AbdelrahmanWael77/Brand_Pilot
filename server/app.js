@@ -121,13 +121,16 @@ export function createApp({ db = openDb(), authLimits, fetchUrl, fetchLimit, ai 
   app.get('/favicon.ico', (_req, res) => res.sendFile(path.join(root, 'public', 'favicon.svg')));
   // Frontend: public/index.html is the working copy of the BrandPilot.html prototype.
   app.use(express.static(path.join(root, 'public')));
-  // New frontend (web/, React): its build is served at /app until switch-over. A path without a file
-  // extension is a client-side route and gets index.html; a missing asset stays a 404.
+  // New frontend (web/, React): its build (`npm run build` → web/dist) is served at /app until switch-over.
+  // Any other /app path is a client-side route and gets index.html, except under /app/assets/ (built files:
+  // a missing one stays a 404). The build is looked up per request, so building after start needs no restart.
   const webIndex = path.join(webDist, 'index.html');
-  if (existsSync(webIndex)) {
-    app.use('/app', express.static(webDist));
-    app.get(['/app', '/app/{*rest}'], (req, res, next) => (path.extname(req.path) ? next() : res.sendFile(webIndex)));
-  }
+  app.use('/app', express.static(webDist));
+  app.get(['/app', '/app/{*rest}'], (req, res, next) => {
+    if (req.path.startsWith('/app/assets/')) return next();
+    if (!existsSync(webIndex)) return res.status(404).type('text').send('The React app is not built yet: run `npm run build` (or use `npm run dev`).');
+    res.sendFile(webIndex);
+  });
 
   app.use('/api', (_req, res) => res.status(404).json({ error: 'not_found' }));
 

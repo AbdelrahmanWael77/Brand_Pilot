@@ -21,6 +21,8 @@ export type AppState = {
   /** Sign-out was asked for while an edit is still unsaved: the user chooses to sign out anyway or stay. */
   signOutBlocked: boolean;
   boot: Boot;
+  /** Why start-up failed: the server could not be reached, or it answered with an error. */
+  bootError: 'network' | 'other';
   bootstrap(): Promise<void>;
   signIn(user: User): Promise<void>;
   /** Saves first; with an unsaved edit left it stays signed in and sets signOutBlocked, unless force. */
@@ -71,9 +73,12 @@ export const useApp = create<AppState>()((set, get) => {
   });
 
   if (typeof document !== 'undefined') {
-    document.addEventListener('visibilitychange', () => {
+    const onHide = () => {
       if (document.visibilityState === 'hidden' && get().user) void sync.flush({ keepalive: true });
-    });
+    };
+    document.addEventListener('visibilitychange', onHide);
+    /* Vite hot reload (development) replaces this module: drop the old copy's listener. */
+    import.meta.hot?.dispose(() => document.removeEventListener('visibilitychange', onHide));
   }
 
   const remember = () => savePrefs({ lang: get().lang, active: get().active });
@@ -89,6 +94,7 @@ export const useApp = create<AppState>()((set, get) => {
     notice: null,
     signOutBlocked: false,
     boot: 'loading',
+    bootError: 'network',
 
     async bootstrap() {
       set({ boot: 'loading' });
@@ -127,7 +133,7 @@ export const useApp = create<AppState>()((set, get) => {
         for (const c of resend) sync.schedule(c);
       } catch (e) {
         if (e instanceof ApiError && e.status === 401) return set(signedOut);
-        set({ boot: 'offline' });
+        set({ boot: 'offline', bootError: e instanceof ApiError ? 'other' : 'network' });
       }
     },
 
@@ -173,7 +179,13 @@ export const useApp = create<AppState>()((set, get) => {
 
     async newCompany() {
       const name = pick(get().lang, 'New company', 'شركة جديدة');
-      const row = await ep.createCompany(name);
+      let row;
+      try {
+        row = await ep.createCompany(name);
+      } catch {
+        set({ notice: pick(get().lang, 'Could not create the company. Please try again.', 'تعذّر إنشاء الشركة. حاول مجدداً.') });
+        return;
+      }
       const c = normalizeCompany({ name });
       c.id = row.id;
       set({ companies: { ...get().companies, [row.id]: c }, order: [...get().order, row.id], active: row.id });

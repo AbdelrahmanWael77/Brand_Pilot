@@ -6,7 +6,7 @@
 
 **Architecture:** A separate React app in `web/`, in the same repo and the same `package.json`, talks to the existing Express API. In development it runs on the Vite dev server with a proxy; once built, Express serves it from `web/dist` at `/app`. Company data stays one blob per company (`GET/PUT /api/companies/:id/state`), held in a Zustand store and saved with an 800 ms debounce. `shared/` holds TypeScript that both the server (through Node's type stripping) and the web app import.
 
-**Tech Stack:** Node ≥ 23.6, Express 5, `node:sqlite`, React 19, React Router 7 (`react-router`), Zustand, Vite, Vitest + Testing Library + jsdom, Playwright, TypeScript (≥ 5.8).
+**Tech Stack:** Node ≥ 22.18, Express 5, `node:sqlite`, React 19, React Router 7 (`react-router`), Zustand, Vite, Vitest + Testing Library + jsdom, Playwright, TypeScript (≥ 5.8).
 
 **Spec:** `docs/superpowers/specs/2026-12-07-react-refactor-design.md`
 
@@ -14,7 +14,7 @@
 
 ## Global Constraints
 
-- One `package.json` at the repo root; `engines.node` becomes `">=23.6"`.
+- One `package.json` at the repo root; `engines.node` becomes `">=22.18"`.
 - Libraries are limited to: `react`, `react-dom`, `react-router`, `zustand` (dependencies); `vite`, `@vitejs/plugin-react`, `typescript`, `@types/node`, `@types/react`, `@types/react-dom`, `vitest`, `jsdom`, `@testing-library/react`, `@testing-library/jest-dom`, `@testing-library/user-event`, `@playwright/test` (devDependencies). Anything else needs a reason recorded in `IMPLEMENTATION_STATUS.md`.
 - `public/index.html` and `public/*.js` are frozen: no edits in this plan.
 - API shapes do not change. Additions only.
@@ -50,7 +50,7 @@
 - [ ] **Step 2: Make `test/compare.test.js` run each test against both copies.** Load the vm copy as today, plus `const { BPCompare: S } = await import('../shared/compare.ts')`. Wrap every existing `test(...)` in `for (const [name, B] of [['public/compare.js', V], ['shared/compare.ts', S]])` and prefix each title with `${name}: `. Keep every assertion unchanged, and keep comparing through `J()`.
 - [ ] **Step 3: Run it and check it fails.** `node --test test/compare.test.js` should fail with `ERR_MODULE_NOT_FOUND` for `shared/compare.ts`.
 - [ ] **Step 4: Port `public/compare.js` to `shared/compare.ts`.** Copy the logic line for line as ES module exports, and keep every name and behaviour. Type rows as `type Row = Record<string, unknown>`. Use `Record<string, number | null>` for the metric maps. Don't use `any`.
-- [ ] **Step 5: Add `tsconfig.json`.** Use `"include": ["shared/**/*.ts"]` and these compilerOptions: `target ES2023`, `module NodeNext`, `moduleResolution NodeNext`, `strict`, `noEmit`, `allowImportingTsExtensions`, `erasableSyntaxOnly`, `verbatimModuleSyntax`, `skipLibCheck`, `types ["node"]`. Add the `typescript` and `@types/node` devDependencies, the three scripts above, and `engines.node` `">=23.6"`.
+- [ ] **Step 5: Add `tsconfig.json`.** Use `"include": ["shared/**/*.ts"]` and these compilerOptions: `target ES2023`, `module NodeNext`, `moduleResolution NodeNext`, `strict`, `noEmit`, `allowImportingTsExtensions`, `erasableSyntaxOnly`, `verbatimModuleSyntax`, `skipLibCheck`, `types ["node"]`. Add the `typescript` and `@types/node` devDependencies, the three scripts above, and `engines.node` `">=22.18"`.
 - [ ] **Step 6: Switch `server/channels.js` to `import { BPCompare } from '../shared/compare.ts'` and remove the `vm` and `readFileSync` lines.** Re-export `BPCompare` so its importers don't change.
 - [ ] **Step 7: Verify.** Run `npm test`. Expected: the baseline count plus 11, since the 11 compare tests now run twice; 0 failing; `tsc` prints nothing.
 - [ ] **Step 8: Commit.** Message: `Shared compare module used by the server; TypeScript check`.

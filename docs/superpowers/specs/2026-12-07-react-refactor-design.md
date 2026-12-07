@@ -125,7 +125,7 @@ React 19 · React Router · Zustand (company store) · Vitest + Testing Library 
 
 - Runs alongside the frontend move, one server module per task, with the rule that **the API does not change shape** during the frontend move (additions only).
 - **Layers:** `routes` (HTTP only: parse, validate with Zod, call a service, map errors to responses) → `services` (logic, no `req`/`res`) → `repos` (SQL via `node:sqlite`). Company scoping is enforced in repos, so a missed check in a route cannot leak another company's data.
-- **TypeScript:** run `.ts` directly with Node's built-in type stripping (no server build step). `engines` moves to Node ≥ 23.6. Modules are converted as they are layered; `tsc --noEmit` checks types in CI.
+- **TypeScript:** run `.ts` directly with Node's built-in type stripping (no server build step). `engines` moves to Node ≥ 22.18 (the LTS line that strips types without a flag). Modules are converted as they are layered; `tsc --noEmit` checks types in CI.
 - **Order:** `companies` (incl. the state blob and its mirrors) → `auth` → `knowledge`/`extract` → `data`/`metrics`/`audit` → `director`/`recs`/`ai` → `campaigns`/`series`/`campaignImage` → integrations (`meta`, `google`, `canva`, `canvaStudio`).
 - Existing tests are the safety net: they keep using `createApp({ db: openDb(':memory:') })` and must pass after every module.
 

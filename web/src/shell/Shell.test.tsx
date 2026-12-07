@@ -139,3 +139,16 @@ test('a blocked sign-out offers "Sign out anyway" and "Stay signed in"', async (
   await userEvent.click(screen.getByRole('button', { name: 'Stay signed in' }));
   expect(useApp.getState().signOutBlocked).toBe(false);
 });
+
+/* ---- deferred minors ---- */
+test('starting shows a loading message, not a blank page', () => {
+  useApp.setState({ boot: 'loading', lang: 'ar' });
+  show();
+  expect(screen.getByRole('status')).toHaveTextContent('جارٍ التحميل…');
+});
+
+test('a server error at start-up shows the generic message, not "cannot reach the server"', () => {
+  useApp.setState({ boot: 'offline', bootError: 'other' });
+  show();
+  expect(screen.getByRole('alert')).toHaveTextContent('Something went wrong. Please try again.');
+});

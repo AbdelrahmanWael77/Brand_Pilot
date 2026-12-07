@@ -27,6 +27,9 @@ export function createSync(deps: SyncDeps) {
   const sent = new Map<string, string>();
   let timer: ReturnType<typeof setTimeout> | null = null;
   let running: Promise<boolean> | null = null;
+  /** The last status reported, so an error is cleared once nothing is left unsaved. */
+  let last: SaveStatus = 'idle';
+  const report = (s: SaveStatus) => { last = s; deps.onStatus(s); };
 
   const clearTimer = () => {
     if (timer) clearTimeout(timer);
@@ -50,7 +53,7 @@ export function createSync(deps: SyncDeps) {
         pending.delete(id);
         continue;
       }
-      deps.onStatus('saving');
+      report('saving');
       try {
         const r = await deps.putState(id, body, false);
         done(id, c, body);
@@ -68,7 +71,7 @@ export function createSync(deps: SyncDeps) {
           if (pending.get(id) === c) pending.delete(id);
           continue;
         }
-        deps.onStatus('error');
+        report('error');
         if (status !== 401) {
           deps.onFail?.('retry');
           arm(RETRY_MS);
@@ -76,8 +79,8 @@ export function createSync(deps: SyncDeps) {
         return false;
       }
     }
-    if (failed) deps.onStatus('error');
-    else if (put) deps.onStatus('saved');
+    if (failed) report('error');
+    else if (put || (last === 'error' && pending.size === 0)) report('saved');
     return pending.size === 0;
   }
 

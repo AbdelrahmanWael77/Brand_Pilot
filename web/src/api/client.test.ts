@@ -51,3 +51,17 @@ test('getMe returns the user when signed in', async () => {
   vi.stubGlobal('fetch', reply(200, { user: { id: 'u1', email: 'a@b.co' } }));
   expect(await getMe()).toEqual({ id: 'u1', email: 'a@b.co' });
 });
+
+test('every request carries a timeout signal', async () => {
+  const f = reply(200, { ok: true });
+  vi.stubGlobal('fetch', f);
+  await api('GET', '/api/z');
+  expect(f.mock.calls[0][1]!.signal).toBeInstanceOf(AbortSignal);
+});
+
+test('getMe carries a timeout signal too', async () => {
+  const f = reply(200, { user: { id: 'u1', email: 'a@b.co' } });
+  vi.stubGlobal('fetch', f);
+  await getMe();
+  expect(f.mock.calls[0][1]!.signal).toBeInstanceOf(AbortSignal);
+});

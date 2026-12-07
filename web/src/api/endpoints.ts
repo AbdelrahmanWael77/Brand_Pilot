@@ -1,4 +1,4 @@
-import { api, toError } from './client.ts';
+import { api, timeoutSignal, toError } from './client.ts';
 
 export type User = { id: string; email: string };
 export type CompanyRow = { id: string; name: string; role: string };
@@ -6,7 +6,7 @@ export type PutStateResult = { ok: true; updatedAt: string; knowledge?: { downgr
 
 /** The signed-in user, or null with no session. A 401 here is the normal signed-out case, not an expiry. */
 export async function getMe(): Promise<User | null> {
-  const r = await fetch('/api/auth/me');
+  const r = await fetch('/api/auth/me', { signal: timeoutSignal() });
   if (r.status === 401) return null;
   if (!r.ok) throw await toError(r);
   return ((await r.json()) as { user: User }).user;

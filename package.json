@@ -5,7 +5,7 @@
   "description": "BrandPilot — marketing intelligence SaaS (MVP)",
   "type": "module",
   "engines": {
-    "node": ">=23.6"
+    "node": ">=22.18"
   },
   "scripts": {
     "start": "node server/index.js",

@@ -14,6 +14,10 @@ export class ApiError extends Error {
   }
 }
 
+/** No request waits forever: a hung server ends as a network error (the start-up Retry screen, a save retry). */
+export const REQUEST_TIMEOUT_MS = 30000;
+export const timeoutSignal = () => AbortSignal.timeout(REQUEST_TIMEOUT_MS);
+
 let onUnauthorized: () => void = () => {};
 /** What happens when the session is gone (any 401): set by the app to show the sign-in screen. */
 export function setUnauthorizedHandler(fn: () => void): void {
@@ -39,6 +43,7 @@ export async function api<T>(method: Method, url: string, body?: unknown, opts: 
     headers: body !== undefined ? { 'content-type': 'application/json' } : {},
     body: body === undefined ? undefined : typeof body === 'string' ? body : JSON.stringify(body),
     keepalive: !!opts.keepalive,
+    signal: timeoutSignal(),
   });
   if (r.status === 401) {
     onUnauthorized();

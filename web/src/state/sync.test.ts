@@ -175,3 +175,17 @@ test('takePending returns unsent edits and empties the queue', async () => {
   expect(put).not.toHaveBeenCalled();
   expect(await sync.flush()).toBe(true);
 });
+
+test('after a failure, a round that leaves nothing unsaved clears the error', async () => {
+  const put = vi.fn().mockRejectedValueOnce(new ApiError(500));
+  const { sync, onStatus } = setup(put);
+  const original = co('A');
+  sync.markSent('c1', companyBody(original));
+  sync.schedule(co('B'));
+  await sync.flush();
+  expect(onStatus).toHaveBeenLastCalledWith('error');
+  sync.schedule(original);
+  expect(await sync.flush()).toBe(true);
+  expect(put).toHaveBeenCalledTimes(1);
+  expect(onStatus).toHaveBeenLastCalledWith('saved');
+});

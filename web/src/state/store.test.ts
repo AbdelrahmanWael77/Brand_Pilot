@@ -240,3 +240,28 @@ test('a save failure shows the old wording as a notice; too large shows the 5 MB
   await vi.advanceTimersByTimeAsync(800);
   expect(useApp.getState().notice).toMatch(/too large to save to the server \(5 MB limit\)/);
 });
+
+/* ---- deferred minors ---- */
+test('a server error at start-up is reported as "other", a network failure as "network"', async () => {
+  const { ApiError } = await import('../api/client.ts');
+  ep.getMe.mockRejectedValue(new ApiError(500));
+  let useApp = await load();
+  await useApp.getState().bootstrap();
+  expect(useApp.getState()).toMatchObject({ boot: 'offline', bootError: 'other' });
+  vi.resetModules();
+  ep.getMe.mockRejectedValue(new TypeError('Failed to fetch'));
+  useApp = await load();
+  await useApp.getState().bootstrap();
+  expect(useApp.getState()).toMatchObject({ boot: 'offline', bootError: 'network' });
+});
+
+test('a failed new company shows a message and changes nothing', async () => {
+  signedIn(); oneCompany();
+  ep.createCompany.mockRejectedValue(new TypeError('Failed to fetch'));
+  const useApp = await load();
+  await useApp.getState().bootstrap();
+  await useApp.getState().newCompany();
+  expect(useApp.getState().notice).toBe('Could not create the company. Please try again.');
+  expect(useApp.getState().order).toEqual(['a']);
+  expect(useApp.getState().active).toBe('a');
+});
