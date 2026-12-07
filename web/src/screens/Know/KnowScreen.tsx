@@ -1,5 +1,5 @@
-/* Company info (view `know`), ported from V.know in public/index.html (3539–3548). The evidence drawer (?f=<id>),
-   the add-a-fact forms and the brand editors come with Task 7; the analysis status bar with Task 10. */
+/* Company info (view `know`), ported from V.know in public/index.html (3539–3548). The evidence drawer opens on
+   ?f=<id>; the analysis status bar comes with Task 10. */
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { catName, confOpts, kFold, KCH, kLane, kMatch, kScope, reqQ } from '../../lib/knowledge.ts';
@@ -10,6 +10,8 @@ import { BulkDialog, KnowBulkBar, KnowNeeds, KnowSummary, KnowToc, type Chapter 
 import { KnowSection, kSrc, type RowActs } from './KnowSection.tsx';
 import { kApprove, kGo, kPickGo, kReject, kUnreject } from './knowActions.ts';
 import { useKnow } from './useKnow.ts';
+import { AddFactForm, EvidenceDrawer, ThemeBlock } from './EvidenceDrawer.tsx';
+import { BrandKit } from './BrandFinding.tsx';
 
 export function KnowScreen() {
   const { L, c, run } = useKnow();
@@ -105,7 +107,8 @@ export function KnowScreen() {
             const body = chs.map((ch) => {
               const secs = ch.cats.map((cat) => (
                 <KnowSection key={cat} cat={cat} q={q} co={co} showEmpty={showEmpty} open={!!open[cat]}
-                  onMore={() => setOpen((o) => ({ ...o, [cat]: !o[cat] }))} onPlain={() => plainCat(cat)} acts={acts} />
+                  onMore={() => setOpen((o) => ({ ...o, [cat]: !o[cat] }))} onPlain={() => plainCat(cat)} acts={acts}
+                  extra={cat === 'themes' ? <ThemeBlock /> : cat === 'brandid' ? <><BrandKit onDetails={openEvidence} /><AddFactForm cat={cat} /></> : <AddFactForm cat={cat} />} />
               ));
               const visible = ch.cats.some((cat) => {
                 const all = c.findings.filter((f) => f.cat === cat && f.status !== 'rejected' && !kLane(c, f, co));
@@ -143,6 +146,7 @@ export function KnowScreen() {
         run((x) => { const r = kPickGo(x, picked, v); left = r.picked; return r.msg; });
         setPicked(left);
       }} />
+      <EvidenceDrawer />
       {dialog !== null && (
         <BulkDialog cat={dialog} onClose={() => setDialog(null)} onGo={(mode) => { run((x) => kGo(x, mode, dialog)); setDialog(null); }} />
       )}

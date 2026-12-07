@@ -9,6 +9,7 @@ import { Offline } from './shell/Offline.tsx';
 import { isView } from './shell/nav.ts';
 import { KnowScreen } from './screens/Know/KnowScreen.tsx';
 import { Toasts } from './ui/Toasts.tsx';
+import { AskBox } from './ui/ask.tsx';
 
 function ViewRoute() {
   const { view } = useParams();
@@ -51,6 +52,7 @@ export default function App() {
         </main>
       )}
       <Toasts />
+      <AskBox />
     </div>
   );
 }

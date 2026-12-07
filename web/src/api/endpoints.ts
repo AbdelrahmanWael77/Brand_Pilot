@@ -38,3 +38,6 @@ export const sendDecisions = (id: string, decisions: Decision[]) =>
   api<{ results: DecisionResult[] }>('POST', `/api/companies/${encodeURIComponent(id)}/facts/decisions`, { decisions });
 export const demoExpire = (id: string, fid: string) =>
   api<{ fact: ServerFact }>('POST', `/api/companies/${encodeURIComponent(id)}/facts/${encodeURIComponent(fid)}/demo-expire`);
+
+/** Server settings for the signed-in user: demo mode (BRANDPILOT_DEMO=1) unlocks demo-only controls. */
+export const getConfig = () => api<{ demo?: boolean }>('GET', '/api/config');

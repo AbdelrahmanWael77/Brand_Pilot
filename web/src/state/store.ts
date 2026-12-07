@@ -25,6 +25,8 @@ export type AppState = {
   boot: Boot;
   /** Fact statuses recorded on the server, per company (memory only, never saved in the company). */
   facts: Record<string, ApprovalEntry>;
+  /** The server runs in demo mode (demo-only controls are shown). */
+  demo: boolean;
   /** Why start-up failed: the server could not be reached, or it answered with an error. */
   bootError: 'network' | 'other';
   bootstrap(): Promise<void>;
@@ -111,6 +113,7 @@ export const useApp = create<AppState>()((set, get) => {
     boot: 'loading',
     bootError: 'network',
     facts: {},
+    demo: false,
 
     async bootstrap() {
       set({ boot: 'loading' });
@@ -144,6 +147,7 @@ export const useApp = create<AppState>()((set, get) => {
         for (const c of resend) companies[c.id] = c;
         const saved = get().active;
         set({ user, companies, order, active: companies[saved] ? saved : order[0], boot: 'ready' });
+        Promise.resolve().then(() => ep.getConfig()).then((r) => set({ demo: r?.demo === true }), () => set({ demo: false }));
         remember();
         if (fresh) sync.schedule(fresh);
         for (const c of resend) sync.schedule(c);
