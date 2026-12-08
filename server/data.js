@@ -11,31 +11,10 @@
  */
 import crypto from 'node:crypto';
 
-/** Column schemas per dataset — keep in step with `SCH` in public/index.html. */
-export const SCHEMAS = {
-  meta: {
-    req: ['date', 'platform', 'reach', 'engagements'],
-    // hour (0–23) + htz (its IANA zone): when the post went out, from exports with a publish time or the live sync.
-    opt: ['post_id', 'theme', 'language', 'impressions', 'link_clicks', 'spend', 'campaign', 'text', 'hour', 'htz'],
-    num: ['reach', 'impressions', 'engagements', 'link_clicks', 'spend'], // hour is checked on its own in cleanRow
-  },
-  ga4: {
-    req: ['date', 'channel', 'sessions'],
-    opt: ['landing_page', 'device', 'engaged_sessions', 'enquiries', 'campaign'],
-    num: ['sessions', 'engaged_sessions', 'enquiries'],
-  },
-  gsc: { req: ['date', 'query', 'clicks', 'impressions'], opt: ['page', 'position'], num: ['clicks', 'impressions', 'position'] },
-  leads: { req: ['date', 'status'], opt: ['source', 'campaign', 'segment'], num: [] },
-};
-export const KINDS = Object.keys(SCHEMAS);
+/** Column schemas and the calendar-date check live in shared/dataSchemas.ts (also used by the web app's import). */
+import { SCHEMAS, KINDS, isRealDate } from '../shared/dataSchemas.ts';
+export { SCHEMAS, KINDS, isRealDate };
 const MAX_CELL = 500;
-
-/** A date that exists on the calendar, written YYYY-MM-DD. */
-export function isRealDate(d) {
-  if (typeof d !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return false;
-  const t = new Date(d + 'T00:00:00Z');
-  return !Number.isNaN(t.getTime()) && t.toISOString().slice(0, 10) === d;
-}
 
 /** Returns the row reduced to its schema columns, or null when it must not be trusted. */
 export function cleanRow(kind, r) {

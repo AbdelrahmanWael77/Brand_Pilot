@@ -1,3 +1,5 @@
+> 2026-12-08: Plan 3 approved by the owner (both decisions) and running natively; ledger .superpowers/sdd/2026-12-08-refactor-plan3-data/progress.md. Task 1 done; next Task 2.
+
 > 2026-12-08: Plan 3 (Data screen) written: docs/superpowers/plans/2026-12-08-refactor-plan3-data.md, map docs/superpowers/plans/2026-12-08-plan3-dependency-map.md. Waiting for owner review (two decisions: OAuth return to /app, metrics kept client-side). Not started.
 
 > 2026-12-08: branch refactor/react-foundation pushed (not merged into dev, no PR — owner). The logo/colour-editor browser test is SKIPPED for now (owner). Next: Plan 3 — Data screen (integ).

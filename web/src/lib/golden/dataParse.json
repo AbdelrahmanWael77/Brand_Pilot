@@ -1,0 +1,2010 @@
+[
+ {
+  "fn": "parseCSV",
+  "in": [
+   "﻿a,b,c\r\n1,\"x, y\",3\r\n\r\n,,\r\n4,\"say \"\"hi\"\"\",6\n7,\"multi\nline\",9"
+  ],
+  "out": [
+   [
+    "a",
+    "b",
+    "c"
+   ],
+   [
+    "1",
+    "x, y",
+    "3"
+   ],
+   [
+    "4",
+    "say \"hi\"",
+    "6"
+   ],
+   [
+    "7",
+    "multi\nline",
+    "9"
+   ]
+  ]
+ },
+ {
+  "fn": "parseCSV",
+  "in": [
+   "only header"
+  ],
+  "out": [
+   [
+    "only header"
+   ]
+  ]
+ },
+ {
+  "fn": "detectKind",
+  "in": [
+   [
+    "date",
+    "platform",
+    "post_id",
+    "theme",
+    "language",
+    "reach",
+    "impressions",
+    "engagements",
+    "link_clicks",
+    "spend",
+    "campaign"
+   ]
+  ],
+  "out": "meta"
+ },
+ {
+  "fn": "detectKind",
+  "in": [
+   [
+    "date",
+    "channel",
+    "landing_page",
+    "device",
+    "sessions",
+    "engaged_sessions",
+    "enquiries",
+    "campaign"
+   ]
+  ],
+  "out": "ga4"
+ },
+ {
+  "fn": "detectKind",
+  "in": [
+   [
+    "date",
+    "query",
+    "page",
+    "clicks",
+    "impressions",
+    "position"
+   ]
+  ],
+  "out": "gsc"
+ },
+ {
+  "fn": "detectKind",
+  "in": [
+   [
+    "date",
+    "platform",
+    "post_id",
+    "theme",
+    "language",
+    "reach",
+    "impressions",
+    "engagements",
+    "link_clicks",
+    "spend",
+    "campaign"
+   ]
+  ],
+  "out": "meta"
+ },
+ {
+  "fn": "detectKind",
+  "in": [
+   [
+    "date",
+    "source",
+    "campaign",
+    "segment",
+    "status"
+   ]
+  ],
+  "out": "leads"
+ },
+ {
+  "fn": "detectKind",
+  "in": [
+   [
+    "date",
+    "platform",
+    "post_id",
+    "theme",
+    "language",
+    "reach",
+    "impressions",
+    "engagements",
+    "link_clicks",
+    "spend",
+    "campaign"
+   ]
+  ],
+  "out": "meta"
+ },
+ {
+  "fn": "detectKind",
+  "in": [
+   [
+    "date",
+    "platform",
+    "post_id",
+    "theme",
+    "language",
+    "reach",
+    "impressions",
+    "engagements",
+    "link_clicks",
+    "spend",
+    "campaign"
+   ]
+  ],
+  "out": "meta"
+ },
+ {
+  "fn": "detectKind",
+  "in": [
+   [
+    "foo",
+    "bar"
+   ]
+  ],
+  "out": null
+ },
+ {
+  "fn": "detectKind",
+  "in": [
+   [
+    "date",
+    "status"
+   ]
+  ],
+  "out": "leads"
+ },
+ {
+  "fn": "realDate",
+  "in": [
+   "2026-11-03"
+  ],
+  "out": true
+ },
+ {
+  "fn": "realDate",
+  "in": [
+   "2026-02-30"
+  ],
+  "out": false
+ },
+ {
+  "fn": "realDate",
+  "in": [
+   "2026-13-01"
+  ],
+  "out": false
+ },
+ {
+  "fn": "realDate",
+  "in": [
+   "2024-02-29"
+  ],
+  "out": true
+ },
+ {
+  "fn": "realDate",
+  "in": [
+   "26-11-03"
+  ],
+  "out": false
+ },
+ {
+  "fn": "realDate",
+  "in": [
+   ""
+  ],
+  "out": false
+ },
+ {
+  "fn": "latinDigits",
+  "in": [
+   "٢٠٢٦/١١/٠٣"
+  ],
+  "out": "2026/11/03"
+ },
+ {
+  "fn": "latinDigits",
+  "in": [
+   "۱۲۳۴"
+  ],
+  "out": "1234"
+ },
+ {
+  "fn": "latinDigits",
+  "in": [
+   "abc 12"
+  ],
+  "out": "abc 12"
+ },
+ {
+  "fn": "dateParts",
+  "in": [
+   "2026-11-03"
+  ],
+  "out": {
+   "iso": "2026-11-03"
+  }
+ },
+ {
+  "fn": "dateParts",
+  "in": [
+   "2026/1/3 14:05"
+  ],
+  "out": {
+   "iso": "2026-01-03"
+  }
+ },
+ {
+  "fn": "dateParts",
+  "in": [
+   "03/11/2026"
+  ],
+  "out": {
+   "a": 3,
+   "b": 11,
+   "y": "2026"
+  }
+ },
+ {
+  "fn": "dateParts",
+  "in": [
+   "11/3/2026 14:05"
+  ],
+  "out": {
+   "a": 11,
+   "b": 3,
+   "y": "2026"
+  }
+ },
+ {
+  "fn": "dateParts",
+  "in": [
+   "3.11.2026"
+  ],
+  "out": {
+   "a": 3,
+   "b": 11,
+   "y": "2026"
+  }
+ },
+ {
+  "fn": "dateParts",
+  "in": [
+   "٠٣/١١/٢٠٢٦"
+  ],
+  "out": {
+   "a": 3,
+   "b": 11,
+   "y": "2026"
+  }
+ },
+ {
+  "fn": "dateParts",
+  "in": [
+   "2026-11-03T09:30:00Z"
+  ],
+  "out": {
+   "iso": "2026-11-03"
+  }
+ },
+ {
+  "fn": "dateParts",
+  "in": [
+   "Nov 3"
+  ],
+  "out": null
+ },
+ {
+  "fn": "dateParts",
+  "in": [
+   ""
+  ],
+  "out": null
+ },
+ {
+  "fn": "dateParts",
+  "in": [
+   null
+  ],
+  "out": null
+ },
+ {
+  "fn": "numVal",
+  "in": [
+   "1,234"
+  ],
+  "out": 1234
+ },
+ {
+  "fn": "numVal",
+  "in": [
+   "1 234"
+  ],
+  "out": 1234
+ },
+ {
+  "fn": "numVal",
+  "in": [
+   "1 234,5"
+  ],
+  "out": null
+ },
+ {
+  "fn": "numVal",
+  "in": [
+   "12,34"
+  ],
+  "out": null
+ },
+ {
+  "fn": "numVal",
+  "in": [
+   "1٬234.5"
+  ],
+  "out": 1234.5
+ },
+ {
+  "fn": "numVal",
+  "in": [
+   "٣٫٥"
+  ],
+  "out": 3.5
+ },
+ {
+  "fn": "numVal",
+  "in": [
+   ""
+  ],
+  "out": null
+ },
+ {
+  "fn": "numVal",
+  "in": [
+   "abc"
+  ],
+  "out": null
+ },
+ {
+  "fn": "numVal",
+  "in": [
+   "-7"
+  ],
+  "out": -7
+ },
+ {
+  "fn": "numVal",
+  "in": [
+   "0.5"
+  ],
+  "out": 0.5
+ },
+ {
+  "fn": "numVal",
+  "in": [
+   "1,234,567.25"
+  ],
+  "out": 1234567.25
+ },
+ {
+  "fn": "hn",
+  "in": [
+   " Post  Link "
+  ],
+  "out": "post link"
+ },
+ {
+  "fn": "hn",
+  "in": [
+   null
+  ],
+  "out": ""
+ },
+ {
+  "fn": "hn",
+  "in": [
+   "Created\tDate"
+  ],
+  "out": "created date"
+ },
+ {
+  "fn": "impSig",
+  "in": [
+   "x"
+  ],
+  "out": "1.3t25"
+ },
+ {
+  "fn": "impSig",
+  "in": [
+   ""
+  ],
+  "out": "0.45h"
+ },
+ {
+  "fn": "impSig",
+  "in": [
+   "abcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnopabcdefghijklmnop"
+  ],
+  "out": "800.1mtb091"
+ },
+ {
+  "fn": "cleanHour",
+  "in": [
+   0
+  ],
+  "out": 0
+ },
+ {
+  "fn": "cleanHour",
+  "in": [
+   7
+  ],
+  "out": 7
+ },
+ {
+  "fn": "cleanHour",
+  "in": [
+   23
+  ],
+  "out": 23
+ },
+ {
+  "fn": "cleanHour",
+  "in": [
+   24
+  ],
+  "out": "__undef"
+ },
+ {
+  "fn": "cleanHour",
+  "in": [
+   -1
+  ],
+  "out": "__undef"
+ },
+ {
+  "fn": "cleanHour",
+  "in": [
+   7.5
+  ],
+  "out": "__undef"
+ },
+ {
+  "fn": "cleanHour",
+  "in": [
+   "7"
+  ],
+  "out": 7
+ },
+ {
+  "fn": "cleanHour",
+  "in": [
+   "19:00"
+  ],
+  "out": 19
+ },
+ {
+  "fn": "cleanHour",
+  "in": [
+   "7 PM"
+  ],
+  "out": 19
+ },
+ {
+  "fn": "cleanHour",
+  "in": [
+   "12 am"
+  ],
+  "out": 0
+ },
+ {
+  "fn": "cleanHour",
+  "in": [
+   "13 pm"
+  ],
+  "out": "__undef"
+ },
+ {
+  "fn": "cleanHour",
+  "in": [
+   "7:61"
+  ],
+  "out": "__undef"
+ },
+ {
+  "fn": "cleanHour",
+  "in": [
+   ""
+  ],
+  "out": "__undef"
+ },
+ {
+  "fn": "cleanHour",
+  "in": [
+   null
+  ],
+  "out": "__undef"
+ },
+ {
+  "fn": "cleanHour",
+  "in": [
+   " 09:30:15 "
+  ],
+  "out": 9
+ },
+ {
+  "fn": "platformMapFile",
+  "in": [
+   "﻿platform,publish_time_pacific,post_type,post,views,viewers,interactions,likes_reactions,comments,shares,saves,link_clicks,follows\r\nfacebook,2026-10-02 09:30,Photo,Autumn offer announcement,1200,640,31,25,3,2,1,9,0\r\nfacebook,2026-10-09,Video,كيف نساعدك في ضبط المواعيد,2310,1180,64,50,6,5,3,21,1\r\nfacebook,2026-10-16 18:05,Photo (crossposted),Customer story,980,510,18,15,1,1,1,4,0\r\n"
+  ],
+  "out": {
+   "rows": [
+    [
+     "date",
+     "platform",
+     "reach",
+     "impressions",
+     "engagements",
+     "link_clicks",
+     "text"
+    ],
+    [
+     "2026-10-02 09:30",
+     "facebook",
+     "640",
+     "1200",
+     "31",
+     "9",
+     "Autumn offer announcement"
+    ],
+    [
+     "2026-10-09",
+     "facebook",
+     "1180",
+     "2310",
+     "64",
+     "21",
+     "كيف نساعدك في ضبط المواعيد"
+    ],
+    [
+     "2026-10-16 18:05",
+     "facebook",
+     "510",
+     "980",
+     "18",
+     "4",
+     "Customer story"
+    ]
+   ],
+   "plat": "facebook",
+   "dflt": "dmy"
+  }
+ },
+ {
+  "fn": "platformMapFile",
+  "in": [
+   "﻿\"Post ID\",\"Account ID\",\"Account username\",\"Account name\",Description,\"Duration (sec)\",\"Publish time\",Permalink,\"Post type\",\"Data comment\",Date,Views,Reach,Likes,Shares,Follows,Comments,Saves\r\n9000000000000001,1,example_account,\"Example Co\",\"Autumn offer\r\n\r\nTwo lines of caption\",0,\"10/02/2026 09:30\",https://www.instagram.com/p/EXAMPLE1/,\"IG image\",,Lifetime,\"1,540\",830,52,4,1,6,9\r\n9000000000000002,1,example_account,\"Example Co\",\"وصف عربي للمنشور\",0,\"10/16/2026 18:05\",https://www.instagram.com/p/EXAMPLE2/,\"IG carousel\",,Lifetime,720,410,20,1,0,2,3\r\n"
+  ],
+  "out": {
+   "rows": [
+    [
+     "date",
+     "platform",
+     "post_id",
+     "reach",
+     "impressions",
+     "engagements",
+     "text"
+    ],
+    [
+     "10/02/2026 09:30",
+     "instagram",
+     "9000000000000001",
+     "830",
+     "1,540",
+     "71",
+     "Autumn offer Two lines of caption"
+    ],
+    [
+     "10/16/2026 18:05",
+     "instagram",
+     "9000000000000002",
+     "410",
+     "720",
+     "26",
+     "وصف عربي للمنشور"
+    ]
+   ],
+   "plat": "instagram",
+   "dflt": "mdy"
+  }
+ },
+ {
+  "fn": "platformMap",
+  "in": [
+   "en",
+   [
+    [
+     "Notes about this export"
+    ],
+    [
+     "Post title",
+     "Post link",
+     "Post type",
+     "Campaign name",
+     "Posted by",
+     "Created date",
+     "Campaign start date",
+     "Campaign end date",
+     "Audience",
+     "Impressions",
+     "Views",
+     "Offsite Views",
+     "Clicks",
+     "Click through rate (CTR)",
+     "Likes",
+     "Comments",
+     "Reposts",
+     "Follows",
+     "Engagement rate",
+     "Content Type"
+    ],
+    [
+     "Spring   launch\nnew app",
+     "https://lnkd.in/1",
+     "Organic",
+     "",
+     "Ana",
+     "11/03/2026",
+     "",
+     "",
+     "All",
+     "1,234",
+     "",
+     "",
+     "45",
+     "0.03",
+     "20",
+     "4",
+     "2",
+     "0",
+     "0.05",
+     "Image"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "نشر عربي",
+     "https://lnkd.in/2",
+     "Organic",
+     "Q4",
+     "Ana",
+     "11/14/2026",
+     "",
+     "",
+     "All",
+     "300",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Text"
+    ]
+   ]
+  ],
+  "out": {
+   "ok": {
+    "rows": [
+     [
+      "date",
+      "platform",
+      "post_id",
+      "reach",
+      "impressions",
+      "engagements",
+      "link_clicks",
+      "campaign",
+      "text"
+     ],
+     [
+      "11/03/2026",
+      "linkedin",
+      "https://lnkd.in/1",
+      "1,234",
+      "1,234",
+      "26",
+      "45",
+      "",
+      "Spring launch new app"
+     ],
+     [
+      "11/14/2026",
+      "linkedin",
+      "https://lnkd.in/2",
+      "300",
+      "300",
+      "0",
+      "",
+      "Q4",
+      "نشر عربي"
+     ]
+    ],
+    "plat": "linkedin",
+    "dflt": "mdy"
+   }
+  }
+ },
+ {
+  "fn": "platformMap",
+  "in": [
+   "ar",
+   [
+    [
+     "Notes about this export"
+    ],
+    [
+     "Post title",
+     "Post link",
+     "Post type",
+     "Campaign name",
+     "Posted by",
+     "Created date",
+     "Campaign start date",
+     "Campaign end date",
+     "Audience",
+     "Impressions",
+     "Views",
+     "Offsite Views",
+     "Clicks",
+     "Click through rate (CTR)",
+     "Likes",
+     "Comments",
+     "Reposts",
+     "Follows",
+     "Engagement rate",
+     "Content Type"
+    ],
+    [
+     "Spring   launch\nnew app",
+     "https://lnkd.in/1",
+     "Organic",
+     "",
+     "Ana",
+     "11/03/2026",
+     "",
+     "",
+     "All",
+     "1,234",
+     "",
+     "",
+     "45",
+     "0.03",
+     "20",
+     "4",
+     "2",
+     "0",
+     "0.05",
+     "Image"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "نشر عربي",
+     "https://lnkd.in/2",
+     "Organic",
+     "Q4",
+     "Ana",
+     "11/14/2026",
+     "",
+     "",
+     "All",
+     "300",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Text"
+    ]
+   ]
+  ],
+  "out": {
+   "ok": {
+    "rows": [
+     [
+      "date",
+      "platform",
+      "post_id",
+      "reach",
+      "impressions",
+      "engagements",
+      "link_clicks",
+      "campaign",
+      "text"
+     ],
+     [
+      "11/03/2026",
+      "linkedin",
+      "https://lnkd.in/1",
+      "1,234",
+      "1,234",
+      "26",
+      "45",
+      "",
+      "Spring launch new app"
+     ],
+     [
+      "11/14/2026",
+      "linkedin",
+      "https://lnkd.in/2",
+      "300",
+      "300",
+      "0",
+      "",
+      "Q4",
+      "نشر عربي"
+     ]
+    ],
+    "plat": "linkedin",
+    "dflt": "mdy"
+   }
+  }
+ },
+ {
+  "fn": "platformMap",
+  "in": [
+   "en",
+   [
+    [
+     "Date",
+     "Impressions (organic)",
+     "Impressions (sponsored)"
+    ],
+    [
+     "11/01/2026",
+     "10",
+     "0"
+    ]
+   ]
+  ],
+  "out": {
+   "err": "This is the daily “Metrics” sheet of a LinkedIn export. BrandPilot reads the “All posts” sheet — add the Excel file as downloaded, or that sheet saved as CSV."
+  }
+ },
+ {
+  "fn": "platformMap",
+  "in": [
+   "ar",
+   [
+    [
+     "Date",
+     "Impressions (organic)",
+     "Impressions (sponsored)"
+    ],
+    [
+     "11/01/2026",
+     "10",
+     "0"
+    ]
+   ]
+  ],
+  "out": {
+   "err": "هذه ورقة «Metrics» اليومية من تصدير LinkedIn. BrandPilot يقرأ ورقة «All posts» — أضف ملف Excel كما تم تنزيله، أو تلك الورقة محفوظة كملف CSV."
+  }
+ },
+ {
+  "fn": "platformMap",
+  "in": [
+   "en",
+   [
+    [
+     "Post ID",
+     "Publish time",
+     "Account username",
+     "Reach",
+     "Date",
+     "Likes"
+    ],
+    [
+     "1",
+     "11/02/2026 10:00",
+     "x",
+     "5",
+     "11/02/2026",
+     "1"
+    ]
+   ]
+  ],
+  "out": {
+   "err": "This Instagram file has numbers per day, not per post. BrandPilot reads the post-level export (one row per post, “Date” = Lifetime)."
+  }
+ },
+ {
+  "fn": "platformMap",
+  "in": [
+   "ar",
+   [
+    [
+     "Post ID",
+     "Publish time",
+     "Account username",
+     "Reach",
+     "Date",
+     "Likes"
+    ],
+    [
+     "1",
+     "11/02/2026 10:00",
+     "x",
+     "5",
+     "11/02/2026",
+     "1"
+    ]
+   ]
+  ],
+  "out": {
+   "err": "هذا الملف من إنستجرام يحوي أرقاماً لكل يوم وليس لكل منشور. يقرأ BrandPilot تصدير المنشورات (صف لكل منشور، «Date» = Lifetime)."
+  }
+ },
+ {
+  "fn": "platformMap",
+  "in": [
+   "en",
+   [
+    [
+     "date",
+     "platform",
+     "reach",
+     "engagements"
+    ],
+    [
+     "2026-11-01",
+     "facebook",
+     "1",
+     "2"
+    ]
+   ]
+  ],
+  "out": {
+   "ok": null
+  }
+ },
+ {
+  "fn": "platformMap",
+  "in": [
+   "ar",
+   [
+    [
+     "date",
+     "platform",
+     "reach",
+     "engagements"
+    ],
+    [
+     "2026-11-01",
+     "facebook",
+     "1",
+     "2"
+    ]
+   ]
+  ],
+  "out": {
+   "ok": null
+  }
+ },
+ {
+  "fn": "impPl",
+  "in": [
+   {
+    "plat": "linkedin"
+   }
+  ],
+  "out": [
+   "linkedin"
+  ]
+ },
+ {
+  "fn": "impPl",
+  "in": [
+   {
+    "plats": [
+     "facebook",
+     ""
+    ]
+   }
+  ],
+  "out": [
+   "facebook",
+   ""
+  ]
+ },
+ {
+  "fn": "impPl",
+  "in": [
+   {
+    "kind": "ga4"
+   }
+  ],
+  "out": null
+ },
+ {
+  "fn": "impOn",
+  "in": [
+   {
+    "plats": [
+     "facebook"
+    ]
+   },
+   "instagram"
+  ],
+  "out": false
+ },
+ {
+  "fn": "impOn",
+  "in": [
+   {
+    "plats": [
+     "facebook"
+    ]
+   },
+   "facebook"
+  ],
+  "out": true
+ },
+ {
+  "fn": "impOn",
+  "in": [
+   {
+    "kind": "meta"
+   },
+   "linkedin"
+  ],
+  "out": true
+ },
+ {
+  "fn": "kindLbl",
+  "in": [
+   "en",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0,
+    "plats": [
+     "facebook",
+     "instagram"
+    ]
+   }
+  ],
+  "out": "Facebook + Instagram"
+ },
+ {
+  "fn": "kindLbl",
+  "in": [
+   "ar",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0,
+    "plats": [
+     "facebook",
+     "instagram"
+    ]
+   }
+  ],
+  "out": "فيسبوك + إنستجرام"
+ },
+ {
+  "fn": "kindLbl",
+  "in": [
+   "en",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0,
+    "plats": []
+   }
+  ],
+  "out": "social post"
+ },
+ {
+  "fn": "kindLbl",
+  "in": [
+   "ar",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0,
+    "plats": []
+   }
+  ],
+  "out": "social post"
+ },
+ {
+  "fn": "kindLbl",
+  "in": [
+   "en",
+   {
+    "kind": "ga4"
+   }
+  ],
+  "out": "GA4"
+ },
+ {
+  "fn": "kindLbl",
+  "in": [
+   "ar",
+   {
+    "kind": "ga4"
+   }
+  ],
+  "out": "GA4"
+ },
+ {
+  "fn": "kindLbl",
+  "in": [
+   "en",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0,
+    "plats": [
+     "",
+     "x"
+    ]
+   }
+  ],
+  "out": "x"
+ },
+ {
+  "fn": "kindLbl",
+  "in": [
+   "ar",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0,
+    "plats": [
+     "",
+     "x"
+    ]
+   }
+  ],
+  "out": "x"
+ },
+ {
+  "fn": "cardNote",
+  "in": [
+   "en",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0,
+    "plats": [
+     "facebook",
+     "instagram"
+    ]
+   },
+   "facebook"
+  ],
+  "out": " Rows of Instagram in this file were filed under their own platform, not under Facebook."
+ },
+ {
+  "fn": "cardNote",
+  "in": [
+   "ar",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0,
+    "plats": [
+     "facebook",
+     "instagram"
+    ]
+   },
+   "facebook"
+  ],
+  "out": " صفوف إنستجرام في هذا الملف وُضعت ضمن منصتها، وليس ضمن فيسبوك."
+ },
+ {
+  "fn": "cardNote",
+  "in": [
+   "en",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0,
+    "plats": [
+     "facebook"
+    ]
+   },
+   "facebook"
+  ],
+  "out": ""
+ },
+ {
+  "fn": "cardNote",
+  "in": [
+   "ar",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0,
+    "plats": [
+     "facebook"
+    ]
+   },
+   "facebook"
+  ],
+  "out": ""
+ },
+ {
+  "fn": "cardNote",
+  "in": [
+   "en",
+   {
+    "kind": "ga4"
+   },
+   "facebook"
+  ],
+  "out": ""
+ },
+ {
+  "fn": "cardNote",
+  "in": [
+   "ar",
+   {
+    "kind": "ga4"
+   },
+   "facebook"
+  ],
+  "out": ""
+ },
+ {
+  "fn": "cardNote",
+  "in": [
+   "en",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0,
+    "plats": [
+     "instagram"
+    ]
+   },
+   ""
+  ],
+  "out": ""
+ },
+ {
+  "fn": "cardNote",
+  "in": [
+   "ar",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0,
+    "plats": [
+     "instagram"
+    ]
+   },
+   ""
+  ],
+  "out": ""
+ },
+ {
+  "fn": "impInfo",
+  "in": [
+   "en",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0,
+    "plat": "facebook",
+    "dord": "dmy",
+    "dassumed": true
+   }
+  ],
+  "out": "Recognised as a Facebook post export. “Viewers” is used as reach, “Views” as impressions and the file’s own “Interactions” total as engagements; link clicks come from the file. The numbers are the totals up to the export, not per day. Facebook exports no post id, so a later live sync cannot replace these rows. Dates read as day/month/year — the file does not show which comes first. If it is month/day, export the dates as YYYY-MM-DD and import again."
+ },
+ {
+  "fn": "impInfo",
+  "in": [
+   "ar",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0,
+    "plat": "facebook",
+    "dord": "dmy",
+    "dassumed": true
+   }
+  ],
+  "out": "تم التعرّف عليه كتصدير منشورات فيسبوك. «Viewers» يُستخدم كالوصول و«Views» كمرات الظهور وإجمالي «Interactions» في الملف كالتفاعلات؛ ونقرات الروابط من الملف. الأرقام إجمالية حتى وقت التصدير وليست يومية. لا يصدّر فيسبوك معرّف المنشور، لذلك لا تستطيع مزامنة مباشرة لاحقة استبدال هذه الصفوف. قُرئت التواريخ بترتيب يوم/شهر/سنة — الملف لا يبيّن أيهما أولاً. إن كان شهر/يوم فصدّر التواريخ بصيغة YYYY-MM-DD واستورد من جديد."
+ },
+ {
+  "fn": "impInfo",
+  "in": [
+   "en",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0,
+    "plat": "instagram",
+    "dord": "mdy",
+    "dassumed": true
+   }
+  ],
+  "out": "Recognised as an Instagram post export (Date = Lifetime, so the numbers are totals up to the export, not per day). Views are used as impressions; engagements = likes + comments + shares + saves (follows are not counted); the file has no link clicks. Dates read as month/day/year (the order this platform exports)."
+ },
+ {
+  "fn": "impInfo",
+  "in": [
+   "ar",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0,
+    "plat": "instagram",
+    "dord": "mdy",
+    "dassumed": true
+   }
+  ],
+  "out": "تم التعرّف عليه كتصدير منشورات إنستجرام (Date = Lifetime، فالأرقام إجمالية حتى وقت التصدير وليست يومية). المشاهدات تُستخدم كمرات الظهور؛ التفاعلات = الإعجابات + التعليقات + المشاركات + الحفظ (المتابعات لا تُحسب)؛ ولا توجد نقرات روابط في الملف. قُرئت التواريخ بترتيب شهر/يوم/سنة (الترتيب الذي تصدّره هذه المنصة)."
+ },
+ {
+  "fn": "impInfo",
+  "in": [
+   "en",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0,
+    "plat": "linkedin",
+    "dord": "mdy"
+   }
+  ],
+  "out": "Recognised as a LinkedIn page export (“All posts”). Reach is set to impressions because LinkedIn exports no reach; engagements = likes + comments + reposts; link clicks = LinkedIn “Clicks”, which counts every click on the post. Dates read as month/day/year (the file shows it)."
+ },
+ {
+  "fn": "impInfo",
+  "in": [
+   "ar",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0,
+    "plat": "linkedin",
+    "dord": "mdy"
+   }
+  ],
+  "out": "تم التعرّف عليه كتصدير صفحة LinkedIn («All posts»). الوصول يساوي مرات الظهور لأن LinkedIn لا يصدّر الوصول؛ التفاعلات = الإعجابات + التعليقات + إعادات النشر؛ نقرات الروابط = «Clicks» في LinkedIn وهي تحسب كل نقرة على المنشور. قُرئت التواريخ بترتيب شهر/يوم/سنة (يدل عليه الملف)."
+ },
+ {
+  "fn": "impInfo",
+  "in": [
+   "en",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0,
+    "dord": "dmy"
+   }
+  ],
+  "out": "Dates read as day/month/year (the file shows it)."
+ },
+ {
+  "fn": "impInfo",
+  "in": [
+   "ar",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0,
+    "dord": "dmy"
+   }
+  ],
+  "out": "قُرئت التواريخ بترتيب يوم/شهر/سنة (يدل عليه الملف)."
+ },
+ {
+  "fn": "impInfo",
+  "in": [
+   "en",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0
+   }
+  ],
+  "out": ""
+ },
+ {
+  "fn": "impInfo",
+  "in": [
+   "ar",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0
+   }
+  ],
+  "out": ""
+ },
+ {
+  "fn": "impDate",
+  "in": [
+   "en",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0,
+    "dord": "mdy",
+    "dassumed": true
+   }
+  ],
+  "out": "Dates read as month/day/year (the order this platform exports)."
+ },
+ {
+  "fn": "impDate",
+  "in": [
+   "ar",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0,
+    "dord": "mdy",
+    "dassumed": true
+   }
+  ],
+  "out": "قُرئت التواريخ بترتيب شهر/يوم/سنة (الترتيب الذي تصدّره هذه المنصة)."
+ },
+ {
+  "fn": "impDate",
+  "in": [
+   "en",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0,
+    "dord": "mdy"
+   }
+  ],
+  "out": "Dates read as month/day/year (the file shows it)."
+ },
+ {
+  "fn": "impDate",
+  "in": [
+   "ar",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0,
+    "dord": "mdy"
+   }
+  ],
+  "out": "قُرئت التواريخ بترتيب شهر/يوم/سنة (يدل عليه الملف)."
+ },
+ {
+  "fn": "impDate",
+  "in": [
+   "en",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0,
+    "dord": "dmy",
+    "dassumed": true
+   }
+  ],
+  "out": "Dates read as day/month/year — the file does not show which comes first. If it is month/day, export the dates as YYYY-MM-DD and import again."
+ },
+ {
+  "fn": "impDate",
+  "in": [
+   "ar",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0,
+    "dord": "dmy",
+    "dassumed": true
+   }
+  ],
+  "out": "قُرئت التواريخ بترتيب يوم/شهر/سنة — الملف لا يبيّن أيهما أولاً. إن كان شهر/يوم فصدّر التواريخ بصيغة YYYY-MM-DD واستورد من جديد."
+ },
+ {
+  "fn": "impDate",
+  "in": [
+   "en",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0,
+    "dord": "dmy"
+   }
+  ],
+  "out": "Dates read as day/month/year (the file shows it)."
+ },
+ {
+  "fn": "impDate",
+  "in": [
+   "ar",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0,
+    "dord": "dmy"
+   }
+  ],
+  "out": "قُرئت التواريخ بترتيب يوم/شهر/سنة (يدل عليه الملف)."
+ },
+ {
+  "fn": "impDate",
+  "in": [
+   "en",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0
+   }
+  ],
+  "out": ""
+ },
+ {
+  "fn": "impDate",
+  "in": [
+   "ar",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0
+   }
+  ],
+  "out": ""
+ },
+ {
+  "fn": "impWhy",
+  "in": [
+   "en",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {
+     "date": 2,
+     "number": 1
+    },
+    "capped": 0
+   }
+  ],
+  "out": "2 × invalid date, 1 × not a number"
+ },
+ {
+  "fn": "impWhy",
+  "in": [
+   "ar",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {
+     "date": 2,
+     "number": 1
+    },
+    "capped": 0
+   }
+  ],
+  "out": "2 × تاريخ غير صالح، 1 × ليس رقماً"
+ },
+ {
+  "fn": "impWhy",
+  "in": [
+   "en",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {
+     "required": 1,
+     "negative": 3
+    },
+    "capped": 0
+   }
+  ],
+  "out": "1 × required value missing, 3 × negative number"
+ },
+ {
+  "fn": "impWhy",
+  "in": [
+   "ar",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {
+     "required": 1,
+     "negative": 3
+    },
+    "capped": 0
+   }
+  ],
+  "out": "1 × قيمة مطلوبة ناقصة، 3 × رقم سالب"
+ },
+ {
+  "fn": "impWhy",
+  "in": [
+   "en",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0
+   }
+  ],
+  "out": ""
+ },
+ {
+  "fn": "impWhy",
+  "in": [
+   "ar",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0
+   }
+  ],
+  "out": ""
+ },
+ {
+  "fn": "impNote",
+  "in": [
+   "en",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 3,
+    "why": {
+     "date": 3
+    },
+    "capped": 0
+   }
+  ],
+  "out": " 3 row(s) skipped (3 × invalid date)."
+ },
+ {
+  "fn": "impNote",
+  "in": [
+   "ar",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 3,
+    "why": {
+     "date": 3
+    },
+    "capped": 0
+   }
+  ],
+  "out": " تم تجاوز 3 صف (3 × تاريخ غير صالح)."
+ },
+ {
+  "fn": "impNote",
+  "in": [
+   "en",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 12
+   }
+  ],
+  "out": " 12 row(s) not imported: a dataset holds at most 5,000 rows."
+ },
+ {
+  "fn": "impNote",
+  "in": [
+   "ar",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 12
+   }
+  ],
+  "out": " لم يُستورد 12 صف: الحد الأقصى للمجموعة 5,000 صف."
+ },
+ {
+  "fn": "impNote",
+  "in": [
+   "en",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 1,
+    "why": {
+     "required": 1
+    },
+    "capped": 2,
+    "plat": "linkedin",
+    "dord": "mdy"
+   }
+  ],
+  "out": " Recognised as a LinkedIn page export (“All posts”). Reach is set to impressions because LinkedIn exports no reach; engagements = likes + comments + reposts; link clicks = LinkedIn “Clicks”, which counts every click on the post. Dates read as month/day/year (the file shows it). 1 row(s) skipped (1 × required value missing). 2 row(s) not imported: a dataset holds at most 5,000 rows."
+ },
+ {
+  "fn": "impNote",
+  "in": [
+   "ar",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 1,
+    "why": {
+     "required": 1
+    },
+    "capped": 2,
+    "plat": "linkedin",
+    "dord": "mdy"
+   }
+  ],
+  "out": " تم التعرّف عليه كتصدير صفحة LinkedIn («All posts»). الوصول يساوي مرات الظهور لأن LinkedIn لا يصدّر الوصول؛ التفاعلات = الإعجابات + التعليقات + إعادات النشر؛ نقرات الروابط = «Clicks» في LinkedIn وهي تحسب كل نقرة على المنشور. قُرئت التواريخ بترتيب شهر/يوم/سنة (يدل عليه الملف). تم تجاوز 1 صف (1 × قيمة مطلوبة ناقصة). لم يُستورد 2 صف: الحد الأقصى للمجموعة 5,000 صف."
+ },
+ {
+  "fn": "impNote",
+  "in": [
+   "en",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0
+   }
+  ],
+  "out": ""
+ },
+ {
+  "fn": "impNote",
+  "in": [
+   "ar",
+   {
+    "kind": "meta",
+    "rows": 10,
+    "skipped": 0,
+    "why": {},
+    "capped": 0
+   }
+  ],
+  "out": ""
+ },
+ {
+  "fn": "SCH",
+  "in": [],
+  "out": {
+   "meta": {
+    "req": [
+     "date",
+     "platform",
+     "reach",
+     "engagements"
+    ],
+    "opt": [
+     "post_id",
+     "theme",
+     "language",
+     "impressions",
+     "link_clicks",
+     "spend",
+     "campaign",
+     "text",
+     "hour",
+     "htz"
+    ],
+    "num": [
+     "reach",
+     "impressions",
+     "engagements",
+     "link_clicks",
+     "spend"
+    ],
+    "en": "Social posts (Facebook, Instagram, LinkedIn)",
+    "ar": "منشورات السوشيال (فيسبوك وإنستجرام وLinkedIn)"
+   },
+   "ga4": {
+    "req": [
+     "date",
+     "channel",
+     "sessions"
+    ],
+    "opt": [
+     "landing_page",
+     "device",
+     "engaged_sessions",
+     "enquiries",
+     "campaign"
+    ],
+    "num": [
+     "sessions",
+     "engaged_sessions",
+     "enquiries"
+    ],
+    "en": "Google Analytics 4 — website traffic",
+    "ar": "جوجل أناليتكس 4 — زيارات الموقع"
+   },
+   "gsc": {
+    "req": [
+     "date",
+     "query",
+     "clicks",
+     "impressions"
+    ],
+    "opt": [
+     "page",
+     "position"
+    ],
+    "num": [
+     "clicks",
+     "impressions",
+     "position"
+    ],
+    "en": "Google Search Console — queries",
+    "ar": "جوجل سيرش كونسول — عبارات البحث"
+   },
+   "leads": {
+    "req": [
+     "date",
+     "status"
+    ],
+    "opt": [
+     "source",
+     "campaign",
+     "segment"
+    ],
+    "num": [],
+    "en": "Leads / CRM export",
+    "ar": "العملاء المحتملون / تصدير CRM"
+   }
+  }
+ }
+]

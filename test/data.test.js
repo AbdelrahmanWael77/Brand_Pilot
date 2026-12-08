@@ -211,3 +211,11 @@ test('cleanRow: Meta rows keep a valid publish hour and its zone; a bad hour is 
   }
   assert.equal('htz' in cleanRow('meta', { ...base, htz: 'x'.repeat(65) }), false);
 });
+
+test('server schemas are the shared schemas (shared/dataSchemas.ts)', async () => {
+  const shared = await import('../shared/dataSchemas.ts');
+  const server = await import('../server/data.js');
+  assert.deepEqual(server.SCHEMAS, shared.SCHEMAS);
+  assert.deepEqual(server.KINDS, shared.KINDS);
+  assert.equal(server.isRealDate, shared.isRealDate);
+});
