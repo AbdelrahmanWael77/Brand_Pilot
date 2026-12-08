@@ -2,6 +2,10 @@
    fixtureCSV). Deterministic: same company + phase → same CSV text, which then goes through the normal import.
    Golden-tested (golden/dataImport.json). */
 import { addDays, rng } from './format.ts';
+import type { Company } from '../state/company.ts';
+import type { Kind } from './dataParse.ts';
+import { importData } from './dataImport.ts';
+import { learn } from './results.ts';
 
 export type DemoCo = 'flownest' | 'baytolive';
 type Src = [string, number, number];
@@ -95,4 +99,12 @@ export function fixtureCSV(co: DemoCo, phase: 'base' | 'camp', slug?: string | n
   }
   const csv = (a: Cell[][]) => (a.length > 1 ? a.map((x) => x.join(',')).join('\n') : '');
   return { meta: csv(M), ga4: csv(G), gsc: csv(Q), leads: csv(Ld) };
+}
+
+/** Imports the demo company's synthetic results for a phase (all kinds except `skip`), then updates the learning log
+ *  (loadFixtures 5010). */
+export function loadFixtures(c: Company, phase: 'base' | 'camp', slug: string | null | undefined, skip: Kind | null | undefined, L: (en: string, ar?: string) => string, arab = false): void {
+  const fx = fixtureCSV(c.demo as DemoCo, phase, slug);
+  (Object.entries(fx) as [Kind, string][]).forEach(([k, t]) => { if (t && k !== skip) importData(c, t, 'fixture', `synthetic-${c.demo}-${phase}-${k}.csv`, k, L, arab); });
+  learn(c, L, arab);
 }

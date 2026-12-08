@@ -1,0 +1,1469 @@
+[
+ {
+  "fn": "loadFixtures",
+  "in": [
+   "flownest",
+   true,
+   "en",
+   {}
+  ],
+  "out": {
+   "imports": [
+    {
+     "id": "ipy2zpmf",
+     "kind": "leads",
+     "rows": 69,
+     "skipped": 0,
+     "why": {
+      "date": 0,
+      "required": 0,
+      "number": 0,
+      "negative": 0
+     },
+     "capped": 0,
+     "sig": "3007.ay968",
+     "origin": "fixture",
+     "fname": "synthetic-flownest-camp-leads.csv",
+     "at": 1796637600000,
+     "from": "2026-10-19",
+     "to": "2026-11-08",
+     "cols": [
+      "date",
+      "source",
+      "campaign",
+      "segment",
+      "status"
+     ]
+    },
+    {
+     "id": "im28lyek",
+     "kind": "gsc",
+     "rows": 168,
+     "skipped": 0,
+     "why": {
+      "date": 0,
+      "required": 0,
+      "number": 0,
+      "negative": 0
+     },
+     "capped": 0,
+     "sig": "8140.naftau",
+     "origin": "fixture",
+     "fname": "synthetic-flownest-camp-gsc.csv",
+     "at": 1796637600000,
+     "from": "2026-10-19",
+     "to": "2026-11-08",
+     "cols": [
+      "date",
+      "query",
+      "page",
+      "clicks",
+      "impressions",
+      "position"
+     ]
+    },
+    {
+     "id": "ia4b5xvt",
+     "kind": "ga4",
+     "rows": 546,
+     "skipped": 0,
+     "why": {
+      "date": 0,
+      "required": 0,
+      "number": 0,
+      "negative": 0
+     },
+     "capped": 0,
+     "sig": "26804.1ndsuv0",
+     "origin": "fixture",
+     "fname": "synthetic-flownest-camp-ga4.csv",
+     "at": 1796637600000,
+     "from": "2026-10-19",
+     "to": "2026-11-08",
+     "cols": [
+      "date",
+      "channel",
+      "landing_page",
+      "device",
+      "sessions",
+      "engaged_sessions",
+      "enquiries",
+      "campaign"
+     ]
+    },
+    {
+     "id": "iyv0n0fe",
+     "kind": "meta",
+     "rows": 30,
+     "skipped": 0,
+     "why": {
+      "date": 0,
+      "required": 0,
+      "number": 0,
+      "negative": 0
+     },
+     "capped": 0,
+     "sig": "1943.zuprgv",
+     "origin": "fixture",
+     "fname": "synthetic-flownest-camp-meta.csv",
+     "at": 1796637600000,
+     "from": "2026-10-19",
+     "to": "2026-11-08",
+     "cols": [
+      "date",
+      "platform",
+      "post_id",
+      "theme",
+      "language",
+      "reach",
+      "impressions",
+      "engagements",
+      "link_clicks",
+      "spend",
+      "campaign"
+     ],
+     "plats": [
+      "facebook",
+      "instagram"
+     ]
+    },
+    {
+     "id": "izbfwwgp",
+     "kind": "leads",
+     "rows": 151,
+     "skipped": 0,
+     "why": {
+      "date": 0,
+      "required": 0,
+      "number": 0,
+      "negative": 0
+     },
+     "capped": 0,
+     "sig": "5593.170xz9t",
+     "origin": "fixture",
+     "fname": "synthetic-flownest-base-leads.csv",
+     "at": 1796637600000,
+     "from": "2026-07-27",
+     "to": "2026-10-18",
+     "cols": [
+      "date",
+      "source",
+      "campaign",
+      "segment",
+      "status"
+     ]
+    },
+    {
+     "id": "iizkkhjr",
+     "kind": "gsc",
+     "rows": 672,
+     "skipped": 0,
+     "why": {
+      "date": 0,
+      "required": 0,
+      "number": 0,
+      "negative": 0
+     },
+     "capped": 0,
+     "sig": "32446.1wcurxo",
+     "origin": "fixture",
+     "fname": "synthetic-flownest-base-gsc.csv",
+     "at": 1796637600000,
+     "from": "2026-07-27",
+     "to": "2026-10-18",
+     "cols": [
+      "date",
+      "query",
+      "page",
+      "clicks",
+      "impressions",
+      "position"
+     ]
+    },
+    {
+     "id": "i03jmylj",
+     "kind": "ga4",
+     "rows": 1680,
+     "skipped": 0,
+     "why": {
+      "date": 0,
+      "required": 0,
+      "number": 0,
+      "negative": 0
+     },
+     "capped": 0,
+     "sig": "75184.1yfaxua",
+     "origin": "fixture",
+     "fname": "synthetic-flownest-base-ga4.csv",
+     "at": 1796637600000,
+     "from": "2026-07-27",
+     "to": "2026-10-18",
+     "cols": [
+      "date",
+      "channel",
+      "landing_page",
+      "device",
+      "sessions",
+      "engaged_sessions",
+      "enquiries",
+      "campaign"
+     ]
+    },
+    {
+     "id": "imkorf98",
+     "kind": "meta",
+     "rows": 56,
+     "skipped": 0,
+     "why": {
+      "date": 0,
+      "required": 0,
+      "number": 0,
+      "negative": 0
+     },
+     "capped": 0,
+     "sig": "3313.11oj1xc",
+     "origin": "fixture",
+     "fname": "synthetic-flownest-base-meta.csv",
+     "at": 1796637600000,
+     "from": "2026-07-27",
+     "to": "2026-10-18",
+     "cols": [
+      "date",
+      "platform",
+      "post_id",
+      "theme",
+      "language",
+      "reach",
+      "impressions",
+      "engagements",
+      "link_clicks",
+      "spend",
+      "campaign"
+     ],
+     "plats": [
+      "facebook",
+      "instagram"
+     ]
+    }
+   ],
+   "learn": [
+    {
+     "at": 1796637600000,
+     "slug": "spring-push",
+     "name": "Spring push",
+     "sig": "1410|31|12",
+     "v": "continue",
+     "ev": [
+      "Campaign enquiry rate 1.84% vs non-campaign 1.27%",
+      "Qualified share 26% of 31 campaign leads vs 31% for other leads"
+     ],
+     "evA": [
+      "معدل استفسار الحملة 1.84% مقابل 1.27% لغير الحملة",
+      "نسبة المؤهلين 26% من 31 عميل للحملة مقابل 31% للبقية"
+     ],
+     "adv": [
+      "Fix the mobile enquiry path on the campaign landing page",
+      "Shift effort toward Facebook; tighten targeting on Instagram",
+      "Lead with the Arabic creative",
+      "Track cost per qualified lead, not cost per lead"
+     ]
+    }
+   ],
+   "activity": [
+    {
+     "t": 1796637600000,
+     "type": "learn",
+     "en": "Evaluated “Spring push” against imported results",
+     "ar": "تم تقييم «Spring push» مقابل النتائج المستوردة"
+    },
+    {
+     "t": 1796637600000,
+     "type": "import",
+     "en": "Imported 69 LEADS rows from “synthetic-flownest-camp-leads.csv”",
+     "ar": "تم استيراد 69 صف (LEADS) من «synthetic-flownest-camp-leads.csv»"
+    },
+    {
+     "t": 1796637600000,
+     "type": "import",
+     "en": "Imported 168 GSC rows from “synthetic-flownest-camp-gsc.csv”",
+     "ar": "تم استيراد 168 صف (GSC) من «synthetic-flownest-camp-gsc.csv»"
+    },
+    {
+     "t": 1796637600000,
+     "type": "import",
+     "en": "Imported 546 GA4 rows from “synthetic-flownest-camp-ga4.csv”",
+     "ar": "تم استيراد 546 صف (GA4) من «synthetic-flownest-camp-ga4.csv»"
+    },
+    {
+     "t": 1796637600000,
+     "type": "import",
+     "en": "Imported 30 META rows from “synthetic-flownest-camp-meta.csv”",
+     "ar": "تم استيراد 30 صف (META) من «synthetic-flownest-camp-meta.csv»"
+    },
+    {
+     "t": 1796637600000,
+     "type": "import",
+     "en": "Imported 151 LEADS rows from “synthetic-flownest-base-leads.csv”",
+     "ar": "تم استيراد 151 صف (LEADS) من «synthetic-flownest-base-leads.csv»"
+    },
+    {
+     "t": 1796637600000,
+     "type": "import",
+     "en": "Imported 672 GSC rows from “synthetic-flownest-base-gsc.csv”",
+     "ar": "تم استيراد 672 صف (GSC) من «synthetic-flownest-base-gsc.csv»"
+    },
+    {
+     "t": 1796637600000,
+     "type": "import",
+     "en": "Imported 1680 GA4 rows from “synthetic-flownest-base-ga4.csv”",
+     "ar": "تم استيراد 1680 صف (GA4) من «synthetic-flownest-base-ga4.csv»"
+    },
+    {
+     "t": 1796637600000,
+     "type": "import",
+     "en": "Imported 56 META rows from “synthetic-flownest-base-meta.csv”",
+     "ar": "تم استيراد 56 صف (META) من «synthetic-flownest-base-meta.csv»"
+    }
+   ],
+   "counts": {
+    "meta": 86,
+    "ga4": 2226,
+    "gsc": 840,
+    "leads": 220
+   }
+  }
+ },
+ {
+  "fn": "loadFixtures",
+  "in": [
+   "baytolive",
+   false,
+   "en",
+   {}
+  ],
+  "out": {
+   "imports": [
+    {
+     "id": "iizkkhjr",
+     "kind": "leads",
+     "rows": 98,
+     "skipped": 0,
+     "why": {
+      "date": 0,
+      "required": 0,
+      "number": 0,
+      "negative": 0
+     },
+     "capped": 0,
+     "sig": "3929.b7t0ag",
+     "origin": "fixture",
+     "fname": "synthetic-baytolive-base-leads.csv",
+     "at": 1796637600000,
+     "from": "2026-07-27",
+     "to": "2026-10-18",
+     "cols": [
+      "date",
+      "source",
+      "campaign",
+      "segment",
+      "status"
+     ]
+    },
+    {
+     "id": "i03jmylj",
+     "kind": "ga4",
+     "rows": 1343,
+     "skipped": 0,
+     "why": {
+      "date": 0,
+      "required": 0,
+      "number": 0,
+      "negative": 0
+     },
+     "capped": 0,
+     "sig": "58170.1243cwq",
+     "origin": "fixture",
+     "fname": "synthetic-baytolive-base-ga4.csv",
+     "at": 1796637600000,
+     "from": "2026-07-27",
+     "to": "2026-10-18",
+     "cols": [
+      "date",
+      "channel",
+      "landing_page",
+      "device",
+      "sessions",
+      "engaged_sessions",
+      "enquiries",
+      "campaign"
+     ]
+    },
+    {
+     "id": "imkorf98",
+     "kind": "meta",
+     "rows": 72,
+     "skipped": 0,
+     "why": {
+      "date": 0,
+      "required": 0,
+      "number": 0,
+      "negative": 0
+     },
+     "capped": 0,
+     "sig": "4245.d6flad",
+     "origin": "fixture",
+     "fname": "synthetic-baytolive-base-meta.csv",
+     "at": 1796637600000,
+     "from": "2026-07-27",
+     "to": "2026-10-18",
+     "cols": [
+      "date",
+      "platform",
+      "post_id",
+      "theme",
+      "language",
+      "reach",
+      "impressions",
+      "engagements",
+      "link_clicks",
+      "spend",
+      "campaign"
+     ],
+     "plats": [
+      "facebook",
+      "instagram"
+     ]
+    }
+   ],
+   "learn": [],
+   "activity": [
+    {
+     "t": 1796637600000,
+     "type": "import",
+     "en": "Imported 98 LEADS rows from “synthetic-baytolive-base-leads.csv”",
+     "ar": "تم استيراد 98 صف (LEADS) من «synthetic-baytolive-base-leads.csv»"
+    },
+    {
+     "t": 1796637600000,
+     "type": "import",
+     "en": "Imported 1343 GA4 rows from “synthetic-baytolive-base-ga4.csv”",
+     "ar": "تم استيراد 1343 صف (GA4) من «synthetic-baytolive-base-ga4.csv»"
+    },
+    {
+     "t": 1796637600000,
+     "type": "import",
+     "en": "Imported 72 META rows from “synthetic-baytolive-base-meta.csv”",
+     "ar": "تم استيراد 72 صف (META) من «synthetic-baytolive-base-meta.csv»"
+    }
+   ],
+   "counts": {
+    "meta": 72,
+    "ga4": 1343,
+    "gsc": 0,
+    "leads": 98
+   }
+  }
+ },
+ {
+  "fn": "loadFixtures",
+  "in": [
+   "flownest",
+   true,
+   "ar",
+   {}
+  ],
+  "out": {
+   "learn": [
+    {
+     "at": 1796637600000,
+     "slug": "spring-push",
+     "name": "Spring push",
+     "sig": "1410|31|12",
+     "v": "continue",
+     "ev": [
+      "Campaign enquiry rate 1.84% vs non-campaign 1.27%",
+      "Qualified share 26% of 31 campaign leads vs 31% for other leads"
+     ],
+     "evA": [
+      "معدل استفسار الحملة 1.84% مقابل 1.27% لغير الحملة",
+      "نسبة المؤهلين 26% من 31 عميل للحملة مقابل 31% للبقية"
+     ],
+     "adv": [
+      "أصلح مسار الاستفسار على الموبايل في صفحة الحملة",
+      "حوّل الجهد نحو Facebook وضيّق الاستهداف على Instagram",
+      "اجعل التصميم العربي في المقدمة",
+      "تابع تكلفة العميل المؤهل لا تكلفة العميل المحتمل"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "fn": "metrics",
+  "in": [
+   "flownest",
+   true,
+   "en",
+   {}
+  ],
+  "out": {
+   "dataRange": [
+    "2026-07-27",
+    "2026-11-08"
+   ],
+   "tracked": true,
+   "periods": [
+    {
+     "cur": [
+      "2026-10-12",
+      "2026-11-08"
+     ],
+     "prev": [
+      "2026-09-14",
+      "2026-10-11"
+     ],
+     "len": 28
+    },
+    {
+     "cur": [
+      "2026-11-02",
+      "2026-11-08"
+     ],
+     "prev": [
+      "2026-10-26",
+      "2026-11-01"
+     ],
+     "len": 7
+    },
+    {
+     "cur": [
+      "2026-08-11",
+      "2026-11-08"
+     ],
+     "prev": null,
+     "len": 90
+    },
+    {
+     "cur": [
+      "2026-07-27",
+      "2026-11-08"
+     ],
+     "prev": null,
+     "len": 105
+    }
+   ],
+   "agg": [
+    {
+     "me": 86,
+     "g": 2226,
+     "s": 840,
+     "l": 220,
+     "reach": 159277,
+     "impr": 200597,
+     "eng": 5786,
+     "clicks": 1505,
+     "spend": 3000,
+     "sessions": 19280,
+     "enq": 253,
+     "sclicks": 3028,
+     "simpr": 85371,
+     "leads": 220,
+     "qual": 67,
+     "cust": 16
+    },
+    {
+     "me": 86,
+     "g": 2226,
+     "s": 840,
+     "l": 220,
+     "reach": 159277,
+     "impr": 200597,
+     "eng": 5786,
+     "clicks": 1505,
+     "spend": 3000,
+     "sessions": 19280,
+     "enq": 253,
+     "sclicks": 3028,
+     "simpr": 85371,
+     "leads": 220,
+     "qual": 67,
+     "cust": 16
+    },
+    {
+     "me": 12,
+     "g": 126,
+     "s": 0,
+     "l": 31,
+     "reach": 29940,
+     "impr": 38921,
+     "eng": 980,
+     "clicks": 442,
+     "spend": 3000,
+     "sessions": 1410,
+     "enq": 26,
+     "sclicks": 0,
+     "simpr": 0,
+     "leads": 31,
+     "qual": 8,
+     "cust": 4
+    }
+   ],
+   "brk": [
+    {
+     "n": "Organic Search",
+     "c": 420,
+     "a": 5750,
+     "b": 132,
+     "r": 0.022956521739130435
+    },
+    {
+     "n": "Direct",
+     "c": 420,
+     "a": 3337,
+     "b": 33,
+     "r": 0.009889121965837579
+    },
+    {
+     "n": "Organic Social",
+     "c": 462,
+     "a": 7050,
+     "b": 24,
+     "r": 0.003404255319148936
+    },
+    {
+     "n": "Referral",
+     "c": 420,
+     "a": 1154,
+     "b": 22,
+     "r": 0.019064124783362217
+    },
+    {
+     "n": "Email",
+     "c": 462,
+     "a": 1120,
+     "b": 28,
+     "r": 0.025
+    },
+    {
+     "n": "Paid Social",
+     "c": 42,
+     "a": 869,
+     "b": 14,
+     "r": 0.01611047180667434
+    }
+   ],
+   "brk1": [
+    {
+     "n": "facebook",
+     "c": 43,
+     "a": 95236,
+     "b": 0,
+     "r": 0
+    },
+    {
+     "n": "instagram",
+     "c": 43,
+     "a": 64041,
+     "b": 0,
+     "r": 0
+    }
+   ],
+   "leadBrk": [
+    {
+     "n": "Referral",
+     "c": 23,
+     "q": 12,
+     "cu": 2,
+     "r": 0.5217391304347826
+    },
+    {
+     "n": "Facebook",
+     "c": 60,
+     "q": 15,
+     "cu": 5,
+     "r": 0.25
+    },
+    {
+     "n": "Organic Search",
+     "c": 50,
+     "q": 21,
+     "cu": 4,
+     "r": 0.42
+    },
+    {
+     "n": "Instagram",
+     "c": 31,
+     "q": 3,
+     "cu": 1,
+     "r": 0.0967741935483871
+    },
+    {
+     "n": "Email",
+     "c": 3,
+     "q": 1,
+     "cu": 0,
+     "r": 0.3333333333333333
+    }
+   ]
+  }
+ },
+ {
+  "fn": "metrics",
+  "in": [
+   "baytolive",
+   false,
+   "en",
+   {}
+  ],
+  "out": {
+   "dataRange": [
+    "2026-07-27",
+    "2026-10-18"
+   ],
+   "tracked": false,
+   "agg": {
+    "me": 72,
+    "g": 1343,
+    "s": 0,
+    "l": 98,
+    "reach": 136678,
+    "impr": 170861,
+    "eng": 10695,
+    "clicks": 822,
+    "spend": 0,
+    "sessions": 8371,
+    "enq": 0,
+    "sclicks": 0,
+    "simpr": 0,
+    "leads": 98,
+    "qual": 37,
+    "cust": 14
+   },
+   "leadBrk": [
+    {
+     "n": "Villa",
+     "c": 23,
+     "q": 15,
+     "cu": 5,
+     "r": 0.6521739130434783
+    },
+    {
+     "n": "Office",
+     "c": 20,
+     "q": 6,
+     "cu": 2,
+     "r": 0.3
+    },
+    {
+     "n": "Renovation",
+     "c": 22,
+     "q": 6,
+     "cu": 3,
+     "r": 0.2727272727272727
+    },
+    {
+     "n": "New apartment",
+     "c": 19,
+     "q": 7,
+     "cu": 3,
+     "r": 0.3684210526315789
+    }
+   ]
+  }
+ },
+ {
+  "fn": "campResult",
+  "in": [
+   "flownest",
+   true,
+   "en",
+   {}
+  ],
+  "out": [
+   {
+    "R": {
+     "a": {
+      "me": 12,
+      "g": 126,
+      "s": 0,
+      "l": 31,
+      "reach": 29940,
+      "impr": 38921,
+      "eng": 980,
+      "clicks": 442,
+      "spend": 3000,
+      "sessions": 1410,
+      "enq": 26,
+      "sclicks": 0,
+      "simpr": 0,
+      "leads": 31,
+      "qual": 8,
+      "cust": 4
+     },
+     "b": {
+      "me": 74,
+      "g": 2100,
+      "s": 840,
+      "l": 189,
+      "reach": 129337,
+      "impr": 161676,
+      "eng": 4806,
+      "clicks": 1063,
+      "spend": 0,
+      "sessions": 17870,
+      "enq": 227,
+      "sclicks": 3028,
+      "simpr": 85371,
+      "leads": 189,
+      "qual": 59,
+      "cust": 12
+     },
+     "er": 0.018439716312056736,
+     "br": 0.012702853945159485,
+     "qr": 0.25806451612903225,
+     "bq": 0.31216931216931215,
+     "v": "continue",
+     "dv": [
+      {
+       "n": "mobile",
+       "c": 63,
+       "a": 997,
+       "b": 7,
+       "r": 0.007021063189568706
+      },
+      {
+       "n": "desktop",
+       "c": 63,
+       "a": 413,
+       "b": 19,
+       "r": 0.04600484261501211
+      }
+     ],
+     "lang": [
+      {
+       "n": "en",
+       "er": 0.02799258643829488,
+       "cr": 0.013548923116252316,
+       "c": 6
+      },
+      {
+       "n": "ar",
+       "er": 0.03792066046316379,
+       "cr": 0.016091793185475406,
+       "c": 6
+      }
+     ],
+     "src": [
+      {
+       "n": "Email",
+       "c": 3,
+       "q": 1,
+       "cu": 0,
+       "r": 0.3333333333333333
+      },
+      {
+       "n": "Facebook",
+       "c": 15,
+       "q": 6,
+       "cu": 3,
+       "r": 0.4
+      },
+      {
+       "n": "Instagram",
+       "c": 13,
+       "q": 1,
+       "cu": 1,
+       "r": 0.07692307692307693
+      }
+     ],
+     "ch": [
+      {
+       "n": "Paid Social",
+       "c": 42,
+       "a": 869,
+       "b": 14,
+       "r": 0.01611047180667434
+      },
+      {
+       "n": "Organic Social",
+       "c": 42,
+       "a": 393,
+       "b": 8,
+       "r": 0.020356234096692113
+      },
+      {
+       "n": "Email",
+       "c": 42,
+       "a": 148,
+       "b": 4,
+       "r": 0.02702702702702703
+      }
+     ],
+     "cpl": 96.7741935483871,
+     "cpq": 375
+    },
+    "adv": [
+     {
+      "t": "Fix the mobile enquiry path on the campaign landing page",
+      "e": "Mobile: 997 visits, 0.70% enquiry rate. Desktop: 4.60%.",
+      "m": "Mobile enquiry rate on the landing page"
+     },
+     {
+      "t": "Shift effort toward Facebook; tighten targeting on Instagram",
+      "e": "Facebook: 40% qualified of 15 leads. Instagram: 8% of 13. Small samples — treat as a direction to test.",
+      "m": "Qualified share by source"
+     },
+     {
+      "t": "Lead with the Arabic creative",
+      "e": "Link clicks per reach — Arabic 1.61% (6 posts), English 1.35% (6 posts).",
+      "m": "Link clicks ÷ reach by language"
+     },
+     {
+      "t": "Track cost per qualified lead, not cost per lead",
+      "e": "Spend 3,000 SAR ÷ 31 leads = 97 SAR per lead; ÷ 8 qualified = 375 SAR per qualified lead. Attribution is by campaign tag, so organic and paid are mixed.",
+      "m": "Spend ÷ qualified leads"
+     }
+    ],
+    "verd": [
+     "Continue",
+     "b-ok"
+    ]
+   },
+   null
+  ]
+ },
+ {
+  "fn": "campResult",
+  "in": [
+   "baytolive",
+   true,
+   "en",
+   {
+    "currency": "AED"
+   }
+  ],
+  "out": [
+   {
+    "R": {
+     "a": {
+      "me": 12,
+      "g": 126,
+      "s": 0,
+      "l": 31,
+      "reach": 38032,
+      "impr": 49441,
+      "eng": 1256,
+      "clicks": 556,
+      "spend": 3000,
+      "sessions": 1415,
+      "enq": 0,
+      "sclicks": 0,
+      "simpr": 0,
+      "leads": 31,
+      "qual": 7,
+      "cust": 1
+     },
+     "b": {
+      "me": 90,
+      "g": 1679,
+      "s": 0,
+      "l": 125,
+      "reach": 168038,
+      "impr": 210063,
+      "eng": 12729,
+      "clicks": 1036,
+      "spend": 0,
+      "sessions": 10455,
+      "enq": 0,
+      "sclicks": 0,
+      "simpr": 0,
+      "leads": 125,
+      "qual": 44,
+      "cust": 15
+     },
+     "er": null,
+     "br": null,
+     "qr": 0.22580645161290322,
+     "bq": 0.352,
+     "v": "adjust",
+     "dv": [
+      {
+       "n": "mobile",
+       "c": 63,
+       "a": 984,
+       "b": 0,
+       "r": 0
+      },
+      {
+       "n": "desktop",
+       "c": 63,
+       "a": 431,
+       "b": 0,
+       "r": 0
+      }
+     ],
+     "lang": [
+      {
+       "n": "en",
+       "er": 0.028901414677276745,
+       "cr": 0.013262599469496022,
+       "c": 6
+      },
+      {
+       "n": "ar",
+       "er": 0.03676765650080257,
+       "cr": 0.01585072231139647,
+       "c": 6
+      }
+     ],
+     "src": [
+      {
+       "n": "Instagram DM",
+       "c": 20,
+       "q": 5,
+       "cu": 0,
+       "r": 0.25
+      },
+      {
+       "n": "Facebook",
+       "c": 7,
+       "q": 1,
+       "cu": 1,
+       "r": 0.14285714285714285
+      },
+      {
+       "n": "WhatsApp",
+       "c": 4,
+       "q": 1,
+       "cu": 0,
+       "r": 0.25
+      }
+     ],
+     "ch": [
+      {
+       "n": "Paid Social",
+       "c": 42,
+       "a": 875,
+       "b": 0,
+       "r": 0
+      },
+      {
+       "n": "Organic Social",
+       "c": 42,
+       "a": 382,
+       "b": 0,
+       "r": 0
+      },
+      {
+       "n": "Email",
+       "c": 42,
+       "a": 158,
+       "b": 0,
+       "r": 0
+      }
+     ],
+     "cpl": 96.7741935483871,
+     "cpq": 428.57142857142856
+    },
+    "adv": [
+     {
+      "t": "Add enquiry tracking to the landing page before spending more",
+      "e": "1,415 campaign visits and 0 enquiry events: the page cannot be evaluated.",
+      "m": "Enquiry events recorded"
+     },
+     {
+      "t": "Shift effort toward Instagram DM; tighten targeting on Facebook",
+      "e": "Instagram DM: 25% qualified of 20 leads. Facebook: 14% of 7. Small samples — treat as a direction to test.",
+      "m": "Qualified share by source"
+     },
+     {
+      "t": "Lead with the Arabic creative",
+      "e": "Link clicks per reach — Arabic 1.59% (6 posts), English 1.33% (6 posts).",
+      "m": "Link clicks ÷ reach by language"
+     },
+     {
+      "t": "Track cost per qualified lead, not cost per lead",
+      "e": "Spend 3,000 AED ÷ 31 leads = 97 AED per lead; ÷ 7 qualified = 429 AED per qualified lead. Attribution is by campaign tag, so organic and paid are mixed.",
+      "m": "Spend ÷ qualified leads"
+     }
+    ],
+    "verd": [
+     "Adjust",
+     "b-hyp"
+    ]
+   },
+   null
+  ]
+ },
+ {
+  "fn": "campResult",
+  "in": [
+   "flownest",
+   true,
+   "ar",
+   {}
+  ],
+  "out": [
+   {
+    "R": {
+     "a": {
+      "me": 12,
+      "g": 126,
+      "s": 0,
+      "l": 31,
+      "reach": 29940,
+      "impr": 38921,
+      "eng": 980,
+      "clicks": 442,
+      "spend": 3000,
+      "sessions": 1410,
+      "enq": 26,
+      "sclicks": 0,
+      "simpr": 0,
+      "leads": 31,
+      "qual": 8,
+      "cust": 4
+     },
+     "b": {
+      "me": 74,
+      "g": 2100,
+      "s": 840,
+      "l": 189,
+      "reach": 129337,
+      "impr": 161676,
+      "eng": 4806,
+      "clicks": 1063,
+      "spend": 0,
+      "sessions": 17870,
+      "enq": 227,
+      "sclicks": 3028,
+      "simpr": 85371,
+      "leads": 189,
+      "qual": 59,
+      "cust": 12
+     },
+     "er": 0.018439716312056736,
+     "br": 0.012702853945159485,
+     "qr": 0.25806451612903225,
+     "bq": 0.31216931216931215,
+     "v": "continue",
+     "dv": [
+      {
+       "n": "mobile",
+       "c": 63,
+       "a": 997,
+       "b": 7,
+       "r": 0.007021063189568706
+      },
+      {
+       "n": "desktop",
+       "c": 63,
+       "a": 413,
+       "b": 19,
+       "r": 0.04600484261501211
+      }
+     ],
+     "lang": [
+      {
+       "n": "en",
+       "er": 0.02799258643829488,
+       "cr": 0.013548923116252316,
+       "c": 6
+      },
+      {
+       "n": "ar",
+       "er": 0.03792066046316379,
+       "cr": 0.016091793185475406,
+       "c": 6
+      }
+     ],
+     "src": [
+      {
+       "n": "Email",
+       "c": 3,
+       "q": 1,
+       "cu": 0,
+       "r": 0.3333333333333333
+      },
+      {
+       "n": "Facebook",
+       "c": 15,
+       "q": 6,
+       "cu": 3,
+       "r": 0.4
+      },
+      {
+       "n": "Instagram",
+       "c": 13,
+       "q": 1,
+       "cu": 1,
+       "r": 0.07692307692307693
+      }
+     ],
+     "ch": [
+      {
+       "n": "Paid Social",
+       "c": 42,
+       "a": 869,
+       "b": 14,
+       "r": 0.01611047180667434
+      },
+      {
+       "n": "Organic Social",
+       "c": 42,
+       "a": 393,
+       "b": 8,
+       "r": 0.020356234096692113
+      },
+      {
+       "n": "Email",
+       "c": 42,
+       "a": 148,
+       "b": 4,
+       "r": 0.02702702702702703
+      }
+     ],
+     "cpl": 96.7741935483871,
+     "cpq": 375
+    },
+    "adv": [
+     {
+      "t": "أصلح مسار الاستفسار على الموبايل في صفحة الحملة",
+      "e": "الموبايل: 997 زيارة ومعدل استفسار 0.70%. الكمبيوتر: 4.60%.",
+      "m": "معدل استفسار الموبايل في صفحة الحملة"
+     },
+     {
+      "t": "حوّل الجهد نحو Facebook وضيّق الاستهداف على Instagram",
+      "e": "Facebook: 40% مؤهلون من 15. Instagram: 8% من 13. عينات صغيرة — اعتبرها اتجاهاً للاختبار.",
+      "m": "نسبة المؤهلين حسب المصدر"
+     },
+     {
+      "t": "اجعل التصميم العربي في المقدمة",
+      "e": "النقرات لكل وصول — العربية 1.61% (6 منشور)، الإنجليزية 1.35% (6 منشور).",
+      "m": "النقرات ÷ الوصول حسب اللغة"
+     },
+     {
+      "t": "تابع تكلفة العميل المؤهل لا تكلفة العميل المحتمل",
+      "e": "الإنفاق 3,000 ر.س ÷ 31 عميل = 97 ر.س للعميل؛ ÷ 8 مؤهل = 375 ر.س للمؤهل. النسبة حسب وسم الحملة، فالعضوي والمدفوع مختلطان.",
+      "m": "الإنفاق ÷ المؤهلون"
+     }
+    ],
+    "verd": [
+     "استمر",
+     "b-ok"
+    ]
+   },
+   null
+  ]
+ },
+ {
+  "fn": "campResult",
+  "in": [
+   "baytolive",
+   true,
+   "ar",
+   {
+    "currency": "AED"
+   }
+  ],
+  "out": [
+   {
+    "R": {
+     "a": {
+      "me": 12,
+      "g": 126,
+      "s": 0,
+      "l": 31,
+      "reach": 38032,
+      "impr": 49441,
+      "eng": 1256,
+      "clicks": 556,
+      "spend": 3000,
+      "sessions": 1415,
+      "enq": 0,
+      "sclicks": 0,
+      "simpr": 0,
+      "leads": 31,
+      "qual": 7,
+      "cust": 1
+     },
+     "b": {
+      "me": 90,
+      "g": 1679,
+      "s": 0,
+      "l": 125,
+      "reach": 168038,
+      "impr": 210063,
+      "eng": 12729,
+      "clicks": 1036,
+      "spend": 0,
+      "sessions": 10455,
+      "enq": 0,
+      "sclicks": 0,
+      "simpr": 0,
+      "leads": 125,
+      "qual": 44,
+      "cust": 15
+     },
+     "er": null,
+     "br": null,
+     "qr": 0.22580645161290322,
+     "bq": 0.352,
+     "v": "adjust",
+     "dv": [
+      {
+       "n": "mobile",
+       "c": 63,
+       "a": 984,
+       "b": 0,
+       "r": 0
+      },
+      {
+       "n": "desktop",
+       "c": 63,
+       "a": 431,
+       "b": 0,
+       "r": 0
+      }
+     ],
+     "lang": [
+      {
+       "n": "en",
+       "er": 0.028901414677276745,
+       "cr": 0.013262599469496022,
+       "c": 6
+      },
+      {
+       "n": "ar",
+       "er": 0.03676765650080257,
+       "cr": 0.01585072231139647,
+       "c": 6
+      }
+     ],
+     "src": [
+      {
+       "n": "Instagram DM",
+       "c": 20,
+       "q": 5,
+       "cu": 0,
+       "r": 0.25
+      },
+      {
+       "n": "Facebook",
+       "c": 7,
+       "q": 1,
+       "cu": 1,
+       "r": 0.14285714285714285
+      },
+      {
+       "n": "WhatsApp",
+       "c": 4,
+       "q": 1,
+       "cu": 0,
+       "r": 0.25
+      }
+     ],
+     "ch": [
+      {
+       "n": "Paid Social",
+       "c": 42,
+       "a": 875,
+       "b": 0,
+       "r": 0
+      },
+      {
+       "n": "Organic Social",
+       "c": 42,
+       "a": 382,
+       "b": 0,
+       "r": 0
+      },
+      {
+       "n": "Email",
+       "c": 42,
+       "a": 158,
+       "b": 0,
+       "r": 0
+      }
+     ],
+     "cpl": 96.7741935483871,
+     "cpq": 428.57142857142856
+    },
+    "adv": [
+     {
+      "t": "أضف تتبع الاستفسارات لصفحة الحملة قبل إنفاق المزيد",
+      "e": "1,415 زيارة للحملة و0 حدث استفسار: لا يمكن تقييم الصفحة.",
+      "m": "أحداث الاستفسار المسجلة"
+     },
+     {
+      "t": "حوّل الجهد نحو Instagram DM وضيّق الاستهداف على Facebook",
+      "e": "Instagram DM: 25% مؤهلون من 20. Facebook: 14% من 7. عينات صغيرة — اعتبرها اتجاهاً للاختبار.",
+      "m": "نسبة المؤهلين حسب المصدر"
+     },
+     {
+      "t": "اجعل التصميم العربي في المقدمة",
+      "e": "النقرات لكل وصول — العربية 1.59% (6 منشور)، الإنجليزية 1.33% (6 منشور).",
+      "m": "النقرات ÷ الوصول حسب اللغة"
+     },
+     {
+      "t": "تابع تكلفة العميل المؤهل لا تكلفة العميل المحتمل",
+      "e": "الإنفاق 3,000 د.إ ÷ 31 عميل = 97 د.إ للعميل؛ ÷ 7 مؤهل = 429 د.إ للمؤهل. النسبة حسب وسم الحملة، فالعضوي والمدفوع مختلطان.",
+      "m": "الإنفاق ÷ المؤهلون"
+     }
+    ],
+    "verd": [
+     "عدّل",
+     "b-hyp"
+    ]
+   },
+   null
+  ]
+ },
+ {
+  "fn": "learn",
+  "in": [
+   "flownest",
+   true,
+   "en",
+   {}
+  ],
+  "out": {
+   "n": 1,
+   "after": 1,
+   "learn": [
+    {
+     "at": 1796637600000,
+     "slug": "spring-push",
+     "name": "Spring push",
+     "sig": "1410|31|12",
+     "v": "continue",
+     "ev": [
+      "Campaign enquiry rate 1.84% vs non-campaign 1.27%",
+      "Qualified share 26% of 31 campaign leads vs 31% for other leads"
+     ],
+     "evA": [
+      "معدل استفسار الحملة 1.84% مقابل 1.27% لغير الحملة",
+      "نسبة المؤهلين 26% من 31 عميل للحملة مقابل 31% للبقية"
+     ],
+     "adv": [
+      "Fix the mobile enquiry path on the campaign landing page",
+      "Shift effort toward Facebook; tighten targeting on Instagram",
+      "Lead with the Arabic creative",
+      "Track cost per qualified lead, not cost per lead"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "fn": "empty",
+  "in": [],
+  "out": {
+   "dataRange": null,
+   "periods": null,
+   "campResult": null,
+   "learn": [],
+   "tracked": false
+  }
+ }
+]
