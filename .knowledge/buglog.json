@@ -138,6 +138,21 @@
         "fetch",
         "ports"
       ]
+    },
+    {
+      "id": "gitignore-data-matches-Data-folder",
+      "timestamp": "2026-12-08",
+      "error_message": "The following paths are ignored by one of your .gitignore files: web/src/screens/Data",
+      "file": ".gitignore",
+      "root_cause": "The rule `data/` (meant for the root folder of real exports) matches any folder named data at any depth, and git on Windows matches case-insensitively (core.ignorecase), so web/src/screens/Data was ignored. `git add -A <paths>` then aborted the whole add and the commit silently went out without the new files.",
+      "fix": "Added `!web/src/screens/Data/` after the rule. Check `git check-ignore -v <file>` when a new folder is called data/Data.",
+      "tags": [
+        "git",
+        "gitignore",
+        "windows",
+        "case-insensitive",
+        "refactor"
+      ]
     }
   ]
 }
