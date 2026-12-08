@@ -1,3 +1,7 @@
+> 2026-12-08: Plan 3 (Data screen) written: docs/superpowers/plans/2026-12-08-refactor-plan3-data.md, map docs/superpowers/plans/2026-12-08-plan3-dependency-map.md. Waiting for owner review (two decisions: OAuth return to /app, metrics kept client-side). Not started.
+
+> 2026-12-08: branch refactor/react-foundation pushed (not merged into dev, no PR — owner). The logo/colour-editor browser test is SKIPPED for now (owner). Next: Plan 3 — Data screen (integ).
+
 > 2026-12-07: 74 DONE (committed, not pushed) — Plan 2 deferred minors fixed (approval sync, quiet saves, drawer keyboard, website labels/cut toast, Arabic fallback title, per-company fact finding, Cancel-first logo removal, busy brand scan message). npm test 463 + 161 + tsc; e2e 2/2. Next unchanged: owner decides merge/PR; then a browser test for logo upload + colour editor, then Plan 3 (Data screen).
 
 > 2026-12-07: 73 DONE (committed, branch refactor/react-foundation, not pushed) — Plan 2: Company → Sources and Company info moved to React, golden-tested against the old page (scripts/golden). Next: final whole-branch review of Plan 2, then owner review batch 1 (shell, Company screens; Data screen first if the owner wants the batch complete). Then Plan 3 — Data screen (integ): data import (importData, importExcel, learn), so Sources can import data files too.
