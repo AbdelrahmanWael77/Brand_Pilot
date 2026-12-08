@@ -39,11 +39,14 @@ export type Work = {
   aiDone: AiDone | null;
   /** AI available on the server (GET /api/ai/status): null = not known yet */
   ai: boolean | null;
+  /** Tag posts is open on the Data screen for this company (the old S.ui.tag / tagF / tagP). */
+  tag: Tag | null;
 };
+export type Tag = { cid: string; f: 'sug' | 'nosug' | 'done' | 'all' | null; p: string };
 
 export const useWork = create<Work>()(() => ({
   rd: null, scanning: false, site: null, brandBusy: null, brandNotes: null,
-  disc: null, discDone: null, aiWait: null, aiRead: null, aiDone: null, ai: null,
+  disc: null, discDone: null, aiWait: null, aiRead: null, aiDone: null, ai: null, tag: null,
 }));
 
 /** Updates the site being read (no-op when there is none). */

@@ -9,6 +9,7 @@ import { Offline } from './shell/Offline.tsx';
 import { isView } from './shell/nav.ts';
 import { KnowScreen } from './screens/Know/KnowScreen.tsx';
 import { SourcesScreen } from './screens/Sources/SourcesScreen.tsx';
+import { DataScreen } from './screens/Data/DataScreen.tsx';
 import { Toasts } from './ui/Toasts.tsx';
 import { AskBox } from './ui/ask.tsx';
 
@@ -17,6 +18,7 @@ function ViewRoute() {
   if (!isView(view) || view === 'dash') return <Navigate to="/" replace />;
   if (view === 'know') return <KnowScreen />;
   if (view === 'onboard') return <SourcesScreen />;
+  if (view === 'integ') return <DataScreen />;
   return <NotMovedYet view={view} />;
 }
 

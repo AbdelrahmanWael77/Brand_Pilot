@@ -2,6 +2,8 @@
    delSrc 5112, basic 5071, loadDemo 5113). */
 import { addSource, addText, applyDemo, SRC_MAX } from '../../lib/sources.ts';
 import { log } from '../../lib/knowledge.ts';
+import { loadFixtures } from '../../lib/fixtures.ts';
+import { arabDigits } from '../../lib/format.ts';
 import type { Company } from '../../state/company.ts';
 import type { Msg } from '../Know/knowActions.ts';
 
@@ -57,10 +59,15 @@ export function setBasic(c: Company, k: string, v: string): Msg {
   return null;
 }
 
-/** Demo mode: the demo company's synthetic documents. (Its baseline performance exports are imported on the Data
- *  screen, which moves later.) */
-export function loadDemo(c: Company): Msg {
+/** Demo mode: the demo company's synthetic documents, and its baseline performance exports when it has no imports
+ *  yet (loadDemo 5113). A failed fixture import is reported first; the documents are loaded either way. */
+export function loadDemo(c: Company, L: (en: string, ar?: string) => string, lang: 'en' | 'ar'): Msg[] {
+  const msgs: Msg[] = [];
   applyDemo(c);
-  log(c, 'source', 'Synthetic demo materials loaded (documents)', 'تم تحميل المواد التجريبية');
-  return { text: ['Synthetic documents loaded.', 'تم تحميل المستندات التجريبية.'], kind: 'ok' };
+  if (!c.imports.length) {
+    try { loadFixtures(c, 'base', null, null, L, arabDigits(lang, c)); } catch (e) { msgs.push({ text: [(e as Error).message, (e as Error).message], kind: 'err' }); }
+  }
+  log(c, 'source', 'Synthetic demo materials loaded (documents + baseline performance exports)', 'تم تحميل المواد التجريبية');
+  msgs.push({ text: ['Synthetic documents and baseline performance exports loaded.', 'تم تحميل المستندات وتصديرات الأداء التجريبية.'], kind: 'ok' });
+  return msgs;
 }

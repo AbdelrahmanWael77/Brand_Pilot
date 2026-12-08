@@ -100,6 +100,9 @@ export function Shell() {
       </aside>
       <div className="scrim" aria-hidden="true" onClick={() => setOpen(false)}></div>
       <div className="work">
+        {company && ((!!company.demo && s.demo) || (company.imports as { origin?: string }[]).some((i) => i.origin === 'fixture')) && (
+          <p className="demo-bar" role="note">{L('Demo data: these numbers are made up for trying BrandPilot, not real results.', 'بيانات تجريبية: هذه الأرقام للتجربة وليست نتائج حقيقية.')}</p>
+        )}
         <header className="wtop">
           <button className="btn ghost wmenu" aria-label={L('Menu', 'القائمة')} aria-expanded={open} aria-controls="gside" onClick={() => setOpen(!open)}>
             <Icon name="menu" size={22} />
@@ -110,7 +113,7 @@ export function Shell() {
             <Icon name="globe" size={17} /><span>{s.lang === 'ar' ? 'English' : 'العربية'}</span>
           </button>
         </header>
-        <main id="main" tabIndex={-1}>
+        <main id="main" tabIndex={-1} data-view={v}>
           {s.signOutBlocked && (
             <div className="err row" role="alert">
               <span>{L('Your latest changes are not saved yet. Sign out anyway?', 'آخر تغييراتك لم تُحفظ بعد. هل تريد تسجيل الخروج على أي حال؟')}</span>

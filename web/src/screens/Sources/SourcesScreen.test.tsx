@@ -1,4 +1,4 @@
-import { render, screen, within, act } from '@testing-library/react';
+import { render, screen, within, act, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { test, expect, vi, beforeEach } from 'vitest';
@@ -67,11 +67,11 @@ test('an image under 500 KB goes to creative assets; a larger one is refused', a
   expect(co().media).toHaveLength(1);
 });
 
-test('a data file shows the "Import on the Data screen" message and is not imported', async () => {
+test('a CSV that is not a known export shows why and adds nothing (Plan 3: data files are imported here)', async () => {
   ready(normalizeCompany({ id: 'c1', name: 'Nile' }));
   show();
   await userEvent.upload(screen.getByLabelText(/Add files/), new File(['date,reach\n2026-01-01,5'], 'posts.csv', { type: 'text/csv' }));
-  expect(toasts().some((t) => t.startsWith('posts.csv: performance data is imported on the Data screen'))).toBe(true);
+  await waitFor(() => expect(toasts()).toContain('posts.csv: Unrecognised columns. Expected a social posts file (Facebook, Instagram or LinkedIn), GA4, Search Console or leads file — download a template to see the format.'));
   expect(co().sources).toHaveLength(0);
   expect(co().data.meta).toHaveLength(0);
 });

@@ -2,7 +2,7 @@
    language and the company's digits setting (arD), these take `arab` (= language is Arabic AND the company chose
    Arabic-Indic digits). */
 
-export const arabDigits = (lang: string, c: { digits?: unknown } | null | undefined) => lang === 'ar' && !!c && c.digits === 'arab';
+export const arabDigits = (lang: string, c: object | null | undefined) => lang === 'ar' && !!c && (c as { digits?: unknown }).digits === 'arab';
 
 export function fmt(n: number | null | undefined, arab = false): string {
   if (n == null || isNaN(n)) return '—';

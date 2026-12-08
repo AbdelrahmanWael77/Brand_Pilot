@@ -22,6 +22,7 @@ import { useWork } from '../../state/work.ts';
 import { brandScan, scan } from '../../state/website.ts';
 import { aiAgain, aiOn, autoDiscover, discover } from '../../state/discover.ts';
 import { AiNote, DiscDoneNote } from './WorkNotes.tsx';
+import { importFiles } from '../Data/dataActions.ts';
 
 type L = (en: string, ar?: string) => string;
 const say = (L: L, msgs: Msg[]) => msgs.forEach((m) => { if (m) toast(L(m.text[0], m.text[1]), m.kind); });
@@ -38,7 +39,7 @@ function useRunMany() {
 }
 
 export function AddSourceBox({ onWebsite, onAdded }: { onWebsite?(url: string): void; onAdded?(): void }) {
-  const { L } = useKnow();
+  const { L, lang, c } = useKnow();
   const runMany = useRunMany();
   const [v, setV] = useState('');
   const [drag, setDrag] = useState(false);
@@ -68,7 +69,9 @@ export function AddSourceBox({ onWebsite, onAdded }: { onWebsite?(url: string): 
         const d = await readDataUrl(f);
         runMany((c) => [addImage(c, f.name, d)]);
       } else if (k === 'data') {
-        toast(f.name + ': ' + L('performance data is imported on the Data screen — it was not added here. Open Data in the current app to import it.', 'تُستورد بيانات الأداء من شاشة البيانات — لم تُضف هنا. افتح البيانات في التطبيق الحالي لاستيرادها.'));
+        /* performance exports are imported as on the Data screen (the old files action); an unrecognised JSON file
+           is kept as a text source */
+        if (await importFiles(c.id, [f], { L, lang })) onAdded?.();
       } else if ((k === 'text' || k === 'html') && f.size > SRC_FILE_MAX) {
         toast(f.name + ': ' + L('file over 5 MB — too large to read here.', 'الملف أكبر من 5 ميغابايت — أكبر من أن يُقرأ هنا.'), 'err');
       } else if (k === 'text' || k === 'html') {
@@ -243,7 +246,8 @@ function ProfileForm() {
 }
 
 export function SourcesScreen() {
-  const { L, c, run } = useKnow();
+  const { L, lang, c, run } = useKnow();
+  const runMany = useRunMany();
   const nav = useNavigate();
   const demo = useApp((s) => s.demo);
   const [adding, setAdding] = useState(false);
@@ -268,7 +272,7 @@ export function SourcesScreen() {
   return (
     <>
       <PageHeader title={L('Company sources', 'مصادر الشركة')} lede={L('What BrandPilot learns your company from.', 'ما يتعلّم منه BrandPilot عن شركتك.')}>
-        {demo && !!c.demo && !c.sources.length && <button className="btn" onClick={() => run(loadDemo)}>{L('Load synthetic demo materials', 'حمّل المواد التجريبية')}</button>}
+        {demo && !!c.demo && !c.sources.length && <button className="btn" onClick={() => runMany((x) => loadDemo(x, L, lang))}>{L('Load synthetic demo materials', 'حمّل المواد التجريبية')}</button>}
         {F.length > 0 && <button className="btn pri" onClick={() => nav('/know')}>{P ? L(`Review ${P} in Company info`, `راجع ${P} في معلومات الشركة`) : L('Open Company info', 'افتح معلومات الشركة')}</button>}
       </PageHeader>
       <DiscDoneNote />

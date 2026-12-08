@@ -2,6 +2,8 @@ node_modules/
 .env
 .env.*
 data/
+# the React Data screen (Plan 3) is source code, not the git-ignored data/ folder (Windows matches case-insensitively)
+!web/src/screens/Data/
 *.log
 
 # Unrelated / legacy material kept locally, not part of the BrandPilot repo
