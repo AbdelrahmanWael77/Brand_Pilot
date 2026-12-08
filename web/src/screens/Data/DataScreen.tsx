@@ -1,6 +1,6 @@
 /* The Data screen (view `integ`), ported from V.integ and its wrapper in public/index.html (4848–4858, 5414–5418):
    where you stand ("N of 6 sources added"), demo results in demo mode, the six source cards, several files at once,
-   and the Canva card (Task 6). Tag posts (Task 7) replaces the screen while it is open. The old header badge
+   and the Canva card. Tag posts (Task 7) replaces the screen while it is open. The old header badge
    syn(c) never shows (it is empty whenever syn0 has something), so it is not ported; the shell's demo bar is. */
 import { useState, type ChangeEvent } from 'react';
 import { campResult, type Camp } from '../../lib/results.ts';
@@ -12,17 +12,12 @@ import { useKnow } from '../Know/useKnow.ts';
 import { cardKind, CONN, type CardKey } from './conn.ts';
 import { ConnectInfo } from './ConnectInfo.tsx';
 import { clearData, importFiles, loadBase, loadCamp, template } from './dataActions.ts';
-import { SourceCard, type Live } from './SourceCard.tsx';
+import { SourceCard } from './SourceCard.tsx';
+import { CanvaCard, useLive } from './LiveParts.tsx';
 
-export type DataSlots = {
-  /** live connection parts per card (Task 6) */
-  live?: (k: CardKey) => Live | undefined;
-  /** the Canva card (Task 6) */
-  canva?: React.ReactNode;
-};
-
-export function DataScreen({ slots = {} }: { slots?: DataSlots }) {
+export function DataScreen() {
   const { L, lang, c } = useKnow();
+  const live = useLive({ L, lang, cid: c.id });
   const demo = useApp((s) => s.demo);
   const [connect, setConnect] = useState<CardKey | null>(null);
   const D = c.data;
@@ -57,7 +52,7 @@ export function DataScreen({ slots = {} }: { slots?: DataSlots }) {
           {CONN(L).map((x) => {
             const pc = x.k === 'facebook' || x.k === 'instagram' || x.k === 'linkedin';
             return (
-              <SourceCard key={x.k} x={x} c={c} L={L} lang={lang} live={slots.live?.(x.k)}
+              <SourceCard key={x.k} x={x} c={c} L={L} lang={lang} live={live(x.k)}
                 onFile={(f) => void importFiles(c.id, [f], { ...ctx, onData: true, card: { kind: cardKind(x.k), plat: pc ? x.k : '' } })}
                 onConnect={() => setConnect(x.k)}
                 onTemplate={() => template(cardKind(x.k), pc ? x.k : '')}
@@ -70,7 +65,7 @@ export function DataScreen({ slots = {} }: { slots?: DataSlots }) {
       <p className="src7-many">
         <label>{L('Add several files at once', 'أضف عدة ملفات معاً')}<input type="file" multiple accept=".csv,.json,.xls,.xlsx" className="sr-only" onChange={many} /></label>
       </p>
-      {slots.canva && <div style={{ marginTop: 14 }}>{slots.canva}</div>}
+      <div style={{ marginTop: 14 }}><CanvaCard ctx={{ L, lang, cid: c.id }} /></div>
       {connect && <ConnectInfo k={connect} L={L} onClose={() => setConnect(null)} />}
     </>
   );

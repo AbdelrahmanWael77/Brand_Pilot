@@ -10,11 +10,15 @@ vi.mock('../../api/endpoints.ts', () => ({
   putState: vi.fn(async () => ({ ok: true, updatedAt: 't' })), getConfig: vi.fn(async () => ({ demo: false })),
   listFacts: vi.fn(async () => ({ facts: [], tracked: false })), sendDecisions: vi.fn(async () => ({ results: [] })), demoExpire: vi.fn(),
   aiStatus: vi.fn(async () => ({ on: false })), extractFacts: vi.fn(),
+  metaInfo: vi.fn(async () => ({ configured: false, connected: false })), googleInfo: vi.fn(async () => ({ configured: false, connected: false })), canvaInfo: vi.fn(async () => ({ configured: false, connected: false })),
+  googleOptions: vi.fn(), googleSave: vi.fn(), googleStart: vi.fn(), googleSync: vi.fn(), googleOff: vi.fn(), metaStart: vi.fn(), metaSync: vi.fn(), metaOff: vi.fn(), canvaStart: vi.fn(), canvaCheck: vi.fn(), canvaOff: vi.fn(),
 }));
 vi.mock('../../lib/download.ts', () => ({ download: vi.fn() }));
 const { useApp } = await import('../../state/store.ts');
 const { useToasts } = await import('../../ui/toast.ts');
 const { download } = await import('../../lib/download.ts');
+const ep = await import('../../api/endpoints.ts');
+const { resetLinks } = await import('../../state/links.ts');
 const { default: App } = await import('../../App.tsx');
 
 const ready = (c: Company, extra = {}) =>
@@ -29,7 +33,7 @@ const addOn = async (cardName: string, file: File) => {
   await userEvent.upload(input, file);
 };
 const initial = useApp.getState();
-beforeEach(() => { useApp.setState(initial, true); useToasts.setState({ list: [] }); vi.mocked(download).mockClear(); });
+beforeEach(() => { useApp.setState(initial, true); useToasts.setState({ list: [] }); vi.mocked(download).mockClear(); resetLinks(); });
 afterEach(() => vi.unstubAllGlobals());
 
 test('six cards in the old order, with Added / Not added yet', () => {
@@ -223,4 +227,55 @@ test('back from Google: the old message shows once the app is ready, and the add
   show();
   await waitFor(() => expect(toasts()).toContain('Google connected. Choose your GA4 property and Search Console site, then sync.'));
   expect(location.search).toBe('');
+});
+
+test('a connected GA4 card shows the property select and saves the choice', async () => {
+  vi.mocked(ep.googleInfo).mockResolvedValueOnce({ configured: true, connected: true, gaProperty: null, gscSite: 'https://nile.example/', lastSyncAt: null });
+  vi.mocked(ep.googleOptions).mockImplementation(async (_id, prop) => (prop ? { properties: [], sites: [], keyEvents: ['generate_lead'] } : { properties: [{ id: 'properties/7', name: 'Nile site', account: 'Nile' }], sites: [{ url: 'https://nile.example/' }] }));
+  vi.mocked(ep.googleSave).mockResolvedValue({ configured: true, connected: true, gaProperty: 'properties/7', gaPropertyName: 'Nile site', keyEvent: 'generate_lead', gscSite: 'https://nile.example/' });
+  ready(normalizeCompany({ id: 'c1', name: 'Nile' }));
+  show();
+  const ga = await waitFor(() => { const c = card('Google Analytics 4'); expect(c).toHaveAttribute('data-google', 'on'); return c; });
+  expect(within(ga).getByText('Connected')).toBeInTheDocument();
+  expect(await within(ga).findByText('Choose the GA4 property to sync.')).toBeInTheDocument();
+  await userEvent.selectOptions(within(ga).getByLabelText('GA4 property'), 'properties/7');
+  await waitFor(() => expect(within(ga).getByRole('option', { name: 'generate_lead' })).toBeInTheDocument());
+  await userEvent.selectOptions(within(ga).getByLabelText('Which key event counts as an enquiry?'), 'generate_lead');
+  await userEvent.click(within(ga).getByRole('button', { name: 'Save choice' }));
+  expect(ep.googleSave).toHaveBeenCalledWith('c1', { gaProperty: 'properties/7', keyEvent: 'generate_lead', gscSite: 'https://nile.example/' });
+  await waitFor(() => expect(within(card('Google Analytics 4')).getByText('Nile site')).toBeInTheDocument());
+  expect(card('Google Search Console').querySelector('[data-google-sc] b')).toHaveTextContent('https://nile.example/');
+  expect(within(card('Google Search Console')).getByRole('button', { name: 'Sync last 90 days' })).toBeEnabled();
+});
+
+test('Meta cards: Connect Meta when set up, the pages line and sync when connected', async () => {
+  vi.mocked(ep.metaInfo).mockResolvedValueOnce({ configured: true, connected: true, pages: [{ id: 'P1', name: 'Nile Page', instagram: true }], lastSyncAt: null, needsReconnect: false });
+  ready(normalizeCompany({ id: 'c1', name: 'Nile' }));
+  show();
+  const fb = await waitFor(() => { const c = card('Facebook Pages'); expect(c).toHaveAttribute('data-meta', 'on'); return c; });
+  expect(fb).toHaveTextContent('Pages: Nile Page (+ Instagram) · Last sync: never');
+  expect(card('Instagram')).toHaveTextContent('Instagram accounts (linked to Pages): Nile Page');
+  expect(within(fb).getByRole('button', { name: 'Sync last 90 days' })).toBeInTheDocument();
+  expect(within(fb).getByRole('button', { name: 'Disconnect Meta (both cards)' })).toBeInTheDocument();
+  expect(card('LinkedIn Pages')).not.toHaveAttribute('data-meta');
+});
+
+test('the Canva card shows its five states', async () => {
+  const states: [unknown, RegExp][] = [
+    [Promise.reject(new Error('x')), /Could not read the Canva connection/],
+    [{ configured: false, connected: false }, /Not set up on this server yet/],
+    [{ configured: true, connected: false }, /Connect your Canva account/],
+    [{ configured: true, connected: true, name: 'Nour' }, /Connected.*Account: Nour/],
+    [{ configured: true, connected: true, needsReconnect: true }, /Needs reconnecting/],
+  ];
+  for (const [r, text] of states) {
+    resetLinks();
+    vi.mocked(ep.canvaInfo).mockImplementationOnce(() => (r instanceof Promise ? r : Promise.resolve(r)) as never);
+    ready(normalizeCompany({ id: 'c1', name: 'Nile' }));
+    const v = show();
+    const box = () => document.getElementById('mk-canva') as HTMLElement;
+    expect(box()).toHaveTextContent('Checking the connection…');
+    await waitFor(() => expect(box().textContent).toMatch(text));
+    v.unmount();
+  }
 });
