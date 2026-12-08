@@ -135,3 +135,21 @@ test('Arabic labels', () => {
   expect(screen.getByRole('button', { name: 'العودة إلى البيانات' })).toBeInTheDocument();
   expect(screen.getByText('لأن النص يذكر «offer»')).toBeInTheDocument();
 });
+
+test('review fix: AI answers land on the posts that were sent, even when posts are removed meanwhile', async () => {
+  const meta = [post({ text: 'first', post_id: 'a' }), post({ text: 'second', post_id: 'b' }), post({ text: 'third', post_id: 'c' })];
+  ready(normalizeCompany({ id: 'c1', findings: themes('offer', 'tips'), data: { meta, ga4: [], gsc: [], leads: [] } }));
+  useWork.setState({ ai: true });
+  vi.mocked(ep.aiStatus).mockResolvedValue({ configured: true });
+  vi.mocked(ep.suggestThemes).mockImplementation(async (_id, body) => {
+    /* a Meta sync replaces the first post while the AI is asked */
+    useApp.getState().updateCompany('c1', (c) => { c.data.meta.splice(0, 1); });
+    return { suggestions: body.posts.map((p) => ({ id: p.id, theme: p.text === 'third' ? 'tips' : 'offer', why: 'w-' + p.text })) };
+  });
+  show();
+  await userEvent.click(screen.getByRole('button', { name: 'Ask the AI for suggestions' }));
+  await waitFor(() => expect(toasts()[0]).toMatch(/^The AI suggested a theme for 2 post\(s\)/));
+  const by = Object.fromEntries(co().data.meta.map((r) => [r.text, r]));
+  expect(by.second).toMatchObject({ theme_suggested: 'offer', theme_why: 'w-second' });
+  expect(by.third).toMatchObject({ theme_suggested: 'tips', theme_why: 'w-third' });
+});

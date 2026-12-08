@@ -54,6 +54,7 @@ test('a re-synced post keeps its confirmed theme and appears once', async () => 
   c.data.meta.push(meta({ post_id: 'p1', reach: 5, theme: 'offer', theme_ok: 1 }), meta({ post_id: 'p9', reach: 3 }));
   ready(c);
   vi.mocked(ep.metaSync).mockResolvedValue({ rows: [meta({ post_id: 'p1', reach: 50 }), meta({ post_id: 'p9', reach: 30 })], from: '2026-09-01', to: '2026-11-30', skipped: { noInsights: 0, errors: 0 }, capped: 0 });
+  useWork.setState({ dataOn: true });
   await A.metaSync('c1', 'facebook', { ...ctx, onData: true });
   const p1 = co().data.meta.filter((r) => r.post_id === 'p1');
   expect(p1).toHaveLength(1);
@@ -161,4 +162,17 @@ test('Canva check names the account; a failure uses the old messages', async () 
   vi.mocked(ep.canvaCheck).mockRejectedValue(new ApiError(429));
   await A.canvaCheck('c1', L);
   expect(toasts()).toContain('Too many requests to Canva. Try again in a few minutes.');
+});
+
+test('review fix: a sync opens Tag posts only on the Data screen of the company that synced', async () => {
+  ready(normalizeCompany({ id: 'A' }), normalizeCompany({ id: 'B' }));
+  vi.mocked(ep.metaSync).mockResolvedValue({ rows: [meta({ post_id: 'x1' })], from: 'a', to: 'b', skipped: { noInsights: 0, errors: 0 } });
+  useWork.setState({ dataOn: false, tag: null });
+  await A.metaSync('A', 'facebook', { ...ctx, onData: true });
+  expect(useWork.getState().tag).toBeNull(); // the Data screen was left before the sync finished
+  useWork.setState({ dataOn: true, tag: { cid: 'B', f: null, p: '' } });
+  useApp.setState({ active: 'B' });
+  vi.mocked(ep.metaSync).mockResolvedValue({ rows: [meta({ post_id: 'x2' })], from: 'a', to: 'b', skipped: { noInsights: 0, errors: 0 } });
+  await A.metaSync('A', 'facebook', { ...ctx, onData: true });
+  expect(useWork.getState().tag).toMatchObject({ cid: 'B' }); // B's Tag posts stays open
 });

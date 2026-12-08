@@ -109,25 +109,27 @@ export function TagPosts() {
     if (busy) return;
     if (!(await aiOn())) return toast(L('No AI model is connected on this server.', 'لا يوجد نموذج ذكاء اصطناعي متصل على هذا الخادم.'), 'err');
     const cid = c.id;
-    const cur = () => useApp.getState().companies[cid];
-    let idx = (cur().data.meta as DataRow[]).map((r, i) => [r, i] as TagRow).filter(([r]) => !tagged(r) && r.text).map((x) => x[1]);
-    const fresh = idx.filter((i) => !(cur().data.meta[i] as DataRow).theme_ai);
-    if (fresh.length) idx = fresh;
-    if (!idx.length) return toast(L('No undecided post has a caption to read.', 'لا يوجد منشور غير محسوم له نص يُقرأ.'));
+    /* what was sent, so each answer lands on the same post even if a sync changes the list meanwhile (the old page
+       kept row references) */
+    type Sent = { date: string; platform: unknown; post_id: unknown; text: string };
+    const pickRows = (rs: DataRow[]) => { const u = rs.filter((r) => !tagged(r) && r.text), f = u.filter((r) => !r.theme_ai); return f.length ? f : u; };
+    const sent: Sent[] = pickRows(useApp.getState().companies[cid].data.meta as DataRow[]).map((r) => ({ date: r.date, platform: r.platform, post_id: r.post_id, text: String(r.text) }));
+    const find = (rs: DataRow[], s: Sent) => rs.find((r) => r.text === s.text && r.date === s.date && r.platform === s.platform && (r.post_id ?? '') === (s.post_id ?? ''));
+    if (!sent.length) return toast(L('No undecided post has a caption to read.', 'لا يوجد منشور غير محسوم له نص يُقرأ.'));
     setBusy(true);
     let got = 0, none = 0, fail: number | null = null;
     try {
       if (!(await useApp.getState().saveNow())) fail = 0;
-      for (let k = 0; k < idx.length && fail === null; k += TAG_AI_BATCH) {
-        const part = idx.slice(k, k + TAG_AI_BATCH);
-        const j = await askAi(cid, { lang, posts: part.map((i, n) => ({ id: String(k + n), text: String(cur().data.meta[i].text) })) });
+      for (let k = 0; k < sent.length && fail === null; k += TAG_AI_BATCH) {
+        const part = sent.slice(k, k + TAG_AI_BATCH);
+        const j = await askAi(cid, { lang, posts: part.map((s, n) => ({ id: String(k + n), text: s.text })) });
         if (j.needs === 'themes') { fail = -1; break; }
         const by: Record<string, ThemeSuggestion> = {};
         (j.suggestions || []).forEach((s) => { by[s.id] = s; });
         update(cid, (x) => {
           const TT = postThemes(x, useApp.getState().facts[cid]);
-          part.forEach((i, n) => {
-            const r = x.data.meta[i] as DataRow | undefined;
+          part.forEach((sp, n) => {
+            const r = find(x.data.meta as DataRow[], sp);
             if (!r || tagged(r)) return;
             r.theme_ai = 1;
             const s = by[String(k + n)];

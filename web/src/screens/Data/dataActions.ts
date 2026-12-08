@@ -34,7 +34,8 @@ const ext = (name: string) => name.split('.').pop()!.toLowerCase();
 const update = (cid: string, fn: (c: Company) => void) => useApp.getState().updateCompany(cid, fn);
 
 function openTag(cid: string, kind: Kind, origin: ImportRecord['origin'], rows: DataRow[], ctx: ImportCtx) {
-  if (ctx.onData && wantsTag(kind, origin, rows)) useWork.setState((w) => ({ tag: { cid, f: null, p: w.tag && w.tag.cid === cid ? w.tag.p : '' } }));
+  /* only while the Data screen of this company is on screen when the import finishes */
+  if (ctx.onData && useWork.getState().dataOn && useApp.getState().active === cid && wantsTag(kind, origin, rows)) useWork.setState((w) => ({ tag: { cid, f: null, p: w.tag && w.tag.cid === cid ? w.tag.p : '' } }));
 }
 
 /** Imports files into company `cid`. CSV/JSON/Excel only; returns true when a text source was added (an unrecognised

@@ -44,7 +44,7 @@ function GoogleBlock({ k, gi, ctx }: { k: 'ga4' | 'gsc'; gi: GoogleInfo; ctx: Ct
                 </select>
               </label>
               <label className="f">{L('Which key event counts as an enquiry?', 'أي حدث رئيسي يُحتسب استفساراً؟')}
-                <select name="ev" key={pick} disabled={!!pick && evs === null} defaultValue={pick === gi.gaProperty ? gi.keyEvent || '' : ''}>
+                <select name="ev" key={pick + ':' + (evs ? 'ready' : 'wait')} disabled={!!pick && evs === null} defaultValue={pick === gi.gaProperty ? gi.keyEvent || '' : ''}>
                   <option value="">{L('None — enquiries are not counted', 'لا شيء — لا تُحتسب الاستفسارات')}</option>
                   {(evs || []).map((e) => <option key={e} value={e}>{e}</option>)}
                 </select>

@@ -279,3 +279,15 @@ test('the Canva card shows its five states', async () => {
     v.unmount();
   }
 });
+
+test('review fix: a saved key event stays selected once the key events load, and Save keeps it', async () => {
+  vi.mocked(ep.googleInfo).mockResolvedValueOnce({ configured: true, connected: true, gaProperty: 'properties/7', gaPropertyName: 'Nile site', keyEvent: 'generate_lead', gscSite: null, lastSyncAt: null });
+  vi.mocked(ep.googleOptions).mockImplementation(async (_id, prop) => (prop ? { properties: [], sites: [], keyEvents: ['other', 'generate_lead'] } : { properties: [{ id: 'properties/7', name: 'Nile site' }], sites: [] }));
+  vi.mocked(ep.googleSave).mockClear().mockResolvedValue({ configured: true, connected: true, gaProperty: 'properties/7', keyEvent: 'generate_lead' });
+  ready(normalizeCompany({ id: 'c1', name: 'Nile' }));
+  show();
+  const sel = await waitFor(() => within(card('Google Analytics 4')).getByLabelText('Which key event counts as an enquiry?') as HTMLSelectElement);
+  await waitFor(() => expect(sel.ownerDocument.querySelector('select[name=ev]') as HTMLSelectElement).toHaveValue('generate_lead'));
+  await userEvent.click(within(card('Google Analytics 4')).getByRole('button', { name: 'Save choice' }));
+  expect(ep.googleSave).toHaveBeenCalledWith('c1', { gaProperty: 'properties/7', keyEvent: 'generate_lead', gscSite: null });
+});

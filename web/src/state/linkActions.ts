@@ -148,7 +148,7 @@ export async function metaSync(cid: string, v: string, ctx: SyncCtx): Promise<vo
         }
       });
       /* as on the old Data screen: untagged new posts open Tag posts; nothing left untagged closes it */
-      if (open && ctx.onData) useWork.setState((w) => ({ tag: { cid, f: null, p: w.tag && w.tag.cid === cid ? w.tag.p : '' } }));
+      if (open && ctx.onData && useWork.getState().dataOn && useApp.getState().active === cid) useWork.setState((w) => ({ tag: { cid, f: null, p: w.tag && w.tag.cid === cid ? w.tag.p : '' } }));
       if (!untagged && useWork.getState().tag?.cid === cid) useWork.setState({ tag: null });
       toast(msg[0], msg[1]);
     }

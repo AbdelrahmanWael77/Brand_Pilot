@@ -23,7 +23,10 @@ export function DataScreen() {
   const [connect, setConnect] = useState<CardKey | null>(null);
   const tag = useWork((w) => w.tag);
   /* leaving the Data screen closes Tag posts (the old go() reset S.ui.tag) */
-  useEffect(() => () => useWork.setState((w) => (w.tag ? { tag: null } : {})), []);
+  useEffect(() => {
+    useWork.setState({ dataOn: true });
+    return () => useWork.setState((w) => ({ dataOn: false, ...(w.tag ? { tag: null } : {}) }));
+  }, []);
   if (tag && tag.cid === c.id && c.data.meta.length) return <TagPosts />;
   const D = c.data;
   const have: [string, unknown[]][] = [['ga4', D.ga4], ['gsc', D.gsc], ['facebook', D.meta.filter((r) => r.platform === 'facebook')], ['instagram', D.meta.filter((r) => r.platform === 'instagram')], ['linkedin', D.meta.filter((r) => r.platform === 'linkedin')], ['leads', D.leads]];
