@@ -31,6 +31,9 @@ import express from 'express';
 import { createLimiter } from './auth.js';
 import { sealer } from './meta.js';
 
+/** The OAuth state of a sign-in started from the React app (/app) — it returns there (Plan 3). */
+const appState = (s) => typeof s === 'string' && s.startsWith('app.');
+
 export const GOOGLE_SCOPES = ['https://www.googleapis.com/auth/analytics.readonly', 'https://www.googleapis.com/auth/webmasters.readonly'];
 export const GOOGLE_LIMITS = { rows: 5000, stateMs: 10 * 60_000, timeoutMs: 20_000, gaPage: 10_000, gscPage: 25_000 };
 const AUTH_URL = 'https://accounts.google.com/o/oauth2/v2/auth';
@@ -230,7 +233,8 @@ CREATE TABLE IF NOT EXISTS google_connections (
   };
 
   const callback = async (req, res) => {
-    const back = (r) => res.redirect(302, `/?google=${r}`);
+    /* A start from the React app (body { back: 'app' }) made the state "app.<random>": go back to its Data screen. */
+    const back = (r) => res.redirect(302, `${appState(req.query.state) ? '/app/integ' : '/'}?google=${r}`);
     if (!config.configured) return back('not_configured');
     q.dropOld.run(now());
     const st = req.query.state ? q.takeState.get(sha(String(req.query.state))) : null;
@@ -255,7 +259,7 @@ CREATE TABLE IF NOT EXISTS google_connections (
 
   company.post('/start', (req, res) => {
     if (!config.configured) return res.status(503).json({ error: 'google_not_configured' });
-    const state = crypto.randomBytes(32).toString('base64url');
+    const state = (req.body && req.body.back === 'app' ? 'app.' : '') + crypto.randomBytes(32).toString('base64url');
     q.dropOld.run(now());
     q.addState.run(sha(state), req.user.id, req.company.id, now() + GOOGLE_LIMITS.stateMs);
     const u = new URL(AUTH_URL);

@@ -216,3 +216,11 @@ test('Arabic labels and right-to-left layout', () => {
   expect(screen.getAllByText('لم يُضف بعد')).toHaveLength(6);
   expect(document.documentElement.dir).toBe('rtl');
 });
+
+test('back from Google: the old message shows once the app is ready, and the address is cleaned', async () => {
+  history.replaceState(null, '', '/app/integ?google=connected');
+  ready(normalizeCompany({ id: 'c1', name: 'Nile' }));
+  show();
+  await waitFor(() => expect(toasts()).toContain('Google connected. Choose your GA4 property and Search Console site, then sync.'));
+  expect(location.search).toBe('');
+});

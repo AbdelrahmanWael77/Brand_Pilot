@@ -33,6 +33,9 @@ import { createLimiter } from './auth.js';
 import { sealer } from './meta.js';
 
 // From the scopes Canva's MCP server asks for in its 401 answer (read 2026-11-15), without comments, folders and help.
+/** The OAuth state of a sign-in started from the React app (/app) — it returns there (Plan 3). */
+const appState = (s) => typeof s === 'string' && s.startsWith('app.');
+
 export const CANVA_SCOPES = ['profile:read', 'design:meta:read', 'design:content:read', 'design:content:write', 'asset:read', 'asset:write', 'brandtemplate:meta:read', 'brandtemplate:content:read', 'brandkit:read'];
 export const CANVA_MCP_URL = 'https://api.canva.com/connect/v1/mcp';
 const TOKEN_URL = 'https://api.canva.com/auth/v1/oauth/token';
@@ -188,7 +191,8 @@ DROP TABLE canva_connections_old;`);
   };
 
   const callback = async (req, res) => {
-    const back = (r) => res.redirect(302, `/?canva=${r}`);
+    /* A start from the React app (body { back: 'app' }) made the state "app.<random>": go back to its Data screen. */
+    const back = (r) => res.redirect(302, `${appState(req.query.state) ? '/app/integ' : '/'}?canva=${r}`);
     if (!config.configured) return back('not_configured');
     q.dropOld.run(now());
     const st = req.query.state ? q.takeState.get(sha(String(req.query.state))) : null;
@@ -220,7 +224,7 @@ DROP TABLE canva_connections_old;`);
 
   company.post('/start', (req, res) => {
     if (!config.configured) return res.status(503).json({ error: 'canva_not_configured' });
-    const state = crypto.randomBytes(32).toString('base64url');
+    const state = (req.body && req.body.back === 'app' ? 'app.' : '') + crypto.randomBytes(32).toString('base64url');
     const { verifier, challenge } = pkce();
     q.dropOld.run(now());
     q.addState.run(sha(state), req.user.id, req.company.id, box.seal(verifier), now() + CANVA_LIMITS.stateMs);

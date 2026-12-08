@@ -247,3 +247,15 @@ test('disconnect revokes at Google and forgets the token; company delete removes
   await call('DELETE', `/api/companies/${co}`, alice);
   assert.equal(db.prepare('SELECT COUNT(*) n FROM google_connections').get().n, 0);
 });
+
+test('started from the React app ({ back: "app" }): the callback returns to /app/integ (Plan 3)', async () => {
+  baseGoogle();
+  const id = (await (await call('POST', '/api/companies', alice, { name: 'App' })).json()).company.id; // co is deleted by an earlier test
+  const r = await call('POST', G_(id) + '/start', alice, { back: 'app' });
+  const st = new URL((await r.json()).url).searchParams.get('state');
+  assert.match(st, /^app\./);
+  const loc = async (s) => (await call('GET', `/api/integrations/google/callback?code=CODE&state=${encodeURIComponent(s)}`, alice)).headers.get('location');
+  assert.equal(await loc(st), '/app/integ?google=connected');
+  assert.equal(await loc('app.made-up'), '/app/integ?google=invalid');
+  assert.doesNotMatch(await startState(alice, id), /^app\./);
+});

@@ -66,3 +66,27 @@ export type ExtractReply = { facts?: { cat: string; text: string; ev: string; ri
 export const extractFacts = (id: string, body: { title: string; kind: string; text: string; lang: 'en' | 'ar' }) =>
   /* the server's AI call may take up to 120 s with retries: wait up to 150 s */
   api<ExtractReply>('POST', `/api/companies/${encodeURIComponent(id)}/sources/extract`, body, { timeoutMs: 150000 });
+
+/* ---- Meta, Google and Canva connections (server/meta.js, google.js, canva.js). The browser never sees a token. ---- */
+const I = (id: string, p: string) => `/api/companies/${encodeURIComponent(id)}/integrations/${p}`;
+export type MetaInfo = { configured: boolean; connected: boolean; pages?: { id: string; name: string; instagram: boolean }[]; connectedAt?: string | null; expiresAt?: string | null; lastSyncAt?: string | null; needsReconnect?: boolean; err?: boolean };
+export type GoogleInfo = { configured: boolean; connected: boolean; gaProperty?: string | null; gaPropertyName?: string | null; keyEvent?: string | null; gscSite?: string | null; connectedAt?: string | null; lastSyncAt?: string | null; needsReconnect?: boolean; err?: boolean };
+export type CanvaInfo = { configured: boolean; connected: boolean; name?: string | null; scopes?: string[]; connectedAt?: string | null; needsReconnect?: boolean; err?: boolean };
+export type SyncReply = { rows: Record<string, unknown>[]; from?: string; to?: string; capped?: number; kind?: string; enquiries?: string | null; skipped?: { noInsights?: number; errors?: number }; accounts?: unknown; days?: number };
+/* Sign-in started here comes back to /app/integ (server: state "app.…"). */
+const back = { back: 'app' };
+export const metaInfo = (id: string) => api<MetaInfo>('GET', I(id, 'meta'));
+export const metaStart = (id: string) => api<{ url: string }>('POST', I(id, 'meta/start'), back);
+export const metaSync = (id: string, only: string) => api<SyncReply>('POST', I(id, 'meta/sync'), { days: 90, only }, { timeoutMs: 150000 });
+export const metaOff = (id: string) => api<{ ok: true }>('DELETE', I(id, 'meta'));
+export const googleInfo = (id: string) => api<GoogleInfo>('GET', I(id, 'google'));
+export const googleStart = (id: string) => api<{ url: string }>('POST', I(id, 'google/start'), back);
+export const googleOptions = (id: string, property?: string) =>
+  api<{ properties: { id: string; name: string; account?: string }[]; sites: { url: string }[]; keyEvents?: string[] }>('GET', I(id, 'google/options') + (property ? '?property=' + encodeURIComponent(property) : ''));
+export const googleSave = (id: string, choice: { gaProperty?: string | null; keyEvent?: string | null; gscSite?: string | null }) => api<GoogleInfo>('PUT', I(id, 'google'), choice);
+export const googleSync = (id: string, only: 'ga4' | 'gsc') => api<SyncReply>('POST', I(id, 'google/sync'), { days: 90, only }, { timeoutMs: 150000 });
+export const googleOff = (id: string) => api<{ ok: true }>('DELETE', I(id, 'google'));
+export const canvaInfo = (id: string) => api<CanvaInfo>('GET', I(id, 'canva'));
+export const canvaStart = (id: string) => api<{ url: string }>('POST', I(id, 'canva/start'), back);
+export const canvaCheck = (id: string) => api<{ ok: boolean; name?: string }>('POST', I(id, 'canva/check'));
+export const canvaOff = (id: string) => api<{ ok: true }>('DELETE', I(id, 'canva'));

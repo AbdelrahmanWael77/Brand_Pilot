@@ -31,6 +31,9 @@ import crypto from 'node:crypto';
 import express from 'express';
 import { createLimiter } from './auth.js';
 
+/** The OAuth state of a sign-in started from the React app (/app) — it returns there (Plan 3). */
+const appState = (s) => typeof s === 'string' && s.startsWith('app.');
+
 export const META_SCOPES = ['pages_show_list', 'pages_read_engagement', 'pages_read_user_content', 'read_insights', 'instagram_basic', 'instagram_manage_insights'];
 export const META_LIMITS = { pages: 10, posts: 250, stateMs: 10 * 60_000, timeoutMs: 15_000, concurrency: 4 };
 const FB_METRICS = ['post_total_media_view_unique', 'post_media_view', 'post_clicks_by_type', 'post_reactions_by_type_total'];
@@ -248,7 +251,8 @@ CREATE TABLE IF NOT EXISTS meta_connections (
   const status = (_req, res) => res.json({ meta: { configured: config.configured } });
 
   const callback = async (req, res) => {
-    const back = (r) => res.redirect(302, `/?meta=${r}`);
+    /* A start from the React app (body { back: 'app' }) made the state "app.<random>": go back to its Data screen. */
+    const back = (r) => res.redirect(302, `${appState(req.query.state) ? '/app/integ' : '/'}?meta=${r}`);
     if (!config.configured) return back('not_configured');
     q.dropOld.run(now());
     const st = req.query.state ? q.takeState.get(sha(String(req.query.state))) : null;
@@ -284,7 +288,7 @@ CREATE TABLE IF NOT EXISTS meta_connections (
 
   company.post('/start', (req, res) => {
     if (!config.configured) return notConfigured(res);
-    const state = crypto.randomBytes(32).toString('base64url');
+    const state = (req.body && req.body.back === 'app' ? 'app.' : '') + crypto.randomBytes(32).toString('base64url');
     q.dropOld.run(now());
     q.addState.run(sha(state), req.user.id, req.company.id, now() + META_LIMITS.stateMs);
     const u = new URL(`https://www.facebook.com/${config.version}/dialog/oauth`);

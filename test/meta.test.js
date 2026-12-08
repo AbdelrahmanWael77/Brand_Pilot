@@ -244,3 +244,15 @@ test('disconnect forgets the tokens; deleting the company removes the connection
   await call('DELETE', `/api/companies/${co}`, alice);
   assert.equal(db.prepare('SELECT COUNT(*) n FROM meta_connections').get().n, 0);
 });
+
+test('started from the React app ({ back: "app" }): the callback returns to /app/integ (Plan 3)', async () => {
+  baseGraph();
+  const id = (await (await call('POST', '/api/companies', alice, { name: 'App' })).json()).company.id; // co is deleted by an earlier test
+  const r = await call('POST', `/api/companies/${id}/integrations/meta/start`, alice, { back: 'app' });
+  const st = new URL((await r.json()).url).searchParams.get('state');
+  assert.match(st, /^app\./);
+  const loc = async (s) => (await call('GET', `/api/integrations/meta/callback?code=C&state=${encodeURIComponent(s)}`, alice)).headers.get('location');
+  assert.equal(await loc(st), '/app/integ?meta=connected');
+  assert.equal(await loc('app.made-up'), '/app/integ?meta=invalid');
+  assert.doesNotMatch(await startState(alice, id), /^app\./); // without back: the old page, as before
+});

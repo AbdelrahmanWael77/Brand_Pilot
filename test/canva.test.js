@@ -241,3 +241,14 @@ test('disconnect: revokes the refresh token at Canva with Basic auth, forgets th
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM canva_connections').get().n, 0);
   assert.equal((await call('DELETE', K(), bob)).status, 404);
 });
+
+test('started from the React app ({ back: "app" }): the callback returns to /app/integ (Plan 3)', async () => {
+  baseCanva();
+  const r = await call('POST', K() + '/start', alice, { back: 'app' });
+  const st = new URL((await r.json()).url).searchParams.get('state');
+  assert.match(st, /^app\./);
+  const loc = async (s) => (await call('GET', `/api/integrations/canva/callback?code=CODE&state=${encodeURIComponent(s)}`, alice)).headers.get('location');
+  assert.equal(await loc(st), '/app/integ?canva=connected');
+  assert.equal(await loc('app.made-up'), '/app/integ?canva=invalid');
+  assert.doesNotMatch((await start()).searchParams.get('state'), /^app\./);
+});

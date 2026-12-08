@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Navigate, Route, Routes, useParams } from 'react-router';
 import { useApp } from './state/store.ts';
-import { applyDocumentLang } from './i18n/lang.ts';
+import { applyDocumentLang, pick } from './i18n/lang.ts';
+import { oauthReturn } from './shell/oauthReturn.ts';
 import { AuthScreen } from './screens/Auth/AuthScreen.tsx';
 import { Shell } from './shell/Shell.tsx';
 import { NotMovedYet } from './shell/NotMovedYet.tsx';
@@ -27,6 +28,13 @@ export default function App() {
   const boot = useApp((s) => s.boot);
   const lang = useApp((s) => s.lang);
   useEffect(() => applyDocumentLang(lang), [lang]);
+  /* once signed in: a provider's answer in the address (back from Meta, Google or Canva) */
+  const returned = useRef(false);
+  useEffect(() => {
+    if (boot !== 'ready' || returned.current) return;
+    returned.current = true;
+    oauthReturn((en, ar) => pick(useApp.getState().lang, en, ar));
+  }, [boot]);
 
   return (
     <div data-testid="app-root">
