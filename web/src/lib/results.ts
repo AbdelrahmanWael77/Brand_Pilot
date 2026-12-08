@@ -32,10 +32,10 @@ export function campResult(c: Company, camp: Camp): CampResult | null {
 }
 
 /** Verdict label and badge class. */
-export const VERD = (v: Verdict, L: L): [string, string] => ({
+export const VERD = (v: Verdict, L: L): [string, string] => (({
   continue: [L('Continue', 'استمر'), 'b-ok'], adjust: [L('Adjust', 'عدّل'), 'b-hyp'],
   rework: [L('Rework or stop', 'أعد البناء أو أوقف'), 'b-bad'], insufficient: [L('Not enough data', 'بيانات غير كافية'), 'b-unk'],
-}[v]);
+}) as Record<Verdict, [string, string]>)[v];
 
 const curA = (c: Company) => ({ EGP: 'ج.م', SAR: 'ر.س', AED: 'د.إ' } as Record<string, string>)[cur(c)] || cur(c);
 
