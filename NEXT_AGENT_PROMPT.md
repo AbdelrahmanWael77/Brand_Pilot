@@ -1,4 +1,4 @@
-> 2026-12-08: Plan 3 approved by the owner (both decisions) and running natively; ledger .superpowers/sdd/2026-12-08-refactor-plan3-data/progress.md. Tasks 1–8 done (e2e 3/3); next: final whole-branch review, then owner batch 1 screenshots (shell, Company screens, Data). Do not merge into dev (owner).
+> 2026-12-08: Plan 3 (Data screen) DONE and reviewed (commits 11b9d3e..HEAD on refactor/react-foundation, not pushed, not merged into dev — owner). Next: owner batch 1 screenshot review (shell, Company screens, Data in EN/AR at 1280/375), then Plan 4 — Home (dash).
 
 > 2026-12-08: Plan 3 (Data screen) written: docs/superpowers/plans/2026-12-08-refactor-plan3-data.md, map docs/superpowers/plans/2026-12-08-plan3-dependency-map.md. Waiting for owner review (two decisions: OAuth return to /app, metrics kept client-side). Not started.
 
