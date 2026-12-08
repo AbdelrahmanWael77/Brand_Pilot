@@ -1,4 +1,4 @@
-> 2026-12-08: Plan 3 approved by the owner (both decisions) and running natively; ledger .superpowers/sdd/2026-12-08-refactor-plan3-data/progress.md. Tasks 1–6 done; next Task 7.
+> 2026-12-08: Plan 3 approved by the owner (both decisions) and running natively; ledger .superpowers/sdd/2026-12-08-refactor-plan3-data/progress.md. Tasks 1–7 done; next Task 8 (e2e + parity + final review).
 
 > 2026-12-08: Plan 3 (Data screen) written: docs/superpowers/plans/2026-12-08-refactor-plan3-data.md, map docs/superpowers/plans/2026-12-08-plan3-dependency-map.md. Waiting for owner review (two decisions: OAuth return to /app, metrics kept client-side). Not started.
 

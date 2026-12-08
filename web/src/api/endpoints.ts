@@ -90,3 +90,8 @@ export const canvaInfo = (id: string) => api<CanvaInfo>('GET', I(id, 'canva'));
 export const canvaStart = (id: string) => api<{ url: string }>('POST', I(id, 'canva/start'), back);
 export const canvaCheck = (id: string) => api<{ ok: boolean; name?: string }>('POST', I(id, 'canva/check'));
 export const canvaOff = (id: string) => api<{ ok: true }>('DELETE', I(id, 'canva'));
+
+/* ---- Tag posts: AI theme suggestions for post captions (server/themes.js), at most 40 posts per call ---- */
+export type ThemeSuggestion = { id: string; theme: string | null; why?: string; confidence?: string };
+export const suggestThemes = (id: string, body: { lang: 'en' | 'ar'; posts: { id: string; text: string }[] }) =>
+  api<{ suggestions: ThemeSuggestion[]; needs?: 'themes'; dropped?: number; model?: string }>('POST', `/api/companies/${encodeURIComponent(id)}/data/meta/suggest-themes`, body, { timeoutMs: 150000 });

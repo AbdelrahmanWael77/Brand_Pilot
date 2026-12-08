@@ -2,7 +2,7 @@
    where you stand ("N of 6 sources added"), demo results in demo mode, the six source cards, several files at once,
    and the Canva card. Tag posts (Task 7) replaces the screen while it is open. The old header badge
    syn(c) never shows (it is empty whenever syn0 has something), so it is not ported; the shell's demo bar is. */
-import { useState, type ChangeEvent } from 'react';
+import { useEffect, useState, type ChangeEvent } from 'react';
 import { campResult, type Camp } from '../../lib/results.ts';
 import { useApp } from '../../state/store.ts';
 import { useWork } from '../../state/work.ts';
@@ -14,12 +14,17 @@ import { ConnectInfo } from './ConnectInfo.tsx';
 import { clearData, importFiles, loadBase, loadCamp, template } from './dataActions.ts';
 import { SourceCard } from './SourceCard.tsx';
 import { CanvaCard, useLive } from './LiveParts.tsx';
+import { TagPosts } from './TagPosts.tsx';
 
 export function DataScreen() {
   const { L, lang, c } = useKnow();
   const live = useLive({ L, lang, cid: c.id });
   const demo = useApp((s) => s.demo);
   const [connect, setConnect] = useState<CardKey | null>(null);
+  const tag = useWork((w) => w.tag);
+  /* leaving the Data screen closes Tag posts (the old go() reset S.ui.tag) */
+  useEffect(() => () => useWork.setState((w) => (w.tag ? { tag: null } : {})), []);
+  if (tag && tag.cid === c.id && c.data.meta.length) return <TagPosts />;
   const D = c.data;
   const have: [string, unknown[]][] = [['ga4', D.ga4], ['gsc', D.gsc], ['facebook', D.meta.filter((r) => r.platform === 'facebook')], ['instagram', D.meta.filter((r) => r.platform === 'instagram')], ['linkedin', D.meta.filter((r) => r.platform === 'linkedin')], ['leads', D.leads]];
   const on = have.filter((x) => x[1].length).length;

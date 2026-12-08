@@ -44,6 +44,8 @@ export type AppState = {
   clearNotice(): void;
   /** Read the server's fact statuses for a company and send pending decisions (also runs after each save). */
   syncApprovals(id: string): Promise<void>;
+  /** Sends every unsaved edit now; true when the server holds everything (the old synced(), 3589). */
+  saveNow(): Promise<boolean>;
 };
 
 const prefs = loadPrefs();
@@ -232,6 +234,10 @@ export const useApp = create<AppState>()((set, get) => {
 
     syncApprovals(id) {
       return approvals(id);
+    },
+
+    saveNow() {
+      return sync.flush();
     },
   };
 });

@@ -5,6 +5,7 @@
 import { importRows, importSheets, wantsTag, type ImportError } from '../../lib/dataImport.ts';
 import { SCH, PLK, PLN, impPl, impNote, kindLbl, cardNote, type DataRow, type ImportRecord, type Kind } from '../../lib/dataParse.ts';
 import { learn, type Camp } from '../../lib/results.ts';
+import { tagged } from '../../lib/tagging.ts';
 import { loadFixtures } from '../../lib/fixtures.ts';
 import { readSheets, XLS_WHY } from '../../lib/xlsx.ts';
 import { log } from '../../lib/knowledge.ts';
@@ -31,7 +32,6 @@ export type ImportCtx = {
 
 const ext = (name: string) => name.split('.').pop()!.toLowerCase();
 const update = (cid: string, fn: (c: Company) => void) => useApp.getState().updateCompany(cid, fn);
-const isTagged = (r: DataRow) => !!r.theme || !!r.theme_ok;
 
 function openTag(cid: string, kind: Kind, origin: ImportRecord['origin'], rows: DataRow[], ctx: ImportCtx) {
   if (ctx.onData && wantsTag(kind, origin, rows)) useWork.setState((w) => ({ tag: { cid, f: null, p: w.tag && w.tag.cid === cid ? w.tag.p : '' } }));
@@ -175,5 +175,5 @@ export function loadCamp(cid: string, id: string, L: L, lang: 'en' | 'ar'): void
   if (msg[0]) toast(msg[0], msg[1]);
 }
 
-/** A platform card has a post without a confirmed or file theme (the old tagged(), 5359). */
-export const hasUntagged = (c: Company, k: CardKey) => c.data.meta.some((r) => r.platform === k && !isTagged(r as DataRow));
+/** A platform card has a post without a confirmed or file theme. */
+export const hasUntagged = (c: Company, k: CardKey) => c.data.meta.some((r) => r.platform === k && !tagged(r as DataRow));

@@ -1,0 +1,3909 @@
+[
+ {
+  "fn": "suggestTheme",
+  "in": [
+   "en",
+   {
+    "date": "2026-11-01",
+    "platform": "facebook",
+    "text": "Three quick tips: how to plan your week #howtotips",
+    "reach": 1,
+    "engagements": 1
+   },
+   [
+    "how-to tips",
+    "offer",
+    "team stories",
+    "campaign"
+   ]
+  ],
+  "out": [
+   "how-to tips",
+   "the caption uses its hashtag"
+  ]
+ },
+ {
+  "fn": "suggestTheme",
+  "in": [
+   "en",
+   {
+    "date": "2026-11-03",
+    "platform": "instagram",
+    "text": "Our spring OFFER is here — 20% off",
+    "reach": 1,
+    "engagements": 1
+   },
+   [
+    "how-to tips",
+    "offer",
+    "team stories",
+    "campaign"
+   ]
+  ],
+  "out": [
+   "offer",
+   "the caption mentions “offer”"
+  ]
+ },
+ {
+  "fn": "suggestTheme",
+  "in": [
+   "en",
+   {
+    "date": "2026-11-03",
+    "platform": "facebook",
+    "text": "Meet the team: stories from our office",
+    "reach": 1,
+    "engagements": 1
+   },
+   [
+    "how-to tips",
+    "offer",
+    "team stories",
+    "campaign"
+   ]
+  ],
+  "out": [
+   "team stories",
+   "the caption mentions “team”, “stories”"
+  ]
+ },
+ {
+  "fn": "suggestTheme",
+  "in": [
+   "en",
+   {
+    "date": "2026-11-02",
+    "platform": "linkedin",
+    "text": "عرض خاص لعملائنا offer",
+    "reach": 1,
+    "engagements": 1
+   },
+   [
+    "how-to tips",
+    "offer",
+    "team stories",
+    "campaign"
+   ]
+  ],
+  "out": [
+   "offer",
+   "the caption mentions “offer”"
+  ]
+ },
+ {
+  "fn": "suggestTheme",
+  "in": [
+   "en",
+   {
+    "date": "2026-10-30",
+    "platform": "facebook",
+    "text": "Nothing related here at all",
+    "reach": 1,
+    "engagements": 1
+   },
+   [
+    "how-to tips",
+    "offer",
+    "team stories",
+    "campaign"
+   ]
+  ],
+  "out": null
+ },
+ {
+  "fn": "suggestTheme",
+  "in": [
+   "en",
+   {
+    "date": "2026-10-29",
+    "platform": "instagram",
+    "campaign": "spring-push",
+    "text": "Campaign post",
+    "reach": 1,
+    "engagements": 1
+   },
+   [
+    "how-to tips",
+    "offer",
+    "team stories",
+    "campaign"
+   ]
+  ],
+  "out": [
+   "campaign",
+   "it belongs to the campaign “spring-push”"
+  ]
+ },
+ {
+  "fn": "suggestTheme",
+  "in": [
+   "en",
+   {
+    "date": "2026-10-28",
+    "platform": "facebook",
+    "reach": 1,
+    "engagements": 1
+   },
+   [
+    "how-to tips",
+    "offer",
+    "team stories",
+    "campaign"
+   ]
+  ],
+  "out": null
+ },
+ {
+  "fn": "suggestTheme",
+  "in": [
+   "en",
+   {
+    "date": "2026-10-27",
+    "platform": "facebook",
+    "theme": "offer",
+    "reach": 1,
+    "engagements": 1,
+    "theme_suggested": "x",
+    "theme_why": "y",
+    "theme_src": "rules"
+   },
+   [
+    "how-to tips",
+    "offer",
+    "team stories",
+    "campaign"
+   ]
+  ],
+  "out": null
+ },
+ {
+  "fn": "suggestTheme",
+  "in": [
+   "en",
+   {
+    "date": "2026-10-26",
+    "platform": "instagram",
+    "theme_ok": 1,
+    "text": "decided no theme",
+    "reach": 1,
+    "engagements": 1
+   },
+   [
+    "how-to tips",
+    "offer",
+    "team stories",
+    "campaign"
+   ]
+  ],
+  "out": null
+ },
+ {
+  "fn": "suggestTheme",
+  "in": [
+   "en",
+   {
+    "date": "2026-10-25",
+    "platform": "facebook",
+    "text": "ai said offer",
+    "theme_suggested": "Offer",
+    "theme_why": "mentions a discount",
+    "theme_src": "ai",
+    "theme_conf": "high",
+    "theme_ai": 1,
+    "reach": 1,
+    "engagements": 1
+   },
+   [
+    "how-to tips",
+    "offer",
+    "team stories",
+    "campaign"
+   ]
+  ],
+  "out": [
+   "offer",
+   "the caption mentions “offer”"
+  ]
+ },
+ {
+  "fn": "suggestTheme",
+  "in": [
+   "en",
+   {
+    "date": "2026-10-24",
+    "platform": "facebook",
+    "text": "ai said gone",
+    "theme_suggested": "old theme",
+    "theme_why": "w",
+    "theme_src": "ai",
+    "theme_ai": 1,
+    "reach": 1,
+    "engagements": 1
+   },
+   [
+    "how-to tips",
+    "offer",
+    "team stories",
+    "campaign"
+   ]
+  ],
+  "out": null
+ },
+ {
+  "fn": "suggestTheme",
+  "in": [
+   "en",
+   {
+    "date": "2026-10-23",
+    "platform": "facebook",
+    "text": "كيف ننظم المهام",
+    "language": "en",
+    "reach": 1,
+    "engagements": 1
+   },
+   [
+    "how-to tips",
+    "offer",
+    "team stories",
+    "campaign"
+   ]
+  ],
+  "out": null
+ },
+ {
+  "fn": "suggestTheme",
+  "in": [
+   "ar",
+   {
+    "date": "2026-11-01",
+    "platform": "facebook",
+    "text": "Three quick tips: how to plan your week #howtotips",
+    "reach": 1,
+    "engagements": 1
+   },
+   [
+    "how-to tips",
+    "offer",
+    "team stories",
+    "campaign"
+   ]
+  ],
+  "out": [
+   "how-to tips",
+   "النص يستخدم وسمه"
+  ]
+ },
+ {
+  "fn": "suggestTheme",
+  "in": [
+   "ar",
+   {
+    "date": "2026-11-03",
+    "platform": "instagram",
+    "text": "Our spring OFFER is here — 20% off",
+    "reach": 1,
+    "engagements": 1
+   },
+   [
+    "how-to tips",
+    "offer",
+    "team stories",
+    "campaign"
+   ]
+  ],
+  "out": [
+   "offer",
+   "النص يذكر «offer»"
+  ]
+ },
+ {
+  "fn": "suggestTheme",
+  "in": [
+   "ar",
+   {
+    "date": "2026-11-03",
+    "platform": "facebook",
+    "text": "Meet the team: stories from our office",
+    "reach": 1,
+    "engagements": 1
+   },
+   [
+    "how-to tips",
+    "offer",
+    "team stories",
+    "campaign"
+   ]
+  ],
+  "out": [
+   "team stories",
+   "النص يذكر “team”، “stories”"
+  ]
+ },
+ {
+  "fn": "suggestTheme",
+  "in": [
+   "ar",
+   {
+    "date": "2026-11-02",
+    "platform": "linkedin",
+    "text": "عرض خاص لعملائنا offer",
+    "reach": 1,
+    "engagements": 1
+   },
+   [
+    "how-to tips",
+    "offer",
+    "team stories",
+    "campaign"
+   ]
+  ],
+  "out": [
+   "offer",
+   "النص يذكر «offer»"
+  ]
+ },
+ {
+  "fn": "suggestTheme",
+  "in": [
+   "ar",
+   {
+    "date": "2026-10-30",
+    "platform": "facebook",
+    "text": "Nothing related here at all",
+    "reach": 1,
+    "engagements": 1
+   },
+   [
+    "how-to tips",
+    "offer",
+    "team stories",
+    "campaign"
+   ]
+  ],
+  "out": null
+ },
+ {
+  "fn": "suggestTheme",
+  "in": [
+   "ar",
+   {
+    "date": "2026-10-29",
+    "platform": "instagram",
+    "campaign": "spring-push",
+    "text": "Campaign post",
+    "reach": 1,
+    "engagements": 1
+   },
+   [
+    "how-to tips",
+    "offer",
+    "team stories",
+    "campaign"
+   ]
+  ],
+  "out": [
+   "campaign",
+   "ينتمي إلى الحملة «spring-push»"
+  ]
+ },
+ {
+  "fn": "suggestTheme",
+  "in": [
+   "ar",
+   {
+    "date": "2026-10-28",
+    "platform": "facebook",
+    "reach": 1,
+    "engagements": 1
+   },
+   [
+    "how-to tips",
+    "offer",
+    "team stories",
+    "campaign"
+   ]
+  ],
+  "out": null
+ },
+ {
+  "fn": "suggestTheme",
+  "in": [
+   "ar",
+   {
+    "date": "2026-10-27",
+    "platform": "facebook",
+    "theme": "offer",
+    "reach": 1,
+    "engagements": 1,
+    "theme_suggested": "x",
+    "theme_why": "y",
+    "theme_src": "rules"
+   },
+   [
+    "how-to tips",
+    "offer",
+    "team stories",
+    "campaign"
+   ]
+  ],
+  "out": null
+ },
+ {
+  "fn": "suggestTheme",
+  "in": [
+   "ar",
+   {
+    "date": "2026-10-26",
+    "platform": "instagram",
+    "theme_ok": 1,
+    "text": "decided no theme",
+    "reach": 1,
+    "engagements": 1
+   },
+   [
+    "how-to tips",
+    "offer",
+    "team stories",
+    "campaign"
+   ]
+  ],
+  "out": null
+ },
+ {
+  "fn": "suggestTheme",
+  "in": [
+   "ar",
+   {
+    "date": "2026-10-25",
+    "platform": "facebook",
+    "text": "ai said offer",
+    "theme_suggested": "Offer",
+    "theme_why": "mentions a discount",
+    "theme_src": "ai",
+    "theme_conf": "high",
+    "theme_ai": 1,
+    "reach": 1,
+    "engagements": 1
+   },
+   [
+    "how-to tips",
+    "offer",
+    "team stories",
+    "campaign"
+   ]
+  ],
+  "out": [
+   "offer",
+   "النص يذكر «offer»"
+  ]
+ },
+ {
+  "fn": "suggestTheme",
+  "in": [
+   "ar",
+   {
+    "date": "2026-10-24",
+    "platform": "facebook",
+    "text": "ai said gone",
+    "theme_suggested": "old theme",
+    "theme_why": "w",
+    "theme_src": "ai",
+    "theme_ai": 1,
+    "reach": 1,
+    "engagements": 1
+   },
+   [
+    "how-to tips",
+    "offer",
+    "team stories",
+    "campaign"
+   ]
+  ],
+  "out": null
+ },
+ {
+  "fn": "suggestTheme",
+  "in": [
+   "ar",
+   {
+    "date": "2026-10-23",
+    "platform": "facebook",
+    "text": "كيف ننظم المهام",
+    "language": "en",
+    "reach": 1,
+    "engagements": 1
+   },
+   [
+    "how-to tips",
+    "offer",
+    "team stories",
+    "campaign"
+   ]
+  ],
+  "out": null
+ },
+ {
+  "fn": "suggestThemes",
+  "in": [
+   "en",
+   {
+    "id": "c1",
+    "name": "",
+    "industry": "",
+    "website": "",
+    "objective": "",
+    "socials": {
+     "facebook": "",
+     "instagram": "",
+     "linkedin": ""
+    },
+    "sources": [],
+    "media": [],
+    "findings": [
+     {
+      "id": "t1",
+      "cat": "themes",
+      "text": "how-to tips",
+      "status": "approved"
+     },
+     {
+      "id": "t2",
+      "cat": "themes",
+      "text": "Offer",
+      "status": "approved"
+     },
+     {
+      "id": "t3",
+      "cat": "themes",
+      "text": "team  stories",
+      "status": "approved"
+     },
+     {
+      "id": "t4",
+      "cat": "themes",
+      "text": "pending one",
+      "status": "pending"
+     }
+    ],
+    "kver": [],
+    "kdirty": false,
+    "data": {
+     "meta": [
+      {
+       "date": "2026-11-01",
+       "platform": "facebook",
+       "text": "Three quick tips: how to plan your week #howtotips",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-11-03",
+       "platform": "instagram",
+       "text": "Our spring OFFER is here — 20% off",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-11-03",
+       "platform": "facebook",
+       "text": "Meet the team: stories from our office",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-11-02",
+       "platform": "linkedin",
+       "text": "عرض خاص لعملائنا offer",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-30",
+       "platform": "facebook",
+       "text": "Nothing related here at all",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-29",
+       "platform": "instagram",
+       "campaign": "spring-push",
+       "text": "Campaign post",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-28",
+       "platform": "facebook",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-27",
+       "platform": "facebook",
+       "theme": "offer",
+       "reach": 1,
+       "engagements": 1,
+       "theme_suggested": "x",
+       "theme_why": "y",
+       "theme_src": "rules"
+      },
+      {
+       "date": "2026-10-26",
+       "platform": "instagram",
+       "theme_ok": 1,
+       "text": "decided no theme",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-25",
+       "platform": "facebook",
+       "text": "ai said offer",
+       "theme_suggested": "Offer",
+       "theme_why": "mentions a discount",
+       "theme_src": "ai",
+       "theme_conf": "high",
+       "theme_ai": 1,
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-24",
+       "platform": "facebook",
+       "text": "ai said gone",
+       "theme_suggested": "old theme",
+       "theme_why": "w",
+       "theme_src": "ai",
+       "theme_ai": 1,
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-23",
+       "platform": "facebook",
+       "text": "كيف ننظم المهام",
+       "language": "en",
+       "reach": 1,
+       "engagements": 1
+      }
+     ],
+     "ga4": [],
+     "gsc": [],
+     "leads": []
+    },
+    "imports": [],
+    "tasks": [],
+    "experiments": [],
+    "campaigns": [],
+    "activeCamp": null,
+    "activity": [],
+    "chat": [],
+    "threads": [],
+    "learn": [],
+    "weekly": [],
+    "defs": {
+     "lead": "",
+     "qualified": "",
+     "customer": ""
+    },
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "logos": [],
+     "logo": null
+    },
+    "auto": {
+     "weekly": false,
+     "last": 0
+    },
+    "demo": null
+   }
+  ],
+  "out": {
+   "T": [
+    "how-to tips",
+    "Offer",
+    "team stories",
+    "campaign"
+   ],
+   "meta": [
+    {
+     "date": "2026-11-01",
+     "platform": "facebook",
+     "text": "Three quick tips: how to plan your week #howtotips",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "how-to tips",
+     "theme_why": "the caption uses its hashtag",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-11-03",
+     "platform": "instagram",
+     "text": "Our spring OFFER is here — 20% off",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "Offer",
+     "theme_why": "the caption mentions “Offer”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-11-03",
+     "platform": "facebook",
+     "text": "Meet the team: stories from our office",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "team stories",
+     "theme_why": "the caption mentions “team”, “stories”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-11-02",
+     "platform": "linkedin",
+     "text": "عرض خاص لعملائنا offer",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "Offer",
+     "theme_why": "the caption mentions “Offer”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-10-30",
+     "platform": "facebook",
+     "text": "Nothing related here at all",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-29",
+     "platform": "instagram",
+     "campaign": "spring-push",
+     "text": "Campaign post",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "campaign",
+     "theme_why": "it belongs to the campaign “spring-push”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-10-28",
+     "platform": "facebook",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-27",
+     "platform": "facebook",
+     "theme": "offer",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-26",
+     "platform": "instagram",
+     "theme_ok": 1,
+     "text": "decided no theme",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-25",
+     "platform": "facebook",
+     "text": "ai said offer",
+     "theme_suggested": "Offer",
+     "theme_why": "mentions a discount",
+     "theme_src": "ai",
+     "theme_conf": "high",
+     "theme_ai": 1,
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-24",
+     "platform": "facebook",
+     "text": "ai said gone",
+     "theme_ai": 1,
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-23",
+     "platform": "facebook",
+     "text": "كيف ننظم المهام",
+     "language": "en",
+     "reach": 1,
+     "engagements": 1
+    }
+   ]
+  }
+ },
+ {
+  "fn": "suggestThemes",
+  "in": [
+   "ar",
+   {
+    "id": "c1",
+    "name": "",
+    "industry": "",
+    "website": "",
+    "objective": "",
+    "socials": {
+     "facebook": "",
+     "instagram": "",
+     "linkedin": ""
+    },
+    "sources": [],
+    "media": [],
+    "findings": [
+     {
+      "id": "t1",
+      "cat": "themes",
+      "text": "how-to tips",
+      "status": "approved"
+     },
+     {
+      "id": "t2",
+      "cat": "themes",
+      "text": "Offer",
+      "status": "approved"
+     },
+     {
+      "id": "t3",
+      "cat": "themes",
+      "text": "team  stories",
+      "status": "approved"
+     },
+     {
+      "id": "t4",
+      "cat": "themes",
+      "text": "pending one",
+      "status": "pending"
+     }
+    ],
+    "kver": [],
+    "kdirty": false,
+    "data": {
+     "meta": [
+      {
+       "date": "2026-11-01",
+       "platform": "facebook",
+       "text": "Three quick tips: how to plan your week #howtotips",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-11-03",
+       "platform": "instagram",
+       "text": "Our spring OFFER is here — 20% off",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-11-03",
+       "platform": "facebook",
+       "text": "Meet the team: stories from our office",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-11-02",
+       "platform": "linkedin",
+       "text": "عرض خاص لعملائنا offer",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-30",
+       "platform": "facebook",
+       "text": "Nothing related here at all",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-29",
+       "platform": "instagram",
+       "campaign": "spring-push",
+       "text": "Campaign post",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-28",
+       "platform": "facebook",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-27",
+       "platform": "facebook",
+       "theme": "offer",
+       "reach": 1,
+       "engagements": 1,
+       "theme_suggested": "x",
+       "theme_why": "y",
+       "theme_src": "rules"
+      },
+      {
+       "date": "2026-10-26",
+       "platform": "instagram",
+       "theme_ok": 1,
+       "text": "decided no theme",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-25",
+       "platform": "facebook",
+       "text": "ai said offer",
+       "theme_suggested": "Offer",
+       "theme_why": "mentions a discount",
+       "theme_src": "ai",
+       "theme_conf": "high",
+       "theme_ai": 1,
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-24",
+       "platform": "facebook",
+       "text": "ai said gone",
+       "theme_suggested": "old theme",
+       "theme_why": "w",
+       "theme_src": "ai",
+       "theme_ai": 1,
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-23",
+       "platform": "facebook",
+       "text": "كيف ننظم المهام",
+       "language": "en",
+       "reach": 1,
+       "engagements": 1
+      }
+     ],
+     "ga4": [],
+     "gsc": [],
+     "leads": []
+    },
+    "imports": [],
+    "tasks": [],
+    "experiments": [],
+    "campaigns": [],
+    "activeCamp": null,
+    "activity": [],
+    "chat": [],
+    "threads": [],
+    "learn": [],
+    "weekly": [],
+    "defs": {
+     "lead": "",
+     "qualified": "",
+     "customer": ""
+    },
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "logos": [],
+     "logo": null
+    },
+    "auto": {
+     "weekly": false,
+     "last": 0
+    },
+    "demo": null
+   }
+  ],
+  "out": {
+   "T": [
+    "how-to tips",
+    "Offer",
+    "team stories",
+    "campaign"
+   ],
+   "meta": [
+    {
+     "date": "2026-11-01",
+     "platform": "facebook",
+     "text": "Three quick tips: how to plan your week #howtotips",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "how-to tips",
+     "theme_why": "النص يستخدم وسمه",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-11-03",
+     "platform": "instagram",
+     "text": "Our spring OFFER is here — 20% off",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "Offer",
+     "theme_why": "النص يذكر «Offer»",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-11-03",
+     "platform": "facebook",
+     "text": "Meet the team: stories from our office",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "team stories",
+     "theme_why": "النص يذكر “team”، “stories”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-11-02",
+     "platform": "linkedin",
+     "text": "عرض خاص لعملائنا offer",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "Offer",
+     "theme_why": "النص يذكر «Offer»",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-10-30",
+     "platform": "facebook",
+     "text": "Nothing related here at all",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-29",
+     "platform": "instagram",
+     "campaign": "spring-push",
+     "text": "Campaign post",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "campaign",
+     "theme_why": "ينتمي إلى الحملة «spring-push»",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-10-28",
+     "platform": "facebook",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-27",
+     "platform": "facebook",
+     "theme": "offer",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-26",
+     "platform": "instagram",
+     "theme_ok": 1,
+     "text": "decided no theme",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-25",
+     "platform": "facebook",
+     "text": "ai said offer",
+     "theme_suggested": "Offer",
+     "theme_why": "mentions a discount",
+     "theme_src": "ai",
+     "theme_conf": "high",
+     "theme_ai": 1,
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-24",
+     "platform": "facebook",
+     "text": "ai said gone",
+     "theme_ai": 1,
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-23",
+     "platform": "facebook",
+     "text": "كيف ننظم المهام",
+     "language": "en",
+     "reach": 1,
+     "engagements": 1
+    }
+   ]
+  }
+ },
+ {
+  "fn": "tagRows",
+  "in": [
+   "",
+   null,
+   {
+    "id": "c1",
+    "name": "",
+    "industry": "",
+    "website": "",
+    "objective": "",
+    "socials": {
+     "facebook": "",
+     "instagram": "",
+     "linkedin": ""
+    },
+    "sources": [],
+    "media": [],
+    "findings": [
+     {
+      "id": "t1",
+      "cat": "themes",
+      "text": "how-to tips",
+      "status": "approved"
+     },
+     {
+      "id": "t2",
+      "cat": "themes",
+      "text": "Offer",
+      "status": "approved"
+     },
+     {
+      "id": "t3",
+      "cat": "themes",
+      "text": "team  stories",
+      "status": "approved"
+     },
+     {
+      "id": "t4",
+      "cat": "themes",
+      "text": "pending one",
+      "status": "pending"
+     }
+    ],
+    "kver": [],
+    "kdirty": false,
+    "data": {
+     "meta": [
+      {
+       "date": "2026-11-01",
+       "platform": "facebook",
+       "text": "Three quick tips: how to plan your week #howtotips",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-11-03",
+       "platform": "instagram",
+       "text": "Our spring OFFER is here — 20% off",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-11-03",
+       "platform": "facebook",
+       "text": "Meet the team: stories from our office",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-11-02",
+       "platform": "linkedin",
+       "text": "عرض خاص لعملائنا offer",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-30",
+       "platform": "facebook",
+       "text": "Nothing related here at all",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-29",
+       "platform": "instagram",
+       "campaign": "spring-push",
+       "text": "Campaign post",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-28",
+       "platform": "facebook",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-27",
+       "platform": "facebook",
+       "theme": "offer",
+       "reach": 1,
+       "engagements": 1,
+       "theme_suggested": "x",
+       "theme_why": "y",
+       "theme_src": "rules"
+      },
+      {
+       "date": "2026-10-26",
+       "platform": "instagram",
+       "theme_ok": 1,
+       "text": "decided no theme",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-25",
+       "platform": "facebook",
+       "text": "ai said offer",
+       "theme_suggested": "Offer",
+       "theme_why": "mentions a discount",
+       "theme_src": "ai",
+       "theme_conf": "high",
+       "theme_ai": 1,
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-24",
+       "platform": "facebook",
+       "text": "ai said gone",
+       "theme_suggested": "old theme",
+       "theme_why": "w",
+       "theme_src": "ai",
+       "theme_ai": 1,
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-23",
+       "platform": "facebook",
+       "text": "كيف ننظم المهام",
+       "language": "en",
+       "reach": 1,
+       "engagements": 1
+      }
+     ],
+     "ga4": [],
+     "gsc": [],
+     "leads": []
+    },
+    "imports": [],
+    "tasks": [],
+    "experiments": [],
+    "campaigns": [],
+    "activeCamp": null,
+    "activity": [],
+    "chat": [],
+    "threads": [],
+    "learn": [],
+    "weekly": [],
+    "defs": {
+     "lead": "",
+     "qualified": "",
+     "customer": ""
+    },
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "logos": [],
+     "logo": null
+    },
+    "auto": {
+     "weekly": false,
+     "last": 0
+    },
+    "demo": null
+   }
+  ],
+  "out": {
+   "pl": "",
+   "flt": "sug",
+   "counts": {
+    "sug": 6,
+    "nosug": 4,
+    "done": 2,
+    "all": 12
+   },
+   "shown": [
+    1,
+    2,
+    3,
+    0,
+    5,
+    9
+   ],
+   "list": 6,
+   "meta": [
+    {
+     "date": "2026-11-01",
+     "platform": "facebook",
+     "text": "Three quick tips: how to plan your week #howtotips",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "how-to tips",
+     "theme_why": "the caption uses its hashtag",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-11-03",
+     "platform": "instagram",
+     "text": "Our spring OFFER is here — 20% off",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "Offer",
+     "theme_why": "the caption mentions “Offer”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-11-03",
+     "platform": "facebook",
+     "text": "Meet the team: stories from our office",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "team stories",
+     "theme_why": "the caption mentions “team”, “stories”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-11-02",
+     "platform": "linkedin",
+     "text": "عرض خاص لعملائنا offer",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "Offer",
+     "theme_why": "the caption mentions “Offer”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-10-30",
+     "platform": "facebook",
+     "text": "Nothing related here at all",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-29",
+     "platform": "instagram",
+     "campaign": "spring-push",
+     "text": "Campaign post",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "campaign",
+     "theme_why": "it belongs to the campaign “spring-push”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-10-28",
+     "platform": "facebook",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-27",
+     "platform": "facebook",
+     "theme": "offer",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-26",
+     "platform": "instagram",
+     "theme_ok": 1,
+     "text": "decided no theme",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-25",
+     "platform": "facebook",
+     "text": "ai said offer",
+     "theme_suggested": "Offer",
+     "theme_why": "mentions a discount",
+     "theme_src": "ai",
+     "theme_conf": "high",
+     "theme_ai": 1,
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-24",
+     "platform": "facebook",
+     "text": "ai said gone",
+     "theme_ai": 1,
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-23",
+     "platform": "facebook",
+     "text": "كيف ننظم المهام",
+     "language": "en",
+     "reach": 1,
+     "engagements": 1
+    }
+   ]
+  }
+ },
+ {
+  "fn": "tagRows",
+  "in": [
+   "",
+   "nosug",
+   {
+    "id": "c1",
+    "name": "",
+    "industry": "",
+    "website": "",
+    "objective": "",
+    "socials": {
+     "facebook": "",
+     "instagram": "",
+     "linkedin": ""
+    },
+    "sources": [],
+    "media": [],
+    "findings": [
+     {
+      "id": "t1",
+      "cat": "themes",
+      "text": "how-to tips",
+      "status": "approved"
+     },
+     {
+      "id": "t2",
+      "cat": "themes",
+      "text": "Offer",
+      "status": "approved"
+     },
+     {
+      "id": "t3",
+      "cat": "themes",
+      "text": "team  stories",
+      "status": "approved"
+     },
+     {
+      "id": "t4",
+      "cat": "themes",
+      "text": "pending one",
+      "status": "pending"
+     }
+    ],
+    "kver": [],
+    "kdirty": false,
+    "data": {
+     "meta": [
+      {
+       "date": "2026-11-01",
+       "platform": "facebook",
+       "text": "Three quick tips: how to plan your week #howtotips",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-11-03",
+       "platform": "instagram",
+       "text": "Our spring OFFER is here — 20% off",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-11-03",
+       "platform": "facebook",
+       "text": "Meet the team: stories from our office",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-11-02",
+       "platform": "linkedin",
+       "text": "عرض خاص لعملائنا offer",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-30",
+       "platform": "facebook",
+       "text": "Nothing related here at all",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-29",
+       "platform": "instagram",
+       "campaign": "spring-push",
+       "text": "Campaign post",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-28",
+       "platform": "facebook",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-27",
+       "platform": "facebook",
+       "theme": "offer",
+       "reach": 1,
+       "engagements": 1,
+       "theme_suggested": "x",
+       "theme_why": "y",
+       "theme_src": "rules"
+      },
+      {
+       "date": "2026-10-26",
+       "platform": "instagram",
+       "theme_ok": 1,
+       "text": "decided no theme",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-25",
+       "platform": "facebook",
+       "text": "ai said offer",
+       "theme_suggested": "Offer",
+       "theme_why": "mentions a discount",
+       "theme_src": "ai",
+       "theme_conf": "high",
+       "theme_ai": 1,
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-24",
+       "platform": "facebook",
+       "text": "ai said gone",
+       "theme_suggested": "old theme",
+       "theme_why": "w",
+       "theme_src": "ai",
+       "theme_ai": 1,
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-23",
+       "platform": "facebook",
+       "text": "كيف ننظم المهام",
+       "language": "en",
+       "reach": 1,
+       "engagements": 1
+      }
+     ],
+     "ga4": [],
+     "gsc": [],
+     "leads": []
+    },
+    "imports": [],
+    "tasks": [],
+    "experiments": [],
+    "campaigns": [],
+    "activeCamp": null,
+    "activity": [],
+    "chat": [],
+    "threads": [],
+    "learn": [],
+    "weekly": [],
+    "defs": {
+     "lead": "",
+     "qualified": "",
+     "customer": ""
+    },
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "logos": [],
+     "logo": null
+    },
+    "auto": {
+     "weekly": false,
+     "last": 0
+    },
+    "demo": null
+   }
+  ],
+  "out": {
+   "pl": "",
+   "flt": "nosug",
+   "counts": {
+    "sug": 6,
+    "nosug": 4,
+    "done": 2,
+    "all": 12
+   },
+   "shown": [
+    4,
+    6,
+    10,
+    11
+   ],
+   "list": 4,
+   "meta": [
+    {
+     "date": "2026-11-01",
+     "platform": "facebook",
+     "text": "Three quick tips: how to plan your week #howtotips",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "how-to tips",
+     "theme_why": "the caption uses its hashtag",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-11-03",
+     "platform": "instagram",
+     "text": "Our spring OFFER is here — 20% off",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "Offer",
+     "theme_why": "the caption mentions “Offer”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-11-03",
+     "platform": "facebook",
+     "text": "Meet the team: stories from our office",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "team stories",
+     "theme_why": "the caption mentions “team”, “stories”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-11-02",
+     "platform": "linkedin",
+     "text": "عرض خاص لعملائنا offer",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "Offer",
+     "theme_why": "the caption mentions “Offer”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-10-30",
+     "platform": "facebook",
+     "text": "Nothing related here at all",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-29",
+     "platform": "instagram",
+     "campaign": "spring-push",
+     "text": "Campaign post",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "campaign",
+     "theme_why": "it belongs to the campaign “spring-push”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-10-28",
+     "platform": "facebook",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-27",
+     "platform": "facebook",
+     "theme": "offer",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-26",
+     "platform": "instagram",
+     "theme_ok": 1,
+     "text": "decided no theme",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-25",
+     "platform": "facebook",
+     "text": "ai said offer",
+     "theme_suggested": "Offer",
+     "theme_why": "mentions a discount",
+     "theme_src": "ai",
+     "theme_conf": "high",
+     "theme_ai": 1,
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-24",
+     "platform": "facebook",
+     "text": "ai said gone",
+     "theme_ai": 1,
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-23",
+     "platform": "facebook",
+     "text": "كيف ننظم المهام",
+     "language": "en",
+     "reach": 1,
+     "engagements": 1
+    }
+   ]
+  }
+ },
+ {
+  "fn": "tagRows",
+  "in": [
+   "",
+   "done",
+   {
+    "id": "c1",
+    "name": "",
+    "industry": "",
+    "website": "",
+    "objective": "",
+    "socials": {
+     "facebook": "",
+     "instagram": "",
+     "linkedin": ""
+    },
+    "sources": [],
+    "media": [],
+    "findings": [
+     {
+      "id": "t1",
+      "cat": "themes",
+      "text": "how-to tips",
+      "status": "approved"
+     },
+     {
+      "id": "t2",
+      "cat": "themes",
+      "text": "Offer",
+      "status": "approved"
+     },
+     {
+      "id": "t3",
+      "cat": "themes",
+      "text": "team  stories",
+      "status": "approved"
+     },
+     {
+      "id": "t4",
+      "cat": "themes",
+      "text": "pending one",
+      "status": "pending"
+     }
+    ],
+    "kver": [],
+    "kdirty": false,
+    "data": {
+     "meta": [
+      {
+       "date": "2026-11-01",
+       "platform": "facebook",
+       "text": "Three quick tips: how to plan your week #howtotips",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-11-03",
+       "platform": "instagram",
+       "text": "Our spring OFFER is here — 20% off",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-11-03",
+       "platform": "facebook",
+       "text": "Meet the team: stories from our office",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-11-02",
+       "platform": "linkedin",
+       "text": "عرض خاص لعملائنا offer",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-30",
+       "platform": "facebook",
+       "text": "Nothing related here at all",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-29",
+       "platform": "instagram",
+       "campaign": "spring-push",
+       "text": "Campaign post",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-28",
+       "platform": "facebook",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-27",
+       "platform": "facebook",
+       "theme": "offer",
+       "reach": 1,
+       "engagements": 1,
+       "theme_suggested": "x",
+       "theme_why": "y",
+       "theme_src": "rules"
+      },
+      {
+       "date": "2026-10-26",
+       "platform": "instagram",
+       "theme_ok": 1,
+       "text": "decided no theme",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-25",
+       "platform": "facebook",
+       "text": "ai said offer",
+       "theme_suggested": "Offer",
+       "theme_why": "mentions a discount",
+       "theme_src": "ai",
+       "theme_conf": "high",
+       "theme_ai": 1,
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-24",
+       "platform": "facebook",
+       "text": "ai said gone",
+       "theme_suggested": "old theme",
+       "theme_why": "w",
+       "theme_src": "ai",
+       "theme_ai": 1,
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-23",
+       "platform": "facebook",
+       "text": "كيف ننظم المهام",
+       "language": "en",
+       "reach": 1,
+       "engagements": 1
+      }
+     ],
+     "ga4": [],
+     "gsc": [],
+     "leads": []
+    },
+    "imports": [],
+    "tasks": [],
+    "experiments": [],
+    "campaigns": [],
+    "activeCamp": null,
+    "activity": [],
+    "chat": [],
+    "threads": [],
+    "learn": [],
+    "weekly": [],
+    "defs": {
+     "lead": "",
+     "qualified": "",
+     "customer": ""
+    },
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "logos": [],
+     "logo": null
+    },
+    "auto": {
+     "weekly": false,
+     "last": 0
+    },
+    "demo": null
+   }
+  ],
+  "out": {
+   "pl": "",
+   "flt": "done",
+   "counts": {
+    "sug": 6,
+    "nosug": 4,
+    "done": 2,
+    "all": 12
+   },
+   "shown": [
+    7,
+    8
+   ],
+   "list": 2,
+   "meta": [
+    {
+     "date": "2026-11-01",
+     "platform": "facebook",
+     "text": "Three quick tips: how to plan your week #howtotips",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "how-to tips",
+     "theme_why": "the caption uses its hashtag",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-11-03",
+     "platform": "instagram",
+     "text": "Our spring OFFER is here — 20% off",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "Offer",
+     "theme_why": "the caption mentions “Offer”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-11-03",
+     "platform": "facebook",
+     "text": "Meet the team: stories from our office",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "team stories",
+     "theme_why": "the caption mentions “team”, “stories”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-11-02",
+     "platform": "linkedin",
+     "text": "عرض خاص لعملائنا offer",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "Offer",
+     "theme_why": "the caption mentions “Offer”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-10-30",
+     "platform": "facebook",
+     "text": "Nothing related here at all",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-29",
+     "platform": "instagram",
+     "campaign": "spring-push",
+     "text": "Campaign post",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "campaign",
+     "theme_why": "it belongs to the campaign “spring-push”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-10-28",
+     "platform": "facebook",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-27",
+     "platform": "facebook",
+     "theme": "offer",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-26",
+     "platform": "instagram",
+     "theme_ok": 1,
+     "text": "decided no theme",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-25",
+     "platform": "facebook",
+     "text": "ai said offer",
+     "theme_suggested": "Offer",
+     "theme_why": "mentions a discount",
+     "theme_src": "ai",
+     "theme_conf": "high",
+     "theme_ai": 1,
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-24",
+     "platform": "facebook",
+     "text": "ai said gone",
+     "theme_ai": 1,
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-23",
+     "platform": "facebook",
+     "text": "كيف ننظم المهام",
+     "language": "en",
+     "reach": 1,
+     "engagements": 1
+    }
+   ]
+  }
+ },
+ {
+  "fn": "tagRows",
+  "in": [
+   "",
+   "all",
+   {
+    "id": "c1",
+    "name": "",
+    "industry": "",
+    "website": "",
+    "objective": "",
+    "socials": {
+     "facebook": "",
+     "instagram": "",
+     "linkedin": ""
+    },
+    "sources": [],
+    "media": [],
+    "findings": [
+     {
+      "id": "t1",
+      "cat": "themes",
+      "text": "how-to tips",
+      "status": "approved"
+     },
+     {
+      "id": "t2",
+      "cat": "themes",
+      "text": "Offer",
+      "status": "approved"
+     },
+     {
+      "id": "t3",
+      "cat": "themes",
+      "text": "team  stories",
+      "status": "approved"
+     },
+     {
+      "id": "t4",
+      "cat": "themes",
+      "text": "pending one",
+      "status": "pending"
+     }
+    ],
+    "kver": [],
+    "kdirty": false,
+    "data": {
+     "meta": [
+      {
+       "date": "2026-11-01",
+       "platform": "facebook",
+       "text": "Three quick tips: how to plan your week #howtotips",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-11-03",
+       "platform": "instagram",
+       "text": "Our spring OFFER is here — 20% off",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-11-03",
+       "platform": "facebook",
+       "text": "Meet the team: stories from our office",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-11-02",
+       "platform": "linkedin",
+       "text": "عرض خاص لعملائنا offer",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-30",
+       "platform": "facebook",
+       "text": "Nothing related here at all",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-29",
+       "platform": "instagram",
+       "campaign": "spring-push",
+       "text": "Campaign post",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-28",
+       "platform": "facebook",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-27",
+       "platform": "facebook",
+       "theme": "offer",
+       "reach": 1,
+       "engagements": 1,
+       "theme_suggested": "x",
+       "theme_why": "y",
+       "theme_src": "rules"
+      },
+      {
+       "date": "2026-10-26",
+       "platform": "instagram",
+       "theme_ok": 1,
+       "text": "decided no theme",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-25",
+       "platform": "facebook",
+       "text": "ai said offer",
+       "theme_suggested": "Offer",
+       "theme_why": "mentions a discount",
+       "theme_src": "ai",
+       "theme_conf": "high",
+       "theme_ai": 1,
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-24",
+       "platform": "facebook",
+       "text": "ai said gone",
+       "theme_suggested": "old theme",
+       "theme_why": "w",
+       "theme_src": "ai",
+       "theme_ai": 1,
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-23",
+       "platform": "facebook",
+       "text": "كيف ننظم المهام",
+       "language": "en",
+       "reach": 1,
+       "engagements": 1
+      }
+     ],
+     "ga4": [],
+     "gsc": [],
+     "leads": []
+    },
+    "imports": [],
+    "tasks": [],
+    "experiments": [],
+    "campaigns": [],
+    "activeCamp": null,
+    "activity": [],
+    "chat": [],
+    "threads": [],
+    "learn": [],
+    "weekly": [],
+    "defs": {
+     "lead": "",
+     "qualified": "",
+     "customer": ""
+    },
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "logos": [],
+     "logo": null
+    },
+    "auto": {
+     "weekly": false,
+     "last": 0
+    },
+    "demo": null
+   }
+  ],
+  "out": {
+   "pl": "",
+   "flt": "all",
+   "counts": {
+    "sug": 6,
+    "nosug": 4,
+    "done": 2,
+    "all": 12
+   },
+   "shown": [
+    1,
+    2,
+    3,
+    0,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "list": 12,
+   "meta": [
+    {
+     "date": "2026-11-01",
+     "platform": "facebook",
+     "text": "Three quick tips: how to plan your week #howtotips",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "how-to tips",
+     "theme_why": "the caption uses its hashtag",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-11-03",
+     "platform": "instagram",
+     "text": "Our spring OFFER is here — 20% off",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "Offer",
+     "theme_why": "the caption mentions “Offer”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-11-03",
+     "platform": "facebook",
+     "text": "Meet the team: stories from our office",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "team stories",
+     "theme_why": "the caption mentions “team”, “stories”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-11-02",
+     "platform": "linkedin",
+     "text": "عرض خاص لعملائنا offer",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "Offer",
+     "theme_why": "the caption mentions “Offer”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-10-30",
+     "platform": "facebook",
+     "text": "Nothing related here at all",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-29",
+     "platform": "instagram",
+     "campaign": "spring-push",
+     "text": "Campaign post",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "campaign",
+     "theme_why": "it belongs to the campaign “spring-push”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-10-28",
+     "platform": "facebook",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-27",
+     "platform": "facebook",
+     "theme": "offer",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-26",
+     "platform": "instagram",
+     "theme_ok": 1,
+     "text": "decided no theme",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-25",
+     "platform": "facebook",
+     "text": "ai said offer",
+     "theme_suggested": "Offer",
+     "theme_why": "mentions a discount",
+     "theme_src": "ai",
+     "theme_conf": "high",
+     "theme_ai": 1,
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-24",
+     "platform": "facebook",
+     "text": "ai said gone",
+     "theme_ai": 1,
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-23",
+     "platform": "facebook",
+     "text": "كيف ننظم المهام",
+     "language": "en",
+     "reach": 1,
+     "engagements": 1
+    }
+   ]
+  }
+ },
+ {
+  "fn": "tagRows",
+  "in": [
+   "facebook",
+   null,
+   {
+    "id": "c1",
+    "name": "",
+    "industry": "",
+    "website": "",
+    "objective": "",
+    "socials": {
+     "facebook": "",
+     "instagram": "",
+     "linkedin": ""
+    },
+    "sources": [],
+    "media": [],
+    "findings": [
+     {
+      "id": "t1",
+      "cat": "themes",
+      "text": "how-to tips",
+      "status": "approved"
+     },
+     {
+      "id": "t2",
+      "cat": "themes",
+      "text": "Offer",
+      "status": "approved"
+     },
+     {
+      "id": "t3",
+      "cat": "themes",
+      "text": "team  stories",
+      "status": "approved"
+     },
+     {
+      "id": "t4",
+      "cat": "themes",
+      "text": "pending one",
+      "status": "pending"
+     }
+    ],
+    "kver": [],
+    "kdirty": false,
+    "data": {
+     "meta": [
+      {
+       "date": "2026-11-01",
+       "platform": "facebook",
+       "text": "Three quick tips: how to plan your week #howtotips",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-11-03",
+       "platform": "instagram",
+       "text": "Our spring OFFER is here — 20% off",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-11-03",
+       "platform": "facebook",
+       "text": "Meet the team: stories from our office",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-11-02",
+       "platform": "linkedin",
+       "text": "عرض خاص لعملائنا offer",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-30",
+       "platform": "facebook",
+       "text": "Nothing related here at all",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-29",
+       "platform": "instagram",
+       "campaign": "spring-push",
+       "text": "Campaign post",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-28",
+       "platform": "facebook",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-27",
+       "platform": "facebook",
+       "theme": "offer",
+       "reach": 1,
+       "engagements": 1,
+       "theme_suggested": "x",
+       "theme_why": "y",
+       "theme_src": "rules"
+      },
+      {
+       "date": "2026-10-26",
+       "platform": "instagram",
+       "theme_ok": 1,
+       "text": "decided no theme",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-25",
+       "platform": "facebook",
+       "text": "ai said offer",
+       "theme_suggested": "Offer",
+       "theme_why": "mentions a discount",
+       "theme_src": "ai",
+       "theme_conf": "high",
+       "theme_ai": 1,
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-24",
+       "platform": "facebook",
+       "text": "ai said gone",
+       "theme_suggested": "old theme",
+       "theme_why": "w",
+       "theme_src": "ai",
+       "theme_ai": 1,
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-23",
+       "platform": "facebook",
+       "text": "كيف ننظم المهام",
+       "language": "en",
+       "reach": 1,
+       "engagements": 1
+      }
+     ],
+     "ga4": [],
+     "gsc": [],
+     "leads": []
+    },
+    "imports": [],
+    "tasks": [],
+    "experiments": [],
+    "campaigns": [],
+    "activeCamp": null,
+    "activity": [],
+    "chat": [],
+    "threads": [],
+    "learn": [],
+    "weekly": [],
+    "defs": {
+     "lead": "",
+     "qualified": "",
+     "customer": ""
+    },
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "logos": [],
+     "logo": null
+    },
+    "auto": {
+     "weekly": false,
+     "last": 0
+    },
+    "demo": null
+   }
+  ],
+  "out": {
+   "pl": "facebook",
+   "flt": "sug",
+   "counts": {
+    "sug": 3,
+    "nosug": 4,
+    "done": 1,
+    "all": 8
+   },
+   "shown": [
+    2,
+    0,
+    9
+   ],
+   "list": 3,
+   "meta": [
+    {
+     "date": "2026-11-01",
+     "platform": "facebook",
+     "text": "Three quick tips: how to plan your week #howtotips",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "how-to tips",
+     "theme_why": "the caption uses its hashtag",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-11-03",
+     "platform": "instagram",
+     "text": "Our spring OFFER is here — 20% off",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "Offer",
+     "theme_why": "the caption mentions “Offer”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-11-03",
+     "platform": "facebook",
+     "text": "Meet the team: stories from our office",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "team stories",
+     "theme_why": "the caption mentions “team”, “stories”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-11-02",
+     "platform": "linkedin",
+     "text": "عرض خاص لعملائنا offer",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "Offer",
+     "theme_why": "the caption mentions “Offer”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-10-30",
+     "platform": "facebook",
+     "text": "Nothing related here at all",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-29",
+     "platform": "instagram",
+     "campaign": "spring-push",
+     "text": "Campaign post",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "campaign",
+     "theme_why": "it belongs to the campaign “spring-push”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-10-28",
+     "platform": "facebook",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-27",
+     "platform": "facebook",
+     "theme": "offer",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-26",
+     "platform": "instagram",
+     "theme_ok": 1,
+     "text": "decided no theme",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-25",
+     "platform": "facebook",
+     "text": "ai said offer",
+     "theme_suggested": "Offer",
+     "theme_why": "mentions a discount",
+     "theme_src": "ai",
+     "theme_conf": "high",
+     "theme_ai": 1,
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-24",
+     "platform": "facebook",
+     "text": "ai said gone",
+     "theme_ai": 1,
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-23",
+     "platform": "facebook",
+     "text": "كيف ننظم المهام",
+     "language": "en",
+     "reach": 1,
+     "engagements": 1
+    }
+   ]
+  }
+ },
+ {
+  "fn": "tagRows",
+  "in": [
+   "instagram",
+   "done",
+   {
+    "id": "c1",
+    "name": "",
+    "industry": "",
+    "website": "",
+    "objective": "",
+    "socials": {
+     "facebook": "",
+     "instagram": "",
+     "linkedin": ""
+    },
+    "sources": [],
+    "media": [],
+    "findings": [
+     {
+      "id": "t1",
+      "cat": "themes",
+      "text": "how-to tips",
+      "status": "approved"
+     },
+     {
+      "id": "t2",
+      "cat": "themes",
+      "text": "Offer",
+      "status": "approved"
+     },
+     {
+      "id": "t3",
+      "cat": "themes",
+      "text": "team  stories",
+      "status": "approved"
+     },
+     {
+      "id": "t4",
+      "cat": "themes",
+      "text": "pending one",
+      "status": "pending"
+     }
+    ],
+    "kver": [],
+    "kdirty": false,
+    "data": {
+     "meta": [
+      {
+       "date": "2026-11-01",
+       "platform": "facebook",
+       "text": "Three quick tips: how to plan your week #howtotips",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-11-03",
+       "platform": "instagram",
+       "text": "Our spring OFFER is here — 20% off",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-11-03",
+       "platform": "facebook",
+       "text": "Meet the team: stories from our office",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-11-02",
+       "platform": "linkedin",
+       "text": "عرض خاص لعملائنا offer",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-30",
+       "platform": "facebook",
+       "text": "Nothing related here at all",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-29",
+       "platform": "instagram",
+       "campaign": "spring-push",
+       "text": "Campaign post",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-28",
+       "platform": "facebook",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-27",
+       "platform": "facebook",
+       "theme": "offer",
+       "reach": 1,
+       "engagements": 1,
+       "theme_suggested": "x",
+       "theme_why": "y",
+       "theme_src": "rules"
+      },
+      {
+       "date": "2026-10-26",
+       "platform": "instagram",
+       "theme_ok": 1,
+       "text": "decided no theme",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-25",
+       "platform": "facebook",
+       "text": "ai said offer",
+       "theme_suggested": "Offer",
+       "theme_why": "mentions a discount",
+       "theme_src": "ai",
+       "theme_conf": "high",
+       "theme_ai": 1,
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-24",
+       "platform": "facebook",
+       "text": "ai said gone",
+       "theme_suggested": "old theme",
+       "theme_why": "w",
+       "theme_src": "ai",
+       "theme_ai": 1,
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-23",
+       "platform": "facebook",
+       "text": "كيف ننظم المهام",
+       "language": "en",
+       "reach": 1,
+       "engagements": 1
+      }
+     ],
+     "ga4": [],
+     "gsc": [],
+     "leads": []
+    },
+    "imports": [],
+    "tasks": [],
+    "experiments": [],
+    "campaigns": [],
+    "activeCamp": null,
+    "activity": [],
+    "chat": [],
+    "threads": [],
+    "learn": [],
+    "weekly": [],
+    "defs": {
+     "lead": "",
+     "qualified": "",
+     "customer": ""
+    },
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "logos": [],
+     "logo": null
+    },
+    "auto": {
+     "weekly": false,
+     "last": 0
+    },
+    "demo": null
+   }
+  ],
+  "out": {
+   "pl": "instagram",
+   "flt": "done",
+   "counts": {
+    "sug": 2,
+    "nosug": 0,
+    "done": 1,
+    "all": 3
+   },
+   "shown": [
+    8
+   ],
+   "list": 1,
+   "meta": [
+    {
+     "date": "2026-11-01",
+     "platform": "facebook",
+     "text": "Three quick tips: how to plan your week #howtotips",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "how-to tips",
+     "theme_why": "the caption uses its hashtag",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-11-03",
+     "platform": "instagram",
+     "text": "Our spring OFFER is here — 20% off",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "Offer",
+     "theme_why": "the caption mentions “Offer”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-11-03",
+     "platform": "facebook",
+     "text": "Meet the team: stories from our office",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "team stories",
+     "theme_why": "the caption mentions “team”, “stories”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-11-02",
+     "platform": "linkedin",
+     "text": "عرض خاص لعملائنا offer",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "Offer",
+     "theme_why": "the caption mentions “Offer”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-10-30",
+     "platform": "facebook",
+     "text": "Nothing related here at all",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-29",
+     "platform": "instagram",
+     "campaign": "spring-push",
+     "text": "Campaign post",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "campaign",
+     "theme_why": "it belongs to the campaign “spring-push”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-10-28",
+     "platform": "facebook",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-27",
+     "platform": "facebook",
+     "theme": "offer",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-26",
+     "platform": "instagram",
+     "theme_ok": 1,
+     "text": "decided no theme",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-25",
+     "platform": "facebook",
+     "text": "ai said offer",
+     "theme_suggested": "Offer",
+     "theme_why": "mentions a discount",
+     "theme_src": "ai",
+     "theme_conf": "high",
+     "theme_ai": 1,
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-24",
+     "platform": "facebook",
+     "text": "ai said gone",
+     "theme_ai": 1,
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-23",
+     "platform": "facebook",
+     "text": "كيف ننظم المهام",
+     "language": "en",
+     "reach": 1,
+     "engagements": 1
+    }
+   ]
+  }
+ },
+ {
+  "fn": "tagRows",
+  "in": [
+   "tiktok",
+   null,
+   {
+    "id": "c1",
+    "name": "",
+    "industry": "",
+    "website": "",
+    "objective": "",
+    "socials": {
+     "facebook": "",
+     "instagram": "",
+     "linkedin": ""
+    },
+    "sources": [],
+    "media": [],
+    "findings": [
+     {
+      "id": "t1",
+      "cat": "themes",
+      "text": "how-to tips",
+      "status": "approved"
+     },
+     {
+      "id": "t2",
+      "cat": "themes",
+      "text": "Offer",
+      "status": "approved"
+     },
+     {
+      "id": "t3",
+      "cat": "themes",
+      "text": "team  stories",
+      "status": "approved"
+     },
+     {
+      "id": "t4",
+      "cat": "themes",
+      "text": "pending one",
+      "status": "pending"
+     }
+    ],
+    "kver": [],
+    "kdirty": false,
+    "data": {
+     "meta": [
+      {
+       "date": "2026-11-01",
+       "platform": "facebook",
+       "text": "Three quick tips: how to plan your week #howtotips",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-11-03",
+       "platform": "instagram",
+       "text": "Our spring OFFER is here — 20% off",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-11-03",
+       "platform": "facebook",
+       "text": "Meet the team: stories from our office",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-11-02",
+       "platform": "linkedin",
+       "text": "عرض خاص لعملائنا offer",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-30",
+       "platform": "facebook",
+       "text": "Nothing related here at all",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-29",
+       "platform": "instagram",
+       "campaign": "spring-push",
+       "text": "Campaign post",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-28",
+       "platform": "facebook",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-27",
+       "platform": "facebook",
+       "theme": "offer",
+       "reach": 1,
+       "engagements": 1,
+       "theme_suggested": "x",
+       "theme_why": "y",
+       "theme_src": "rules"
+      },
+      {
+       "date": "2026-10-26",
+       "platform": "instagram",
+       "theme_ok": 1,
+       "text": "decided no theme",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-25",
+       "platform": "facebook",
+       "text": "ai said offer",
+       "theme_suggested": "Offer",
+       "theme_why": "mentions a discount",
+       "theme_src": "ai",
+       "theme_conf": "high",
+       "theme_ai": 1,
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-24",
+       "platform": "facebook",
+       "text": "ai said gone",
+       "theme_suggested": "old theme",
+       "theme_why": "w",
+       "theme_src": "ai",
+       "theme_ai": 1,
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-23",
+       "platform": "facebook",
+       "text": "كيف ننظم المهام",
+       "language": "en",
+       "reach": 1,
+       "engagements": 1
+      }
+     ],
+     "ga4": [],
+     "gsc": [],
+     "leads": []
+    },
+    "imports": [],
+    "tasks": [],
+    "experiments": [],
+    "campaigns": [],
+    "activeCamp": null,
+    "activity": [],
+    "chat": [],
+    "threads": [],
+    "learn": [],
+    "weekly": [],
+    "defs": {
+     "lead": "",
+     "qualified": "",
+     "customer": ""
+    },
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "logos": [],
+     "logo": null
+    },
+    "auto": {
+     "weekly": false,
+     "last": 0
+    },
+    "demo": null
+   }
+  ],
+  "out": {
+   "pl": "",
+   "flt": "sug",
+   "counts": {
+    "sug": 6,
+    "nosug": 4,
+    "done": 2,
+    "all": 12
+   },
+   "shown": [
+    1,
+    2,
+    3,
+    0,
+    5,
+    9
+   ],
+   "list": 6,
+   "meta": [
+    {
+     "date": "2026-11-01",
+     "platform": "facebook",
+     "text": "Three quick tips: how to plan your week #howtotips",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "how-to tips",
+     "theme_why": "the caption uses its hashtag",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-11-03",
+     "platform": "instagram",
+     "text": "Our spring OFFER is here — 20% off",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "Offer",
+     "theme_why": "the caption mentions “Offer”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-11-03",
+     "platform": "facebook",
+     "text": "Meet the team: stories from our office",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "team stories",
+     "theme_why": "the caption mentions “team”, “stories”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-11-02",
+     "platform": "linkedin",
+     "text": "عرض خاص لعملائنا offer",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "Offer",
+     "theme_why": "the caption mentions “Offer”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-10-30",
+     "platform": "facebook",
+     "text": "Nothing related here at all",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-29",
+     "platform": "instagram",
+     "campaign": "spring-push",
+     "text": "Campaign post",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "campaign",
+     "theme_why": "it belongs to the campaign “spring-push”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-10-28",
+     "platform": "facebook",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-27",
+     "platform": "facebook",
+     "theme": "offer",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-26",
+     "platform": "instagram",
+     "theme_ok": 1,
+     "text": "decided no theme",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-25",
+     "platform": "facebook",
+     "text": "ai said offer",
+     "theme_suggested": "Offer",
+     "theme_why": "mentions a discount",
+     "theme_src": "ai",
+     "theme_conf": "high",
+     "theme_ai": 1,
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-24",
+     "platform": "facebook",
+     "text": "ai said gone",
+     "theme_ai": 1,
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-23",
+     "platform": "facebook",
+     "text": "كيف ننظم المهام",
+     "language": "en",
+     "reach": 1,
+     "engagements": 1
+    }
+   ]
+  }
+ },
+ {
+  "fn": "tagRows",
+  "in": [
+   "",
+   "sug",
+   {
+    "id": "c1",
+    "name": "",
+    "industry": "",
+    "website": "",
+    "objective": "",
+    "socials": {
+     "facebook": "",
+     "instagram": "",
+     "linkedin": ""
+    },
+    "sources": [],
+    "media": [],
+    "findings": [
+     {
+      "id": "t1",
+      "cat": "themes",
+      "text": "how-to tips",
+      "status": "approved"
+     },
+     {
+      "id": "t2",
+      "cat": "themes",
+      "text": "Offer",
+      "status": "approved"
+     },
+     {
+      "id": "t3",
+      "cat": "themes",
+      "text": "team  stories",
+      "status": "approved"
+     },
+     {
+      "id": "t4",
+      "cat": "themes",
+      "text": "pending one",
+      "status": "pending"
+     }
+    ],
+    "kver": [],
+    "kdirty": false,
+    "data": {
+     "meta": [
+      {
+       "date": "2026-11-01",
+       "platform": "facebook",
+       "text": "Three quick tips: how to plan your week #howtotips",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-11-03",
+       "platform": "instagram",
+       "text": "Our spring OFFER is here — 20% off",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-11-03",
+       "platform": "facebook",
+       "text": "Meet the team: stories from our office",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-11-02",
+       "platform": "linkedin",
+       "text": "عرض خاص لعملائنا offer",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-30",
+       "platform": "facebook",
+       "text": "Nothing related here at all",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-29",
+       "platform": "instagram",
+       "campaign": "spring-push",
+       "text": "Campaign post",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-28",
+       "platform": "facebook",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-27",
+       "platform": "facebook",
+       "theme": "offer",
+       "reach": 1,
+       "engagements": 1,
+       "theme_suggested": "x",
+       "theme_why": "y",
+       "theme_src": "rules"
+      },
+      {
+       "date": "2026-10-26",
+       "platform": "instagram",
+       "theme_ok": 1,
+       "text": "decided no theme",
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-25",
+       "platform": "facebook",
+       "text": "ai said offer",
+       "theme_suggested": "Offer",
+       "theme_why": "mentions a discount",
+       "theme_src": "ai",
+       "theme_conf": "high",
+       "theme_ai": 1,
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-24",
+       "platform": "facebook",
+       "text": "ai said gone",
+       "theme_suggested": "old theme",
+       "theme_why": "w",
+       "theme_src": "ai",
+       "theme_ai": 1,
+       "reach": 1,
+       "engagements": 1
+      },
+      {
+       "date": "2026-10-23",
+       "platform": "facebook",
+       "text": "كيف ننظم المهام",
+       "language": "en",
+       "reach": 1,
+       "engagements": 1
+      }
+     ],
+     "ga4": [],
+     "gsc": [],
+     "leads": []
+    },
+    "imports": [],
+    "tasks": [],
+    "experiments": [],
+    "campaigns": [],
+    "activeCamp": null,
+    "activity": [],
+    "chat": [],
+    "threads": [],
+    "learn": [],
+    "weekly": [],
+    "defs": {
+     "lead": "",
+     "qualified": "",
+     "customer": ""
+    },
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "logos": [],
+     "logo": null
+    },
+    "auto": {
+     "weekly": false,
+     "last": 0
+    },
+    "demo": null
+   }
+  ],
+  "out": {
+   "pl": "",
+   "flt": "sug",
+   "counts": {
+    "sug": 6,
+    "nosug": 4,
+    "done": 2,
+    "all": 12
+   },
+   "shown": [
+    1,
+    2,
+    3,
+    0,
+    5,
+    9
+   ],
+   "list": 6,
+   "meta": [
+    {
+     "date": "2026-11-01",
+     "platform": "facebook",
+     "text": "Three quick tips: how to plan your week #howtotips",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "how-to tips",
+     "theme_why": "the caption uses its hashtag",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-11-03",
+     "platform": "instagram",
+     "text": "Our spring OFFER is here — 20% off",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "Offer",
+     "theme_why": "the caption mentions “Offer”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-11-03",
+     "platform": "facebook",
+     "text": "Meet the team: stories from our office",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "team stories",
+     "theme_why": "the caption mentions “team”, “stories”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-11-02",
+     "platform": "linkedin",
+     "text": "عرض خاص لعملائنا offer",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "Offer",
+     "theme_why": "the caption mentions “Offer”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-10-30",
+     "platform": "facebook",
+     "text": "Nothing related here at all",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-29",
+     "platform": "instagram",
+     "campaign": "spring-push",
+     "text": "Campaign post",
+     "reach": 1,
+     "engagements": 1,
+     "theme_suggested": "campaign",
+     "theme_why": "it belongs to the campaign “spring-push”",
+     "theme_src": "rules"
+    },
+    {
+     "date": "2026-10-28",
+     "platform": "facebook",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-27",
+     "platform": "facebook",
+     "theme": "offer",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-26",
+     "platform": "instagram",
+     "theme_ok": 1,
+     "text": "decided no theme",
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-25",
+     "platform": "facebook",
+     "text": "ai said offer",
+     "theme_suggested": "Offer",
+     "theme_why": "mentions a discount",
+     "theme_src": "ai",
+     "theme_conf": "high",
+     "theme_ai": 1,
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-24",
+     "platform": "facebook",
+     "text": "ai said gone",
+     "theme_ai": 1,
+     "reach": 1,
+     "engagements": 1
+    },
+    {
+     "date": "2026-10-23",
+     "platform": "facebook",
+     "text": "كيف ننظم المهام",
+     "language": "en",
+     "reach": 1,
+     "engagements": 1
+    }
+   ]
+  }
+ },
+ {
+  "fn": "tagFix",
+  "in": [
+   {
+    "text": "Hello",
+    "theme_suggested": "a",
+    "theme_why": "b",
+    "theme_src": "ai",
+    "theme_conf": "low"
+   },
+   "offer"
+  ],
+  "out": {
+   "text": "Hello",
+   "theme": "offer",
+   "theme_ok": 1,
+   "language": "en"
+  }
+ },
+ {
+  "fn": "tagFix",
+  "in": [
+   {
+    "text": "مرحبا",
+    "theme": "offer"
+   },
+   ""
+  ],
+  "out": {
+   "text": "مرحبا",
+   "theme_ok": 1,
+   "language": "ar"
+  }
+ },
+ {
+  "fn": "tagFix",
+  "in": [
+   {
+    "language": "en",
+    "text": "مرحبا"
+   },
+   "x"
+  ],
+  "out": {
+   "language": "en",
+   "text": "مرحبا",
+   "theme": "x",
+   "theme_ok": 1
+  }
+ },
+ {
+  "fn": "tagFix",
+  "in": [
+   {},
+   ""
+  ],
+  "out": {
+   "theme_ok": 1
+  }
+ },
+ {
+  "fn": "tagLangOf",
+  "in": [
+   {
+    "date": "2026-11-01",
+    "platform": "facebook",
+    "text": "Three quick tips: how to plan your week #howtotips",
+    "reach": 1,
+    "engagements": 1
+   }
+  ],
+  "out": "en"
+ },
+ {
+  "fn": "tagLangOf",
+  "in": [
+   {
+    "date": "2026-11-03",
+    "platform": "instagram",
+    "text": "Our spring OFFER is here — 20% off",
+    "reach": 1,
+    "engagements": 1
+   }
+  ],
+  "out": "en"
+ },
+ {
+  "fn": "tagLangOf",
+  "in": [
+   {
+    "date": "2026-11-03",
+    "platform": "facebook",
+    "text": "Meet the team: stories from our office",
+    "reach": 1,
+    "engagements": 1
+   }
+  ],
+  "out": "en"
+ },
+ {
+  "fn": "tagLangOf",
+  "in": [
+   {
+    "date": "2026-11-02",
+    "platform": "linkedin",
+    "text": "عرض خاص لعملائنا offer",
+    "reach": 1,
+    "engagements": 1
+   }
+  ],
+  "out": "ar"
+ },
+ {
+  "fn": "tagLangOf",
+  "in": [
+   {
+    "date": "2026-10-30",
+    "platform": "facebook",
+    "text": "Nothing related here at all",
+    "reach": 1,
+    "engagements": 1
+   }
+  ],
+  "out": "en"
+ },
+ {
+  "fn": "tagLangOf",
+  "in": [
+   {
+    "date": "2026-10-29",
+    "platform": "instagram",
+    "campaign": "spring-push",
+    "text": "Campaign post",
+    "reach": 1,
+    "engagements": 1
+   }
+  ],
+  "out": "en"
+ },
+ {
+  "fn": "tagLangOf",
+  "in": [
+   {
+    "date": "2026-10-28",
+    "platform": "facebook",
+    "reach": 1,
+    "engagements": 1
+   }
+  ],
+  "out": ""
+ },
+ {
+  "fn": "tagLangOf",
+  "in": [
+   {
+    "date": "2026-10-27",
+    "platform": "facebook",
+    "theme": "offer",
+    "reach": 1,
+    "engagements": 1,
+    "theme_suggested": "x",
+    "theme_why": "y",
+    "theme_src": "rules"
+   }
+  ],
+  "out": ""
+ },
+ {
+  "fn": "tagLangOf",
+  "in": [
+   {
+    "date": "2026-10-26",
+    "platform": "instagram",
+    "theme_ok": 1,
+    "text": "decided no theme",
+    "reach": 1,
+    "engagements": 1
+   }
+  ],
+  "out": "en"
+ },
+ {
+  "fn": "tagLangOf",
+  "in": [
+   {
+    "date": "2026-10-25",
+    "platform": "facebook",
+    "text": "ai said offer",
+    "theme_suggested": "Offer",
+    "theme_why": "mentions a discount",
+    "theme_src": "ai",
+    "theme_conf": "high",
+    "theme_ai": 1,
+    "reach": 1,
+    "engagements": 1
+   }
+  ],
+  "out": "en"
+ },
+ {
+  "fn": "tagLangOf",
+  "in": [
+   {
+    "date": "2026-10-24",
+    "platform": "facebook",
+    "text": "ai said gone",
+    "theme_suggested": "old theme",
+    "theme_why": "w",
+    "theme_src": "ai",
+    "theme_ai": 1,
+    "reach": 1,
+    "engagements": 1
+   }
+  ],
+  "out": "en"
+ },
+ {
+  "fn": "tagLangOf",
+  "in": [
+   {
+    "date": "2026-10-23",
+    "platform": "facebook",
+    "text": "كيف ننظم المهام",
+    "language": "en",
+    "reach": 1,
+    "engagements": 1
+   }
+  ],
+  "out": "en"
+ },
+ {
+  "fn": "thStem",
+  "in": [
+   "tips"
+  ],
+  "out": "tips"
+ },
+ {
+  "fn": "thStem",
+  "in": [
+   "stories"
+  ],
+  "out": "stor"
+ },
+ {
+  "fn": "thStem",
+  "in": [
+   "offers"
+  ],
+  "out": "offer"
+ },
+ {
+  "fn": "thStem",
+  "in": [
+   "cases"
+  ],
+  "out": "cas"
+ },
+ {
+  "fn": "thStem",
+  "in": [
+   "news"
+  ],
+  "out": "news"
+ }
+]
