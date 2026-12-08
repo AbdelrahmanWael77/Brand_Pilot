@@ -30,7 +30,7 @@ const GET = <K extends Kind>(k: K) => ({ meta: ep.metaInfo, google: ep.googleInf
 /** The connection status of company `cid`: fetched on first use; null while loading. A failed request reads as
  *  "not configured" with err. */
 export function linkInfo<K extends Kind>(kind: K, cid: string): Links[K][string] | null {
-  const cur = useLinks.getState()[kind][cid];
+  const cur = (useLinks.getState()[kind] as Record<string, Links[K][string] | null | undefined>)[cid];
   if (cur !== undefined) return cur;
   const put = (v: unknown) => useLinks.setState((s) => ({ [kind]: { ...s[kind], [cid]: v } }) as Partial<Links>);
   put(null);
