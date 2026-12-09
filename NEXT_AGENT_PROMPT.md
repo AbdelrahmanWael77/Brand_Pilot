@@ -1,3 +1,5 @@
+> 2026-12-09: ALL remaining plans written — roadmap docs/superpowers/plans/2026-12-09-refactor-roadmap.md (Plans 4, 5, 6, 7A, 7B, 7C, 8, 9 + maps). Waiting for the owner's review; then implement one by one in roadmap order (owner's choice of execution method). Do not merge into dev.
+
 > 2026-12-09: Batch 1 screenshots ready for the owner (https://claude.ai/artifact/6k3kDNn7uv2sKEmg8iGEep; files docs/ui-audit/refactor-batch1, script scripts/review-shots.mjs). Portfolio card fix committed. Fixes the owner asks for become the next tasks; otherwise Plan 4 — Home (dash). Do not merge into dev.
 
 > 2026-12-08: Plan 3 (Data screen) DONE and reviewed (commits 11b9d3e..HEAD on refactor/react-foundation, not pushed, not merged into dev — owner). Next: owner batch 1 screenshot review (shell, Company screens, Data in EN/AR at 1280/375), then Plan 4 — Home (dash).
