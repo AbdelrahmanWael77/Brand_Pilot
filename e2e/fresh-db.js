@@ -1,3 +1,5 @@
-/* Start every browser run from an empty database (run by the Playwright web server command, before the server). */
+/* Start every browser run from an empty database (run by the Playwright web server command, before the server).
+   `node e2e/fresh-db.js [name]` empties data/<name>.db (default e2e). */
 import { rmSync } from 'node:fs';
-for (const f of ['data/e2e.db', 'data/e2e.db-wal', 'data/e2e.db-shm']) rmSync(f, { force: true });
+const n = process.argv[2] || 'e2e';
+for (const f of [`data/${n}.db`, `data/${n}.db-wal`, `data/${n}.db-shm`]) rmSync(f, { force: true });

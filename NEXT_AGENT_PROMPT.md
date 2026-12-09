@@ -1,4 +1,4 @@
-> **HANDOFF 2026-12-09 — start here.** Branch `refactor/react-foundation` (pushed; NOT merged into dev — owner). Work in progress: **Plan 4 (Home)**, docs/superpowers/plans/2026-12-09-refactor-plan4-home.md. **Tasks 1–4 are done and committed; continue at Task 7 (browser check, parity, handoff)**, then (command menu + FlowNest demo company), Task 7 (browser check, parity, handoff). Per-task progress and every ruling made so far: docs/superpowers/plans/2026-12-09-plan4-progress.md. After Plan 4, follow the roadmap docs/superpowers/plans/2026-12-09-refactor-roadmap.md (Plans 5, 6, 7A, 7B, 7C, 8). **Plan 9 (backend refactor) is ON HOLD until the owner asks.**
+> **HANDOFF 2026-12-09 — start here.** Branch `refactor/react-foundation` (pushed; NOT merged into dev — owner). Work in progress: **Plan 4 (Home)**, docs/superpowers/plans/2026-12-09-refactor-plan4-home.md. **Tasks 1–4 are done and committed; Tasks 1–7 are done; run the final whole-branch review of Plan 4**, then (command menu + FlowNest demo company), Task 7 (browser check, parity, handoff). Per-task progress and every ruling made so far: docs/superpowers/plans/2026-12-09-plan4-progress.md. After Plan 4, follow the roadmap docs/superpowers/plans/2026-12-09-refactor-roadmap.md (Plans 5, 6, 7A, 7B, 7C, 8). **Plan 9 (backend refactor) is ON HOLD until the owner asks.**
 >
 > How the work is done (keep it):
 > - Read AGENTS.md, IMPLEMENTATION_STATUS.md, and the plan; search .knowledge/cerebrum.md and buglog.json before touching an area.
@@ -12,7 +12,7 @@
 > - After each task update IMPLEMENTATION_STATUS.md and prepend a line here. Do not merge into dev; the owner decides.
 > - Not part of this work: an uncommitted change to "docs/BrandPilot + ShipSafe.pptx" from before (left as is).
 
-> 2026-12-09: Plan 4 running natively (ledger .superpowers/sdd/2026-12-09-refactor-plan4-home/progress.md). Tasks 1–6 done (+ ESLint); next Task 7.
+> 2026-12-09: Plan 4 running natively (ledger .superpowers/sdd/2026-12-09-refactor-plan4-home/progress.md). Tasks 1–7 done (+ ESLint); next: final review.
 
 > 2026-12-09 (owner): NO backend refactor yet — Plan 9 is written but must not be started until the owner asks. Frontend plans (4, 5, 6, 7A, 7B, 7C, 8) come first.
 

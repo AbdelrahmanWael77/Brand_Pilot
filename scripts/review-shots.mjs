@@ -44,7 +44,7 @@ try {
   if (!bay) throw new Error('no FlowNest on the server: ' + JSON.stringify(list));
   const oldId = await page.evaluate(() => Object.keys(S.companies).find((k) => S.companies[k].name === 'FlowNest'));
 
-  const views = [['onboard', 'sources'], ['know', 'company-info'], ['integ', 'data']];
+  const views = [['dash', 'home'], ['onboard', 'sources'], ['know', 'company-info'], ['integ', 'data']];
   for (const lang of ['en', 'ar']) {
     for (const w of W) {
       await page.setViewportSize({ width: w, height: 900 });
