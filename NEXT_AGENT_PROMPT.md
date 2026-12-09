@@ -1,3 +1,17 @@
+> **HANDOFF 2026-12-09 — start here.** Branch `refactor/react-foundation` (pushed; NOT merged into dev — owner). Work in progress: **Plan 4 (Home)**, docs/superpowers/plans/2026-12-09-refactor-plan4-home.md. **Tasks 1–4 are done and committed; continue at Task 5 (the Guide)**, then Task 6 (command menu + FlowNest demo company), Task 7 (browser check, parity, handoff). Per-task progress and every ruling made so far: docs/superpowers/plans/2026-12-09-plan4-progress.md. After Plan 4, follow the roadmap docs/superpowers/plans/2026-12-09-refactor-roadmap.md (Plans 5, 6, 7A, 7B, 7C, 8). **Plan 9 (backend refactor) is ON HOLD until the owner asks.**
+>
+> How the work is done (keep it):
+> - Read AGENTS.md, IMPLEMENTATION_STATUS.md, and the plan; search .knowledge/cerebrum.md and buglog.json before touching an area.
+> - Each ported pure function gets a golden test recorded from the old page: write scripts/golden/cases/<module>.mjs, run `npm run golden:record <module>` (needs the machine's Edge), compare in a Vitest test (web/src/lib/golden/normalize.ts; web/src/test/domShape.ts for HTML vs React markup).
+> - Search the old page (public/index.html, frozen) for every re-wrap of what you port (`const x0=x;x=function…`, `V.x=`, `Object.assign(A,…)`): Plan 2 missed one.
+> - `npm test` = node tests + Vitest + typecheck + ESLint (React Hooks rules; no silenced rules). `npm run test:e2e` = Playwright with the machine's Edge. Both must pass after every task.
+> - Arabic text with Latin/numbers carries invisible LRI…PDI marks on screen (Shell's useBidi); tests must expect them (see cerebrum).
+> - Many files use CRLF line endings: edit with an editor/Edit tool, or normalise 
+ before string replacement.
+> - Known flake: node tests may fail with "fetch failed: bad port" under load (Windows ports); rerun the file alone.
+> - After each task update IMPLEMENTATION_STATUS.md and prepend a line here. Do not merge into dev; the owner decides.
+> - Not part of this work: an uncommitted change to "docs/BrandPilot + ShipSafe.pptx" from before (left as is).
+
 > 2026-12-09: Plan 4 running natively (ledger .superpowers/sdd/2026-12-09-refactor-plan4-home/progress.md). Tasks 1–4 done (+ ESLint); next Task 5 (the Guide).
 
 > 2026-12-09 (owner): NO backend refactor yet — Plan 9 is written but must not be started until the owner asks. Frontend plans (4, 5, 6, 7A, 7B, 7C, 8) come first.
