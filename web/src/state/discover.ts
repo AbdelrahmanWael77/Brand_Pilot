@@ -59,6 +59,10 @@ export function discover(cid: string): void {
 }
 
 const autoT = new Map<string, ReturnType<typeof setTimeout>>();
+/** Home of this company is on screen and it is the active one: reading shows its five steps there. */
+export const onHome = (cid: string) => useWork.getState().homeOn === cid && useApp.getState().active === cid;
+/** Cancels a pending automatic reading (the old clearTimeout(autoDisc.t)). */
+export const cancelAuto = (cid: string) => { clearTimeout(autoT.get(cid)); autoT.delete(cid); };
 /** After a source is added: wait 500 ms (more may come), then find the facts in what is new — unless a run is going
  *  on or website pages are still being chosen or read. Each company has its own wait, and a company the person has
  *  left is still analysed (its results stay with it). */
@@ -68,6 +72,7 @@ export function autoDiscover(cid: string): void {
     autoT.delete(cid);
     const c = company(cid), w = useWork.getState();
     if (!c || w.disc || sitePending(cid) || !c.sources.some((s) => s.text && !s.an)) return;
+    if (onHome(cid)) return discover(cid);
     const n = rulesRun(cid);
     useWork.setState({ discDone: { cid, n } });
     toast(n ? L(`${n} new finding(s) extracted from your sources — they wait for your review in Company info.`, `استُخرجت ${n} نتيجة جديدة من مصادرك — بانتظار مراجعتك في معلومات الشركة.`) : L('The new source was analysed: it adds no new statements.', 'تم تحليل المصدر الجديد: لا يضيف عبارات جديدة.'), n ? 'ok' : '');

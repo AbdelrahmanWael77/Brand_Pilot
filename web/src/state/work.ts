@@ -41,6 +41,8 @@ export type Work = {
   ai: boolean | null;
   /** Tag posts is open on the Data screen for this company (the old S.ui.tag / tagF / tagP). */
   tag: Tag | null;
+  /** Home is on screen for this company: reading runs with its visible steps there (the old view === 'dash'). */
+  homeOn: string | null;
   /** The Data screen is on screen (the old page checked S.ui.view==='integ' when an import finished). */
   dataOn: boolean;
 };
@@ -48,7 +50,7 @@ export type Tag = { cid: string; f: 'sug' | 'nosug' | 'done' | 'all' | null; p: 
 
 export const useWork = create<Work>()(() => ({
   rd: null, scanning: false, site: null, brandBusy: null, brandNotes: null,
-  disc: null, discDone: null, aiWait: null, aiRead: null, aiDone: null, ai: null, tag: null, dataOn: false,
+  disc: null, discDone: null, aiWait: null, aiRead: null, aiDone: null, ai: null, tag: null, dataOn: false, homeOn: null,
 }));
 
 /** Updates the site being read (no-op when there is none). */

@@ -8,7 +8,7 @@ import { brandNote, pgKey, pgPath, siteAdd, siteErr, siteHave } from '../lib/web
 import { SRC_MAX } from '../lib/sources.ts';
 import { pick } from '../i18n/lang.ts';
 import { toast } from '../ui/toast.ts';
-import { autoDiscover } from './discover.ts';
+import { autoDiscover, cancelAuto, discover, onHome } from './discover.ts';
 import { useApp } from './store.ts';
 import { limitWait, patchSite, useWork, type Site } from './work.ts';
 import type { Company } from './company.ts';
@@ -120,7 +120,10 @@ export function skip(cid: string): void {
 export function siteGoOn(cid: string): void {
   const x = useWork.getState().site;
   if (x && x.cid === cid && x.brand) { const u = x.brand; patchSite({ brand: null }); void brandScan(cid, u); }
-  autoDiscover(cid);
+  /* on Home the reading starts at once with its steps (the old siteGoOn on view 'dash') */
+  const c = useApp.getState().companies[cid];
+  if (onHome(cid) && !useWork.getState().disc && c && c.sources.some((s) => s.text && !s.an)) { cancelAuto(cid); discover(cid); }
+  else autoDiscover(cid);
 }
 
 /** Colours, font and logo versions from the website, proposed as pending findings. Each logo version is stored as a

@@ -38,16 +38,20 @@ function useRunMany() {
   };
 }
 
-export function AddSourceBox({ onWebsite, onAdded }: { onWebsite?(url: string): void; onAdded?(): void }) {
+/** home: the Home setup box (old addBox(c, true)), which also asks for the company name while it is the default. */
+export function AddSourceBox({ onWebsite, onAdded, home = false }: { onWebsite?(url: string): void; onAdded?(): void; home?: boolean }) {
   const { L, lang, c } = useKnow();
   const runMany = useRunMany();
   const [v, setV] = useState('');
+  const [nm, setNm] = useState('');
+  const askName = home && (!c.name || DEFN.includes(c.name));
   const [drag, setDrag] = useState(false);
   const u = isUrl(v);
 
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const t = v.trim();
+    const t = v.trim(), name = nm.trim();
+    if (askName && name) { runMany((x) => { x.name = name.slice(0, 80); return []; }); setNm(''); }
     if (!t) return toast(L('Paste your website address or some text first — or add files.', 'الصق عنوان موقعك أو نصاً أولاً — أو أضف ملفات.'), 'err');
     if (isUrl(t)) {
       const url = /^https?:\/\//i.test(t) ? t : 'https://' + t;
@@ -99,6 +103,12 @@ export function AddSourceBox({ onWebsite, onAdded }: { onWebsite?(url: string): 
 
   return (
     <form className={'ab2' + (drag ? ' drag' : '')} id="ib" onSubmit={submit} onDragOver={(e) => { e.preventDefault(); setDrag(true); }} onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setDrag(false); }} onDrop={onDrop}>
+      {askName && (
+        <label className="f ab2-n">
+          <span>{L('Company name', 'اسم الشركة')}<span className="muted small">{L('optional — taken from the website', 'اختياري — يؤخذ من الموقع')}</span></span>
+          <input name="name" dir="auto" maxLength={80} placeholder={L('e.g. MD Labs', 'مثال: MD Labs')} value={nm} onChange={(e) => setNm(e.target.value)} />
+        </label>
+      )}
       <label className="ab2-l" htmlFor="ibv">{L('Your website — or any text about your business', 'موقعك — أو أي نص عن نشاطك')}</label>
       <div className="ab2-r">
         <span className="ab2-ic" aria-hidden="true"><Icon name={u ? 'globe' : 'file'} size={18} /></span>

@@ -4,7 +4,7 @@ import { useDialog } from '../../ui/useDialog.ts';
 import { useNavigate } from 'react-router';
 import { pgKey, pgPath, siteGoTxt, siteHave } from '../../lib/website.ts';
 import { Icon } from '../../ui/Icon.tsx';
-import { useWork, type Site } from '../../state/work.ts';
+import { useWork, type Site, type Work } from '../../state/work.ts';
 import { readAll, readSelected, sitePending, skip, tick } from '../../state/website.ts';
 import { useKnow } from '../Know/useKnow.ts';
 
@@ -23,7 +23,16 @@ export const limitTxt = (until: number | undefined, L: L) => {
   return <span className="muted" data-limit-wait> {L(`Paused at the reading allowance — goes on by itself at ${t}.`, `متوقف مؤقتاً عند حد القراءة — يكمل تلقائياً عند ${t}.`)}</span>;
 };
 
-export function ReadTracker({ onPick, onDone }: { onPick(): void; onDone(next: 'know' | ''): void }) {
+/** Whether the tracker shows for this company (readTrack's own test): reading a website, finding facts or the AI at
+ *  work. On Home (home) the finished state is not shown, so Home moves on to the findings. */
+export function readTrackShows(cid: string, w: Work, home = false): boolean {
+  const r = w.rd && w.rd.cid === cid ? w.rd : null, x = w.site && w.site.cid === cid ? w.site : null;
+  const d = w.disc && w.disc.cid === cid ? w.disc : null, ai = w.aiWait === cid || !!(w.aiRead && w.aiRead.cid === cid);
+  const fin = !!r && !(w.scanning && !!r) && !d && !ai && (!x || x.st === 'done');
+  return !!(r || d || ai) && !(fin && home);
+}
+
+export function ReadTracker({ onPick, onDone, home = false }: { onPick(): void; onDone(next: 'know' | ''): void; home?: boolean }) {
   const { L, c } = useKnow();
   const w = useWork();
   /* the clock for the elapsed seconds, read in the interval (never during render) */
@@ -32,7 +41,7 @@ export function ReadTracker({ onPick, onDone }: { onPick(): void; onDone(next: '
   const d = w.disc && w.disc.cid === c.id ? w.disc : null, ar = w.aiRead && w.aiRead.cid === c.id ? w.aiRead : null;
   const ai = w.aiWait === c.id || !!ar, scan = w.scanning && !!r, site = !!r, fin = !!r && !scan && !d && !ai && (!x || x.st === 'done');
   useEffect(() => { if (!scan) return; const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, [scan]);
-  if (!r && !d && !ai) return null;
+  if (!readTrackShows(c.id, w, home)) return null;
   const F = c.findings.filter((f) => f.status === 'pending');
   const st = (a: boolean, dn: boolean) => (a ? 'a' : dn ? 'd' : '');
   const host = r ? r.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '') : '';
