@@ -3,7 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 /* Browser checks of the React app against real servers on their own ports and throw-away databases. The "demo"
    project runs on a second server in demo mode (BRANDPILOT_DEMO=1) for the specs that need the FlowNest demo. */
 const browser = { ...devices['Desktop Chrome'], ...(process.env.PW_CHROMIUM ? {} : { channel: 'msedge' as const }) };
-const DEMO = /(home|_probe)\.spec\.ts/;
+const DEMO = /home\.spec\.ts/;
 export default defineConfig({
   testDir: 'e2e',
   timeout: 60_000,
