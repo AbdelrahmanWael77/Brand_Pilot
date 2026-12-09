@@ -1,3 +1,5 @@
+> 2026-12-09 (owner): NO backend refactor yet — Plan 9 is written but must not be started until the owner asks. Frontend plans (4, 5, 6, 7A, 7B, 7C, 8) come first.
+
 > 2026-12-09: ALL remaining plans written — roadmap docs/superpowers/plans/2026-12-09-refactor-roadmap.md (Plans 4, 5, 6, 7A, 7B, 7C, 8, 9 + maps). Waiting for the owner's review; then implement one by one in roadmap order (owner's choice of execution method). Do not merge into dev.
 
 > 2026-12-09: Batch 1 screenshots ready for the owner (https://claude.ai/artifact/6k3kDNn7uv2sKEmg8iGEep; files docs/ui-audit/refactor-batch1, script scripts/review-shots.mjs). Portfolio card fix committed. Fixes the owner asks for become the next tasks; otherwise Plan 4 — Home (dash). Do not merge into dev.
