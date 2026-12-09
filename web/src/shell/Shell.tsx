@@ -1,5 +1,8 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { useBidi } from '../ui/bidi.ts';
+import { FLOW, curCamp } from '../lib/flow.ts';
+import { inSetup } from '../lib/home.ts';
+import { GuideButton, GuidePanel } from './Guide.tsx';
 import { Outlet, useLocation, useNavigate } from 'react-router';
 import { useApp } from '../state/store.ts';
 import { useL } from '../i18n/useL.ts';
@@ -36,6 +39,26 @@ export function Shell() {
   const save = { idle: '', saving: L('Saving…', 'جارٍ الحفظ…'), saved: L('Saved', 'تم الحفظ'), error: L("Couldn't save", 'تعذّر الحفظ') }[s.saveStatus];
   const company = s.companies[s.active];
   const coName = company?.name || L('Untitled', 'بدون اسم');
+
+  /* the Guide: hidden on Settings, on Home while setting up, and while a campaign's posts are being edited */
+  const editing = !!company && v === 'studio' && !company.mk && !!(curCamp(company)?.assets || []).length;
+  const guideOn = !!company && v !== 'trust' && !(v === 'dash' && inSetup(company)) && !editing;
+  const gdOpen = useApp((st) => st.gdOpen);
+  const focusAfter = useRef<'panel' | 'fab' | null>(null);
+  const toggleGuide = () => { focusAfter.current = gdOpen ? 'fab' : 'panel'; s.setGdOpen(!gdOpen); };
+  useEffect(() => {
+    const f = focusAfter.current;
+    if (!f) return;
+    focusAfter.current = null;
+    document.querySelector<HTMLElement>(f === 'panel' ? '.gd-go,.gd-p button' : '.gd-fab')?.focus({ preventScroll: true });
+  });
+  /* a newly finished step is remembered (the old guideDock wrote c.guideSeen while drawing) */
+  const sig = guideOn && company ? FLOW(company, L).map((x) => (x.done ? 1 : 0)).join('') : '';
+  const seeGuide = useEffectEvent((g: string) => {
+    const co = useApp.getState().companies[useApp.getState().active];
+    if (co && g && co.guideSeen !== g) useApp.getState().updateCompany(co.id, (x) => { x.guideSeen = g; });
+  });
+  useEffect(() => { seeGuide(sig); }, [sig]);
   const initial = ((company?.name || s.user?.email || '?').trim().charAt(0) || '?').toUpperCase();
 
   const item = (g: NavItem) => {
@@ -124,6 +147,7 @@ export function Shell() {
           </button>
           <b className="wgoal wgm">{section ? L(section.en, section.ar) : ''}</b>
           <span className="sp"></span>
+          {guideOn && <GuideButton open={gdOpen} demo={!!company?.demo} L={L} onToggle={toggleGuide} />}
           <button className="wlang" lang={s.lang === 'ar' ? 'en' : 'ar'} onClick={() => s.setLang(s.lang === 'ar' ? 'en' : 'ar')}>
             <Icon name="globe" size={17} /><span>{s.lang === 'ar' ? 'English' : 'العربية'}</span>
           </button>
@@ -144,6 +168,7 @@ export function Shell() {
               <button className="btn sm" onClick={s.clearNotice}>{L('Dismiss', 'إغلاق')}</button>
             </div>
           )}
+          {guideOn && gdOpen && company && <GuidePanel c={company} view={v} L={L} demo={s.demo && !!company.demo} onClose={toggleGuide} />}
           <Outlet />
         </main>
       </div>

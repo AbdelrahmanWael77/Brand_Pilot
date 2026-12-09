@@ -1,5 +1,6 @@
 /* Home helpers, ported from public/index.html: greet (3350), goalTxt (3351), ASKQ (5590), stepOf (5632). */
 import type { Company } from '../state/company.ts';
+import { periods } from './metrics.ts';
 import type { AuditItem } from '../ui/Evidence.tsx';
 
 type L = (en: string, ar?: string) => string;
@@ -20,3 +21,6 @@ export function stepOf(x: Pick<AuditItem, 'step' | 'title' | 'action'>): string 
   const t = String(x.action || x.title || '').split(/[:;،؛]|, (?:instead|then|and|so|بدلاً)/)[0].trim().replace(/[.]$/, ''), w = t.split(/\s+/);
   return w.length > 12 ? w.slice(0, 12).join(' ') + '…' : t;
 }
+
+/** Still being set up (inSetup 5287): nothing approved and no performance data (no data, no period). */
+export const inSetup = (c: Company) => !c.findings.some((f) => f.status === 'approved') && !periods(c, '28');

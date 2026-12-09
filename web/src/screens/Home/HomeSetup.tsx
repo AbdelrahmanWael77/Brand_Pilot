@@ -4,11 +4,9 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { kScope, supF } from '../../lib/knowledge.ts';
-import { periods } from '../../lib/metrics.ts';
 import { fmt } from '../../lib/format.ts';
 import { DEFN } from '../../lib/sources.ts';
 import { guessName } from '../../lib/text.ts';
-import type { Company } from '../../state/company.ts';
 import { useApp } from '../../state/store.ts';
 import { useWork } from '../../state/work.ts';
 import { scan } from '../../state/website.ts';
@@ -20,8 +18,7 @@ import { kGo } from '../Know/knowActions.ts';
 import { AddSourceBox } from '../Sources/SourcesScreen.tsx';
 import { DISC, ReadTracker, readTrackShows, SitePicker } from '../Sources/ReadTracker.tsx';
 
-/** Still being set up: nothing approved and no performance data (the period does not matter: no data, no period). */
-export const inSetup = (c: Company) => !c.findings.some((f) => f.status === 'approved') && !periods(c, '28');
+export { inSetup } from '../../lib/home.ts';
 
 export function HomeSetup() {
   const { L, c, run } = useKnow();
