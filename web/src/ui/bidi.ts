@@ -3,7 +3,7 @@
    bidiPass() (3267–3274) over the page after each render. BD is the same pattern in both (and in server/report.js). */
 
 /** The old page's run pattern (public/index.html 2307). */
-export const BD = /(?:[+\-\/#@$](?=[A-Za-z0-9]))?[A-Za-z0-9](?:(?:[A-Za-z0-9 .,%\/:+'&_\-–→÷×=]|\([A-Za-z0-9 .,%\/:+'&_\-–→÷×=]*\))*(?:[A-Za-z0-9%]|\([A-Za-z0-9 .,%\/:+'&_\-–→÷×=]*\)))?/g;
+export const BD = /(?:[+\-/#@$](?=[A-Za-z0-9]))?[A-Za-z0-9](?:(?:[A-Za-z0-9 .,%/:+'&_\-–→÷×=]|\([A-Za-z0-9 .,%/:+'&_\-–→÷×=]*\))*(?:[A-Za-z0-9%]|\([A-Za-z0-9 .,%/:+'&_\-–→÷×=]*\)))?/g;
 
 export type Run = string | { r: string };
 

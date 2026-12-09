@@ -1,6 +1,6 @@
 /* Company info (view `know`), ported from V.know in public/index.html (3539–3548). The evidence drawer opens on
    ?f=<id>; the analysis status bar comes with Task 10. */
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { catName, confOpts, kFold, KCH, kLane, kMatch, kScope, reqQ } from '../../lib/knowledge.ts';
 import { useApp } from '../../state/store.ts';
@@ -29,21 +29,23 @@ export function KnowScreen() {
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const [showEmpty, setShowEmpty] = useState(false);
   const [dialog, setDialog] = useState<string | null>(null);
-  const [focusRow, setFocusRow] = useState<string | null>(null);
+  /* the statement to focus after the next render (set by Confirm / Dismiss) */
+  const focusRow = useRef<string | null>(null);
   const [picker, setPicker] = useState(false);
   const brandBusy = useWork((w) => w.brandBusy === c?.id);
   const brandNotes = useWork((w) => (w.brandNotes && w.brandNotes.cid === c?.id ? w.brandNotes.notes : null));
 
   /* The server's approval statuses, so confirmed facts show who approved them (the old page waited for a save). */
-  useEffect(() => { if (c) void syncApprovals(c.id); }, [c?.id, syncApprovals]); // eslint-disable-line react-hooks/exhaustive-deps
+  const cid = c?.id;
+  useEffect(() => { if (cid) void syncApprovals(cid); }, [cid, syncApprovals]);
 
   /* After Confirm / Dismiss in the list, focus moves to the next statement to check (old wrapper at 5554). */
   useEffect(() => {
-    if (!focusRow) return;
-    const b = document.querySelector<HTMLElement>('#' + CSS.escape(focusRow) + ' .kr-a .btn');
-    b?.focus({ preventScroll: true });
-    setFocusRow(null);
-  }, [focusRow]);
+    const id = focusRow.current;
+    if (!id) return;
+    focusRow.current = null;
+    document.querySelector<HTMLElement>('#' + CSS.escape(id) + ' .kr-a .btn')?.focus({ preventScroll: true });
+  });
 
   const setQ = (v: string) => setParams((p) => { const n = new URLSearchParams(p); if (v) n.set('q', v); else n.delete('q'); return n; }, { replace: true });
   const openEvidence = (id: string) => setParams((p) => { const n = new URLSearchParams(p); n.set('f', id); return n; });
@@ -76,8 +78,8 @@ export function KnowScreen() {
   };
   const acts: RowActs = {
     picked,
-    approve: (id) => { const nx = nextRow(id); run((x) => kApprove(x, id)); setFocusRow(nx); },
-    reject: (id) => { const nx = nextRow(id); run((x) => kReject(x, id)); setFocusRow(nx); },
+    approve: (id) => { const nx = nextRow(id); focusRow.current = nx; run((x) => kApprove(x, id)); },
+    reject: (id) => { const nx = nextRow(id); focusRow.current = nx; run((x) => kReject(x, id)); },
     open: openEvidence,
     pick: (id) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id])),
   };

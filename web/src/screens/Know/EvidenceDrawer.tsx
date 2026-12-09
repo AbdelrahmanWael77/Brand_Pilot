@@ -1,6 +1,6 @@
 /* The evidence side drawer (old kDrawer 3529): opens on ?f=<id>, focus on its heading, Escape or the close button
    closes it and returns focus to whatever opened it; Tab stays inside (old trap 5555–5559). */
-import { useEffect, useRef, type FormEvent } from 'react';
+import { useEffect, useEffectEvent, useRef, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router';
 import { catName, postThemes, THEME_MAX } from '../../lib/knowledge.ts';
 import { Icon } from '../../ui/Icon.tsx';
@@ -26,16 +26,17 @@ export function EvidenceDrawer() {
 
   /* closing replaces the history entry, so Back does not reopen the drawer */
   const close = () => setParams((p) => { const n = new URLSearchParams(p); n.delete('f'); return n; }, { replace: true });
-  const closeRef = useRef(close);
-  closeRef.current = close;
+  const closeNow = useEffectEvent(() => close());
+  const fid = f?.id;
 
+  /* runs when a different fact opens or the drawer closes */
   useEffect(() => {
-    if (!f) return;
+    if (!fid) return;
     opener.current = document.activeElement;
     document.getElementById('kev-h')?.focus();
     /* Escape and Tab at page level (as the old page): they work even when focus has left the drawer */
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { e.preventDefault(); closeRef.current(); return; }
+      if (e.key === 'Escape') { e.preventDefault(); closeNow(); return; }
       const box = asideRef.current;
       if (e.key !== 'Tab' || !box) return;
       const items = [...box.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, summary, [tabindex]:not([tabindex="-1"])')].filter(visible);
@@ -51,7 +52,7 @@ export function EvidenceDrawer() {
       const o = opener.current;
       if (o instanceof HTMLElement && o.isConnected) o.focus();
     };
-  }, [f?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [fid]);
 
   if (!f) return null;
   const h = f.status === 'approved' ? L('Confirmed knowledge', 'معلومة مؤكدة') : f.status === 'rejected' ? L('Dismissed statement', 'عبارة مستبعدة') : L('Check this statement', 'تحقق من هذه العبارة');

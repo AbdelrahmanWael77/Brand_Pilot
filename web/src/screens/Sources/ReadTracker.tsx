@@ -26,18 +26,19 @@ export const limitTxt = (until: number | undefined, L: L) => {
 export function ReadTracker({ onPick, onDone }: { onPick(): void; onDone(next: 'know' | ''): void }) {
   const { L, c } = useKnow();
   const w = useWork();
-  const [, tickClock] = useState(0);
+  /* the clock for the elapsed seconds, read in the interval (never during render) */
+  const [now, setNow] = useState(() => Date.now());
   const r = w.rd && w.rd.cid === c.id ? w.rd : null, x = w.site && w.site.cid === c.id ? w.site : null;
   const d = w.disc && w.disc.cid === c.id ? w.disc : null, ar = w.aiRead && w.aiRead.cid === c.id ? w.aiRead : null;
   const ai = w.aiWait === c.id || !!ar, scan = w.scanning && !!r, site = !!r, fin = !!r && !scan && !d && !ai && (!x || x.st === 'done');
-  useEffect(() => { if (!scan) return; const t = setInterval(() => tickClock((n) => n + 1), 1000); return () => clearInterval(t); }, [scan]);
+  useEffect(() => { if (!scan) return; const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, [scan]);
   if (!r && !d && !ai) return null;
   const F = c.findings.filter((f) => f.status === 'pending');
   const st = (a: boolean, dn: boolean) => (a ? 'a' : dn ? 'd' : '');
   const host = r ? r.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '') : '';
   const steps: [string, string, React.ReactNode][] = [];
   if (site) steps.push(
-    [L('Open the website', 'فتح الموقع'), st(scan, !scan), scan ? <><span dir="ltr">{host}</span> · <b data-rd-sec>{Math.round((Date.now() - r!.t0) / 1000)}</b> {L('s — usually 10 to 40 seconds', 'ث — عادةً من 10 إلى 40 ثانية')}</> : ''],
+    [L('Open the website', 'فتح الموقع'), st(scan, !scan), scan ? <><span dir="ltr">{host}</span> · <b data-rd-sec>{Math.max(0, Math.round((now - r!.t0) / 1000))}</b> {L('s — usually 10 to 40 seconds', 'ث — عادةً من 10 إلى 40 ثانية')}</> : ''],
     [L('Choose the pages to read', 'اختيار الصفحات'), st(x?.st === 'pick', !!x && (x.st === 'read' || x.st === 'done') || (!scan && !x)), x?.st === 'pick' ? L('Waiting for you — tick the pages that describe the business, then read them.', 'بانتظارك — حدّد الصفحات التي تصف النشاط ثم اقرأها.') : x?.skip ? L('Skipped — only the first page is used.', 'تم التخطي — تُستخدم الصفحة الأولى فقط.') : !scan && !x ? L('No other pages were found on it.', 'لم توجد صفحات أخرى.') : ''],
     [L('Read the pages', 'قراءة الصفحات'), st(x?.st === 'read', x?.st === 'done' || (!scan && !x)), x?.st === 'read' ? <>{x.i} / {x.n} · <span dir="auto">{x.cur}</span>{limitTxt(x.until, L)}</> : x?.st === 'done' && !x.skip ? L(`${x.ok} of ${x.n} read`, `قُرئت ${x.ok} من ${x.n}`) : ''],
   );

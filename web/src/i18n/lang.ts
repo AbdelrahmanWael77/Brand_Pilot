@@ -22,13 +22,13 @@ export function applyDocumentLang(lang: Lang): void {
 const asLang = (v: unknown): Lang | null => (v === 'ar' || v === 'en' ? v : null);
 
 export function loadPrefs(): Prefs {
-  let saved: Partial<Prefs> = {};
+  let saved: Partial<Prefs>;
   try {
     saved = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}') || {};
   } catch {
     saved = {};
   }
-  let old: string | null = null;
+  let old: string | null;
   try {
     old = localStorage.getItem(OLD_LANG_KEY);
   } catch {

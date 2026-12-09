@@ -12,7 +12,7 @@
     "dev": "node scripts/dev.js",
     "dev:server": "node --watch server/index.js",
     "build": "vite build --config web/vite.config.ts",
-    "test": "npm run test:node && npm run test:web && npm run typecheck",
+    "test": "npm run test:node && npm run test:web && npm run typecheck && npm run lint",
     "test:node": "node --test \"test/**/*.test.js\"",
     "test:web": "vitest run --config web/vite.config.ts",
     "typecheck": "tsc -p tsconfig.json && tsc -p web/tsconfig.json",
@@ -20,7 +20,8 @@
     "test:e2e": "playwright test",
     "test:ui": "node --test --test-concurrency=1 \"ui-tests/*.ui.mjs\"",
     "baseline:flownest": "node scripts/flownest-baseline.mjs",
-    "golden:record": "node scripts/golden/record.mjs"
+    "golden:record": "node scripts/golden/record.mjs",
+    "lint": "eslint web/src"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",
@@ -31,6 +32,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
@@ -39,10 +41,14 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
     "jsdom": "^29.1.1",
+    "playwright-core": "1.47.2",
     "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
     "vite": "^8.4.1",
-    "vitest": "^5.1.2",
-    "playwright-core": "1.47.2"
+    "vitest": "^5.1.2"
   }
 }

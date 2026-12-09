@@ -246,7 +246,7 @@ function ProfileForm() {
 }
 
 export function SourcesScreen() {
-  const { L, lang, c, run } = useKnow();
+  const { L, lang, c } = useKnow();
   const runMany = useRunMany();
   const nav = useNavigate();
   const demo = useApp((s) => s.demo);
@@ -259,8 +259,14 @@ export function SourcesScreen() {
   const discBusy = useWork((w) => !!w.disc);
   useEffect(() => { void aiOn(); }, []);
   const tracking = useWork((w) => (!!w.rd && w.rd.cid === c?.id) || (!!w.disc && w.disc.cid === c?.id) || w.aiWait === c?.id || (!!w.aiRead && w.aiRead.cid === c?.id));
-  /* the page picker opens by itself when a website offers pages to choose (old: MODAL after scan) */
-  useEffect(() => { if (site && site.st === 'pick' && site.cid === c?.id) setPicker(true); }, [site?.url, site?.st]); // eslint-disable-line react-hooks/exhaustive-deps
+  /* the page picker opens by itself when a website offers pages to choose (old: MODAL after scan): adjusted during
+     render when the offer changes, React's pattern for state that follows other state */
+  const offer = site && site.st === 'pick' && site.cid === c?.id ? site.url : null;
+  const [seenOffer, setSeenOffer] = useState<string | null>(null);
+  if (offer !== seenOffer) {
+    setSeenOffer(offer);
+    if (offer) setPicker(true);
+  }
   if (!c) return null;
   const rdDone = (next: 'know' | '') => {
     const w = useWork.getState();

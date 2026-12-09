@@ -26,7 +26,7 @@ export async function logoPng(d: string): Promise<string> {
   let w = 0, h = 0;
   const svg = /^data:image\/svg\+xml;/.test(d);
   if (svg) {
-    let t = '';
+    let t: string;
     try { t = atob(d.slice(d.indexOf(',') + 1)); } catch { throw new LogoErr('load'); }
     const tag = (/<svg\b[^>]*>/i.exec(t) || [''])[0];
     const num = (n: string) => { const m = new RegExp('\\s' + n + '\\s*=\\s*["\']\\s*([\\d.]+)\\s*(px)?\\s*["\']', 'i').exec(tag); return m ? +m[1] : 0; };

@@ -1,7 +1,7 @@
 /* Tag posts (the old tagView 5374, tagEnd 5368, postModal 5388 and the tag actions 5393–5412): confirm a theme for
    each post so the audit can compare themes. Suggestions (keyword rules, or the AI on request) are only suggestions;
    a theme counts once the user confirms it. Shown on the Data screen while useWork.tag is set for this company. */
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
 import { suggestThemes as askAi, type ThemeSuggestion } from '../../api/endpoints.ts';
 import type { ApiError } from '../../api/client.ts';
@@ -73,11 +73,12 @@ export function TagPosts() {
 
   useEffect(() => { void aiOn(); }, []);
   /* rule suggestions follow the theme list and the language (the old tagView ran suggestThemes on every render) */
-  useEffect(() => {
+  const resuggest = useEffectEvent(() => {
     const probe = { ...c, data: { ...c.data, meta: structuredClone(c.data.meta) } };
     suggestThemes(probe, L, T);
     if (JSON.stringify(probe.data.meta) !== JSON.stringify(c.data.meta)) update(c.id, (x) => suggestThemes(x, L, T));
-  }, [c.data.meta, tkey, lang]); // eslint-disable-line react-hooks/exhaustive-deps
+  });
+  useEffect(() => { resuggest(); }, [c.data.meta, tkey, lang]);
   /* focus back on the caption that opened the reader */
   useEffect(() => {
     if (reading !== null || back.current === null) return;

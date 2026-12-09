@@ -39,6 +39,7 @@ export type AddText = { ok: true; source: Source; cut: boolean } | { ok: false; 
 export function addText(c: Company, title: string, kind: string, text: string, fallback = 'Source'): AddText {
   const t = String(text == null ? '' : text), nm = String(title || '').trim() || fallback;
   if (!t.trim()) return { ok: false, why: 'empty' };
+  // eslint-disable-next-line no-control-regex -- deliberate: counts control characters to tell binary data from text (old addText 5003)
   const bad = (t.match(/[�\u0000-\u0008\u000E-\u001F]/g) || []).length;
   if (bad > t.length * 0.02) return { ok: false, why: 'binary' };
   const s = addSource(c, nm, kind, t);

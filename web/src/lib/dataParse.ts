@@ -33,7 +33,7 @@ export const SCH: Record<Kind, Schema & { en: string; ar: string }> = {
 export function parseCSV(t: string): string[][] {
   const rows: string[][] = [];
   let row: string[] = [], cur = '', q = false;
-  t = t.replace(/^﻿/, '');
+  t = t.replace(/^\uFEFF/, '');
   for (let i = 0; i < t.length; i++) {
     const ch = t[i];
     if (q) {
@@ -62,15 +62,15 @@ export const latinDigits = (s: unknown) => String(s).replace(/[٠-٩]/g, (d) => 
 
 export function dateParts(v: unknown): { iso: string } | { a: number; b: number; y: string } | null {
   const s = latinDigits(String(v ?? '').trim());
-  let m = /^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})(?:[T\s,].*)?$/.exec(s);
+  let m = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?:[T\s,].*)?$/.exec(s);
   if (m) return { iso: m[1] + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0') };
-  m = /^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})(?:[T\s,].*)?$/.exec(s);
+  m = /^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})(?:[T\s,].*)?$/.exec(s);
   return m ? { a: +m[1], b: +m[2], y: m[3] } : null;
 }
 
 export function numVal(v: unknown): number {
   let s = latinDigits(String(v).trim()).replace(/٬/g, ',').replace(/٫/g, '.');
-  if (/^-?\d{1,3}([   ]\d{3})+([.,]\d+)?$/.test(s)) s = s.replace(/[   ]/g, '');
+  if (/^-?\d{1,3}([ \u00A0\u202F]\d{3})+([.,]\d+)?$/.test(s)) s = s.replace(/[ \u00A0\u202F]/g, '');
   if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g, '');
   return s === '' ? NaN : +s;
 }
