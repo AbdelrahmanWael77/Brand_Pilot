@@ -50,7 +50,8 @@ test('data screen: import exports, tag posts, reload, remove, Arabic', async ({ 
   await page.getByRole('button', { name: 'العربية' }).click();
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('البيانات');
-  await expect(page.getByRole('heading', { level: 2, name: 'تصدير العملاء / CRM' })).toBeVisible();
+  /* Latin runs are isolated with LRI…PDI marks in Arabic (the old page's <bdi dir="ltr">) */
+  await expect(page.getByRole('heading', { level: 2, name: /CRM/ })).toHaveText('تصدير العملاء / ⁦CRM⁩');
 
   // No sideways scrolling at desktop and phone widths, in Arabic and English.
   const noSideScroll = async () => expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);

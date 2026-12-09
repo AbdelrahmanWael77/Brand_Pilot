@@ -132,3 +132,15 @@ test('Arabic labels and right-to-left layout', () => {
   expect(screen.getByRole('heading', { level: 2, name: 'أضف مصدراً' })).toBeInTheDocument();
   expect(document.documentElement.dir).toBe('rtl');
 });
+
+test('Arabic: typing in a profile field works with the isolation pass, and the summary line isolates Latin text', async () => {
+  ready(normalizeCompany({ id: 'c1', name: 'Nile Clinics', industry: 'عيادات', sources: [{ id: 's1', title: 'x', kind: 'document', text: 'y' }] }), { lang: 'ar' });
+  show();
+  await waitFor(() => expect(document.querySelector('.ks-h span[dir=auto]')!.textContent).toBe('⁦Nile Clinics⁩ · عيادات'));
+  await userEvent.click(screen.getByText('ملف الشركة'));
+  const web = screen.getByLabelText('الموقع');
+  await userEvent.type(web, 'nile.example');
+  await userEvent.tab();
+  expect(co().website).toBe('https://nile.example');
+  expect(screen.getByLabelText('الموقع')).toHaveValue('https://nile.example');
+});

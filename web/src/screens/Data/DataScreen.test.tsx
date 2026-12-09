@@ -291,3 +291,12 @@ test('review fix: a saved key event stays selected once the key events load, and
   await userEvent.click(within(card('Google Analytics 4')).getByRole('button', { name: 'Save choice' }));
   expect(ep.googleSave).toHaveBeenCalledWith('c1', { gaProperty: 'properties/7', keyEvent: 'generate_lead', gscSite: null });
 });
+
+test('Arabic: Latin runs on the screen are isolated (the old bidiPass)', async () => {
+  const c = normalizeCompany({ id: 'c1', name: 'Nile' });
+  c.data.leads.push({ date: '2026-11-01', status: 'new' });
+  ready(c, { lang: 'ar' });
+  show();
+  await waitFor(() => expect(screen.getByRole('heading', { level: 2, name: /CRM/ }).textContent).toBe('تصدير العملاء / ⁦CRM⁩'));
+  expect(screen.getAllByRole('heading', { level: 2 })[0].textContent).toBe('⁦1⁩ من ⁦6⁩ مصادر مضافة');
+});

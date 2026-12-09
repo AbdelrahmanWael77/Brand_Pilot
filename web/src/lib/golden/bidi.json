@@ -1,0 +1,86 @@
+[
+ {
+  "fn": "bd",
+  "in": [
+   "زيارات Facebook 12% هذا الأسبوع"
+  ],
+  "out": "زيارات <bdi>Facebook 12%</bdi> هذا الأسبوع"
+ },
+ {
+  "fn": "bd",
+  "in": [
+   "رابط https://flownest.io/pricing هنا"
+  ],
+  "out": "رابط <bdi>https://flownest.io/pricing</bdi> هنا"
+ },
+ {
+  "fn": "bd",
+  "in": [
+   "تجربة 14-day مجانية"
+  ],
+  "out": "تجربة <bdi>14-day</bdi> مجانية"
+ },
+ {
+  "fn": "bd",
+  "in": [
+   "الهاتف +20 100 123 4567"
+  ],
+  "out": "الهاتف <bdi>+20 100 123 4567</bdi>"
+ },
+ {
+  "fn": "bd",
+  "in": [
+   "نسبة (GA4) و Search Console"
+  ],
+  "out": "نسبة (<bdi>GA4</bdi>) و <bdi>Search Console</bdi>"
+ },
+ {
+  "fn": "bd",
+  "in": [
+   "كلها عربية"
+  ],
+  "out": "كلها عربية"
+ },
+ {
+  "fn": "bd",
+  "in": [
+   "FlowNest"
+  ],
+  "out": "<bdi>FlowNest</bdi>"
+ },
+ {
+  "fn": "bd",
+  "in": [
+   "/pricing: 54%"
+  ],
+  "out": "<bdi>/pricing: 54%</bdi>"
+ },
+ {
+  "fn": "bidiPass",
+  "in": [
+   "<p>زيارات Facebook 12% هذا الأسبوع</p><p dir=\"ltr\">Latin only 5%</p>"
+  ],
+  "out": "<p>زيارات <bdi dir=\"ltr\">Facebook 12%</bdi> هذا الأسبوع</p><p dir=\"ltr\">Latin only 5%</p>"
+ },
+ {
+  "fn": "bidiPass",
+  "in": [
+   "<div><b>الموقع:</b> flownest.io · <span>آخر تحديث 9 Dec 2026, 10:56</span><input value=\"FlowNest 1\"><textarea>GA4 data</textarea></div>"
+  ],
+  "out": "<div><b>الموقع:</b> <bdi dir=\"ltr\">flownest.io</bdi> · <span>آخر تحديث <bdi dir=\"ltr\">9 Dec 2026, 10:56</bdi></span><input value=\"FlowNest 1\"><textarea>GA4 data</textarea></div>"
+ },
+ {
+  "fn": "bidiPass",
+  "in": [
+   "<ul><li>الصفحة <bdi>/pricing</bdi> و <bdi>الصفحة /features هنا</bdi></li><li><code>x = 1</code> نص</li></ul>"
+  ],
+  "out": "<ul><li>الصفحة <bdi>/pricing</bdi> و <bdi>الصفحة <bdi dir=\"ltr\">/features</bdi> هنا</bdi></li><li><code>x = 1</code> نص</li></ul>"
+ },
+ {
+  "fn": "bidiPass",
+  "in": [
+   "<h2>5 من 6 مصادر مضافة</h2><select><option>Last 28 days</option></select><svg><text>A 1</text></svg>"
+  ],
+  "out": "<h2><bdi dir=\"ltr\">5</bdi> من <bdi dir=\"ltr\">6</bdi> مصادر مضافة</h2><select><option>Last 28 days</option></select><svg><text>A 1</text></svg>"
+ }
+]

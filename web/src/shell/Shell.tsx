@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { useBidi } from '../ui/bidi.ts';
 import { Outlet, useLocation, useNavigate } from 'react-router';
 import { useApp } from '../state/store.ts';
 import { useL } from '../i18n/useL.ts';
@@ -13,6 +14,9 @@ export function Shell() {
   const loc = useLocation();
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
+  /* Arabic: Latin and number runs keep their order inside right-to-left text, on every screen (the old bidiPass) */
+  const appRef = useRef<HTMLDivElement>(null);
+  useBidi(appRef, s.lang);
   const seg = loc.pathname.split('/')[1];
   const v: View = isView(seg) ? seg : 'dash';
   const go = (to: View) => { setOpen(false); nav(to === 'dash' ? '/' : '/' + to); };
@@ -58,7 +62,7 @@ export function Shell() {
   };
 
   return (
-    <div className={'app g' + (open ? ' nav-on' : '')}>
+    <div className={'app g' + (open ? ' nav-on' : '')} ref={appRef}>
       <aside className={'gside g7' + (open ? ' open' : '')} id="gside" aria-label={L('BrandPilot menu', 'قائمة BrandPilot')}>
         <div className="gs-top">
           <div className="logo"><i><Icon name="logo" size={20} /></i><span>BrandPilot</span></div>
