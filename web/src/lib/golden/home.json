@@ -1,0 +1,722 @@
+[
+ {
+  "fn": "evClean",
+  "in": [
+   "Organic Social: 1,240 visits — https://example.com/a"
+  ],
+  "out": "Organic Social: 1,240 visits"
+ },
+ {
+  "fn": "evClean",
+  "in": [
+   "plain text"
+  ],
+  "out": "plain text"
+ },
+ {
+  "fn": "evClean",
+  "in": [
+   "ends with dash —"
+  ],
+  "out": "ends with dash"
+ },
+ {
+  "fn": "evClean",
+  "in": [
+   "https://only.example.com"
+  ],
+  "out": ""
+ },
+ {
+  "fn": "evClean",
+  "in": [
+   "Arabic %D8%B9 encoded"
+  ],
+  "out": "Arabic ع encoded"
+ },
+ {
+  "fn": "evClean",
+  "in": [
+   null
+  ],
+  "out": ""
+ },
+ {
+  "fn": "recDL",
+  "in": [
+   "en",
+   {
+    "id": "ch-leak",
+    "kind": "weak",
+    "cls": "interp",
+    "title": "Organic Social brings visits but few enquiries",
+    "why": "It has 22% of visits and an enquiry rate under half the site average.",
+    "action": "Point Organic Social posts at /pricing with one clear call to action",
+    "ev": [
+     "Organic Social: 1,240 visits, 0.4% enquiry rate — https://example.com/report",
+     "Site average 1.1%",
+     "Site average 1.1%",
+     "Mobile 62% of visits"
+    ],
+    "metric": "Enquiry rate from Organic Social",
+    "obj": "More enquiries",
+    "need": "Two more weeks of GA4 data",
+    "v": 3,
+    "e": 2,
+    "f": 1,
+    "u": 2,
+    "conf": "med",
+    "confidence": {
+     "level": "med",
+     "why": "Medium: 4 weeks of data, one channel"
+    },
+    "period": {
+     "from": "2026-10-12",
+     "to": "2026-11-08",
+     "range": "28"
+    },
+    "rows": {
+     "ga4": 1240,
+     "meta": null,
+     "leads": 31
+    },
+    "sources": [
+     "GA4 export",
+     "Leads export"
+    ],
+    "calc": [
+     "0.4% = 5 ÷ 1,240",
+     "average 1.1% = 212 ÷ 19,280"
+    ],
+    "assumptions": [
+     "Enquiries are counted by the generate_lead key event"
+    ]
+   },
+   1
+  ],
+  "out": "<div class=\"rdl\"><div class=\"rdl-b rdl-ev\"><span class=\"rdl-l\"><svg class=\"i\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"/> <path d=\"M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"/></svg>Evidence</span><ul><li dir=\"auto\">Organic Social: 1,240 visits, 0.4% enquiry rate</li><li dir=\"auto\">Site average 1.1%</li></ul><details class=\"rdl-evm\"><summary>Show all 3</summary><ul><li dir=\"auto\">Mobile 62% of visits</li></ul></details></div><div class=\"evc\" data-evc=\"ch-leak\"><div class=\"evc-s\"><span class=\"rdl-l\">Data used</span><p><span dir=\"ltr\">2026-10-12 → 2026-11-08</span> · last 28 days</p><p>GA4: 1,240 rows · Leads: 31 rows</p><p dir=\"auto\">Sources: GA4 export · Leads export</p></div><div class=\"evc-s\"><span class=\"rdl-l\">Calculation</span><ul><li dir=\"auto\">0.4% = 5 ÷ 1,240</li><li dir=\"auto\">average 1.1% = 212 ÷ 19,280</li></ul></div><div class=\"evc-s\"><span class=\"rdl-l\">Assumptions</span><ul><li dir=\"auto\">Enquiries are counted by the generate_lead key event</li></ul></div><div class=\"evc-s\"><span class=\"rdl-l\">Confidence</span><p><span class=\"cf cf-med\">Medium</span> <span dir=\"auto\">4 weeks of data, one channel</span></p></div><p class=\"evc-eng\">Worked out by BrandPilot’s rules on the server from your data — not by an AI model.</p></div><div class=\"rdl-meta\"><span><b>Measure success by</b>Enquiry rate from Organic Social</span><span><b>Objective affected</b>More enquiries</span></div><details class=\"rdl-more\"><summary>More detail</summary><p><b>Further data needed:</b> Two more weeks of GA4 data</p><div class=\"rdl-pr\"><b>Priority basis</b><span class=\"rdm\"><span>value</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"on\"></b></i><span class=\"vh\">3/3</span></span><span class=\"rdm\"><span>evidence</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"\"></b></i><span class=\"vh\">2/3</span></span><span class=\"rdm\"><span>urgency</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"\"></b></i><span class=\"vh\">2/3</span></span><span class=\"rdm\"><span>effort</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"\"></b><b class=\"\"></b></i><span class=\"vh\">1/3</span></span></div></details></div>"
+ },
+ {
+  "fn": "recDL",
+  "in": [
+   "en",
+   {
+    "id": "ch-leak",
+    "kind": "weak",
+    "cls": "interp",
+    "title": "Organic Social brings visits but few enquiries",
+    "why": "It has 22% of visits and an enquiry rate under half the site average.",
+    "action": "Point Organic Social posts at /pricing with one clear call to action",
+    "ev": [
+     "Organic Social: 1,240 visits, 0.4% enquiry rate — https://example.com/report",
+     "Site average 1.1%",
+     "Site average 1.1%",
+     "Mobile 62% of visits"
+    ],
+    "metric": "Enquiry rate from Organic Social",
+    "obj": "More enquiries",
+    "need": "Two more weeks of GA4 data",
+    "v": 3,
+    "e": 2,
+    "f": 1,
+    "u": 2,
+    "conf": "med",
+    "confidence": {
+     "level": "med",
+     "why": "Medium: 4 weeks of data, one channel"
+    },
+    "period": {
+     "from": "2026-10-12",
+     "to": "2026-11-08",
+     "range": "28"
+    },
+    "rows": {
+     "ga4": 1240,
+     "meta": null,
+     "leads": 31
+    },
+    "sources": [
+     "GA4 export",
+     "Leads export"
+    ],
+    "calc": [
+     "0.4% = 5 ÷ 1,240",
+     "average 1.1% = 212 ÷ 19,280"
+    ],
+    "assumptions": [
+     "Enquiries are counted by the generate_lead key event"
+    ]
+   },
+   0
+  ],
+  "out": "<div class=\"rdl\"><div class=\"rdl-b rdl-ev\"><span class=\"rdl-l\"><svg class=\"i\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"/> <path d=\"M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"/></svg>Evidence</span><ul><li dir=\"auto\">Organic Social: 1,240 visits, 0.4% enquiry rate</li><li dir=\"auto\">Site average 1.1%</li></ul><details class=\"rdl-evm\"><summary>Show all 3</summary><ul><li dir=\"auto\">Mobile 62% of visits</li></ul></details></div><div class=\"evc\" data-evc=\"ch-leak\"><div class=\"evc-s\"><span class=\"rdl-l\">Data used</span><p><span dir=\"ltr\">2026-10-12 → 2026-11-08</span> · last 28 days</p><p>GA4: 1,240 rows · Leads: 31 rows</p><p dir=\"auto\">Sources: GA4 export · Leads export</p></div><div class=\"evc-s\"><span class=\"rdl-l\">Calculation</span><ul><li dir=\"auto\">0.4% = 5 ÷ 1,240</li><li dir=\"auto\">average 1.1% = 212 ÷ 19,280</li></ul></div><div class=\"evc-s\"><span class=\"rdl-l\">Assumptions</span><ul><li dir=\"auto\">Enquiries are counted by the generate_lead key event</li></ul></div><div class=\"evc-s\"><span class=\"rdl-l\">Confidence</span><p><span class=\"cf cf-med\">Medium</span> <span dir=\"auto\">4 weeks of data, one channel</span></p></div><p class=\"evc-eng\">Worked out by BrandPilot’s rules on the server from your data — not by an AI model.</p></div><div class=\"rdl-b rdl-act\"><span class=\"rdl-l\"><svg class=\"i flip\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/> <path d=\"m12 5 7 7-7 7\"/></svg>Recommended action</span><p dir=\"auto\">Point Organic Social posts at /pricing with one clear call to action</p></div><div class=\"rdl-meta\"><span><b>Measure success by</b>Enquiry rate from Organic Social</span><span><b>Objective affected</b>More enquiries</span></div><details class=\"rdl-more\"><summary>More detail</summary><p><b>Further data needed:</b> Two more weeks of GA4 data</p><div class=\"rdl-pr\"><b>Priority basis</b><span class=\"rdm\"><span>value</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"on\"></b></i><span class=\"vh\">3/3</span></span><span class=\"rdm\"><span>evidence</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"\"></b></i><span class=\"vh\">2/3</span></span><span class=\"rdm\"><span>urgency</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"\"></b></i><span class=\"vh\">2/3</span></span><span class=\"rdm\"><span>effort</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"\"></b><b class=\"\"></b></i><span class=\"vh\">1/3</span></span></div></details></div>"
+ },
+ {
+  "fn": "recDL",
+  "in": [
+   "en",
+   {
+    "id": "no-track",
+    "kind": "weak",
+    "cls": "interp",
+    "title": "Organic Social brings visits but few enquiries",
+    "why": "It has 22% of visits and an enquiry rate under half the site average.",
+    "action": "Point Organic Social posts at /pricing with one clear call to action",
+    "ev": [
+     "No key events in GA4"
+    ],
+    "metric": "Enquiry rate from Organic Social",
+    "obj": "More enquiries",
+    "need": "Two more weeks of GA4 data",
+    "v": 3,
+    "e": 2,
+    "f": 1,
+    "u": 2,
+    "conf": "low",
+    "period": null,
+    "rows": {},
+    "sources": [],
+    "calc": [],
+    "assumptions": []
+   },
+   1
+  ],
+  "out": "<div class=\"rdl\"><div class=\"rdl-b rdl-ev\"><span class=\"rdl-l\"><svg class=\"i\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"/> <path d=\"M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"/></svg>Evidence</span><ul><li dir=\"auto\">No key events in GA4</li></ul></div><div class=\"rdl-meta\"><span><b>Measure success by</b>Enquiry rate from Organic Social</span><span><b>Objective affected</b>More enquiries</span><span><b>Confidence</b><span class=\"cf cf-low\">Low</span></span></div><details class=\"rdl-more\"><summary>More detail</summary><p><b>Further data needed:</b> Two more weeks of GA4 data</p><div class=\"rdl-pr\"><b>Priority basis</b><span class=\"rdm\"><span>value</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"on\"></b></i><span class=\"vh\">3/3</span></span><span class=\"rdm\"><span>evidence</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"\"></b></i><span class=\"vh\">2/3</span></span><span class=\"rdm\"><span>urgency</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"\"></b></i><span class=\"vh\">2/3</span></span><span class=\"rdm\"><span>effort</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"\"></b><b class=\"\"></b></i><span class=\"vh\">1/3</span></span></div></details></div>"
+ },
+ {
+  "fn": "recDL",
+  "in": [
+   "en",
+   {
+    "id": "no-track",
+    "kind": "weak",
+    "cls": "interp",
+    "title": "Organic Social brings visits but few enquiries",
+    "why": "It has 22% of visits and an enquiry rate under half the site average.",
+    "action": "Point Organic Social posts at /pricing with one clear call to action",
+    "ev": [
+     "No key events in GA4"
+    ],
+    "metric": "Enquiry rate from Organic Social",
+    "obj": "More enquiries",
+    "need": "Two more weeks of GA4 data",
+    "v": 3,
+    "e": 2,
+    "f": 1,
+    "u": 2,
+    "conf": "low",
+    "period": null,
+    "rows": {},
+    "sources": [],
+    "calc": [],
+    "assumptions": []
+   },
+   0
+  ],
+  "out": "<div class=\"rdl\"><div class=\"rdl-b rdl-ev\"><span class=\"rdl-l\"><svg class=\"i\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"/> <path d=\"M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"/></svg>Evidence</span><ul><li dir=\"auto\">No key events in GA4</li></ul></div><div class=\"rdl-b rdl-act\"><span class=\"rdl-l\"><svg class=\"i flip\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/> <path d=\"m12 5 7 7-7 7\"/></svg>Recommended action</span><p dir=\"auto\">Point Organic Social posts at /pricing with one clear call to action</p></div><div class=\"rdl-meta\"><span><b>Measure success by</b>Enquiry rate from Organic Social</span><span><b>Objective affected</b>More enquiries</span><span><b>Confidence</b><span class=\"cf cf-low\">Low</span></span></div><details class=\"rdl-more\"><summary>More detail</summary><p><b>Further data needed:</b> Two more weeks of GA4 data</p><div class=\"rdl-pr\"><b>Priority basis</b><span class=\"rdm\"><span>value</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"on\"></b></i><span class=\"vh\">3/3</span></span><span class=\"rdm\"><span>evidence</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"\"></b></i><span class=\"vh\">2/3</span></span><span class=\"rdm\"><span>urgency</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"\"></b></i><span class=\"vh\">2/3</span></span><span class=\"rdm\"><span>effort</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"\"></b><b class=\"\"></b></i><span class=\"vh\">1/3</span></span></div></details></div>"
+ },
+ {
+  "fn": "recDL",
+  "in": [
+   "en",
+   {
+    "id": "theme-best",
+    "kind": "weak",
+    "cls": "interp",
+    "title": "Organic Social brings visits but few enquiries",
+    "why": "It has 22% of visits and an enquiry rate under half the site average.",
+    "action": "Point Organic Social posts at /pricing with one clear call to action",
+    "ev": [
+     "“how-to tips” 3.6% vs 1.2% — https://x.y/z%20a",
+     "Arabic posts 1.2× English"
+    ],
+    "metric": "Enquiry rate from Organic Social",
+    "obj": "More enquiries",
+    "need": "Two more weeks of GA4 data",
+    "v": 3,
+    "e": 2,
+    "f": 1,
+    "u": 2,
+    "conf": "high",
+    "confidence": {
+     "level": "high",
+     "why": "High: 40 posts"
+    },
+    "period": {
+     "from": "2026-07-27",
+     "to": "2026-11-08",
+     "range": "all"
+    },
+    "rows": {
+     "ga4": 1240,
+     "meta": null,
+     "leads": 31
+    },
+    "sources": [
+     "GA4 export",
+     "Leads export"
+    ],
+    "calc": [
+     "0.4% = 5 ÷ 1,240",
+     "average 1.1% = 212 ÷ 19,280"
+    ],
+    "assumptions": [
+     "Enquiries are counted by the generate_lead key event"
+    ]
+   },
+   1
+  ],
+  "out": "<div class=\"rdl\"><div class=\"rdl-b rdl-ev\"><span class=\"rdl-l\"><svg class=\"i\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"/> <path d=\"M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"/></svg>Evidence</span><ul><li dir=\"auto\">“how-to tips” 3.6% vs 1.2%</li><li dir=\"auto\">Arabic posts 1.2× English</li></ul></div><div class=\"evc\" data-evc=\"theme-best\"><div class=\"evc-s\"><span class=\"rdl-l\">Data used</span><p><span dir=\"ltr\">2026-07-27 → 2026-11-08</span> · all imported data</p><p>GA4: 1,240 rows · Leads: 31 rows</p><p dir=\"auto\">Sources: GA4 export · Leads export</p></div><div class=\"evc-s\"><span class=\"rdl-l\">Calculation</span><ul><li dir=\"auto\">0.4% = 5 ÷ 1,240</li><li dir=\"auto\">average 1.1% = 212 ÷ 19,280</li></ul></div><div class=\"evc-s\"><span class=\"rdl-l\">Assumptions</span><ul><li dir=\"auto\">Enquiries are counted by the generate_lead key event</li></ul></div><div class=\"evc-s\"><span class=\"rdl-l\">Confidence</span><p><span class=\"cf cf-high\">High</span> <span dir=\"auto\">40 posts</span></p></div><p class=\"evc-eng\">Worked out by BrandPilot’s rules on the server from your data — not by an AI model.</p></div><div class=\"rdl-meta\"><span><b>Measure success by</b>Enquiry rate from Organic Social</span><span><b>Objective affected</b>More enquiries</span></div><details class=\"rdl-more\"><summary>More detail</summary><p><b>Further data needed:</b> Two more weeks of GA4 data</p><div class=\"rdl-pr\"><b>Priority basis</b><span class=\"rdm\"><span>value</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"on\"></b></i><span class=\"vh\">3/3</span></span><span class=\"rdm\"><span>evidence</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"\"></b></i><span class=\"vh\">2/3</span></span><span class=\"rdm\"><span>urgency</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"\"></b></i><span class=\"vh\">2/3</span></span><span class=\"rdm\"><span>effort</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"\"></b><b class=\"\"></b></i><span class=\"vh\">1/3</span></span></div></details></div>"
+ },
+ {
+  "fn": "recDL",
+  "in": [
+   "en",
+   {
+    "id": "theme-best",
+    "kind": "weak",
+    "cls": "interp",
+    "title": "Organic Social brings visits but few enquiries",
+    "why": "It has 22% of visits and an enquiry rate under half the site average.",
+    "action": "Point Organic Social posts at /pricing with one clear call to action",
+    "ev": [
+     "“how-to tips” 3.6% vs 1.2% — https://x.y/z%20a",
+     "Arabic posts 1.2× English"
+    ],
+    "metric": "Enquiry rate from Organic Social",
+    "obj": "More enquiries",
+    "need": "Two more weeks of GA4 data",
+    "v": 3,
+    "e": 2,
+    "f": 1,
+    "u": 2,
+    "conf": "high",
+    "confidence": {
+     "level": "high",
+     "why": "High: 40 posts"
+    },
+    "period": {
+     "from": "2026-07-27",
+     "to": "2026-11-08",
+     "range": "all"
+    },
+    "rows": {
+     "ga4": 1240,
+     "meta": null,
+     "leads": 31
+    },
+    "sources": [
+     "GA4 export",
+     "Leads export"
+    ],
+    "calc": [
+     "0.4% = 5 ÷ 1,240",
+     "average 1.1% = 212 ÷ 19,280"
+    ],
+    "assumptions": [
+     "Enquiries are counted by the generate_lead key event"
+    ]
+   },
+   0
+  ],
+  "out": "<div class=\"rdl\"><div class=\"rdl-b rdl-ev\"><span class=\"rdl-l\"><svg class=\"i\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"/> <path d=\"M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"/></svg>Evidence</span><ul><li dir=\"auto\">“how-to tips” 3.6% vs 1.2%</li><li dir=\"auto\">Arabic posts 1.2× English</li></ul></div><div class=\"evc\" data-evc=\"theme-best\"><div class=\"evc-s\"><span class=\"rdl-l\">Data used</span><p><span dir=\"ltr\">2026-07-27 → 2026-11-08</span> · all imported data</p><p>GA4: 1,240 rows · Leads: 31 rows</p><p dir=\"auto\">Sources: GA4 export · Leads export</p></div><div class=\"evc-s\"><span class=\"rdl-l\">Calculation</span><ul><li dir=\"auto\">0.4% = 5 ÷ 1,240</li><li dir=\"auto\">average 1.1% = 212 ÷ 19,280</li></ul></div><div class=\"evc-s\"><span class=\"rdl-l\">Assumptions</span><ul><li dir=\"auto\">Enquiries are counted by the generate_lead key event</li></ul></div><div class=\"evc-s\"><span class=\"rdl-l\">Confidence</span><p><span class=\"cf cf-high\">High</span> <span dir=\"auto\">40 posts</span></p></div><p class=\"evc-eng\">Worked out by BrandPilot’s rules on the server from your data — not by an AI model.</p></div><div class=\"rdl-b rdl-act\"><span class=\"rdl-l\"><svg class=\"i flip\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/> <path d=\"m12 5 7 7-7 7\"/></svg>Recommended action</span><p dir=\"auto\">Point Organic Social posts at /pricing with one clear call to action</p></div><div class=\"rdl-meta\"><span><b>Measure success by</b>Enquiry rate from Organic Social</span><span><b>Objective affected</b>More enquiries</span></div><details class=\"rdl-more\"><summary>More detail</summary><p><b>Further data needed:</b> Two more weeks of GA4 data</p><div class=\"rdl-pr\"><b>Priority basis</b><span class=\"rdm\"><span>value</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"on\"></b></i><span class=\"vh\">3/3</span></span><span class=\"rdm\"><span>evidence</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"\"></b></i><span class=\"vh\">2/3</span></span><span class=\"rdm\"><span>urgency</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"\"></b></i><span class=\"vh\">2/3</span></span><span class=\"rdm\"><span>effort</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"\"></b><b class=\"\"></b></i><span class=\"vh\">1/3</span></span></div></details></div>"
+ },
+ {
+  "fn": "recDL",
+  "in": [
+   "ar",
+   {
+    "id": "ch-leak",
+    "kind": "weak",
+    "cls": "interp",
+    "title": "Organic Social brings visits but few enquiries",
+    "why": "It has 22% of visits and an enquiry rate under half the site average.",
+    "action": "Point Organic Social posts at /pricing with one clear call to action",
+    "ev": [
+     "Organic Social: 1,240 visits, 0.4% enquiry rate — https://example.com/report",
+     "Site average 1.1%",
+     "Site average 1.1%",
+     "Mobile 62% of visits"
+    ],
+    "metric": "Enquiry rate from Organic Social",
+    "obj": "More enquiries",
+    "need": "Two more weeks of GA4 data",
+    "v": 3,
+    "e": 2,
+    "f": 1,
+    "u": 2,
+    "conf": "med",
+    "confidence": {
+     "level": "med",
+     "why": "Medium: 4 weeks of data, one channel"
+    },
+    "period": {
+     "from": "2026-10-12",
+     "to": "2026-11-08",
+     "range": "28"
+    },
+    "rows": {
+     "ga4": 1240,
+     "meta": null,
+     "leads": 31
+    },
+    "sources": [
+     "GA4 export",
+     "Leads export"
+    ],
+    "calc": [
+     "0.4% = 5 ÷ 1,240",
+     "average 1.1% = 212 ÷ 19,280"
+    ],
+    "assumptions": [
+     "Enquiries are counted by the generate_lead key event"
+    ]
+   },
+   1
+  ],
+  "out": "<div class=\"rdl\"><div class=\"rdl-b rdl-ev\"><span class=\"rdl-l\"><svg class=\"i\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"/> <path d=\"M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"/></svg>الدليل</span><ul><li dir=\"auto\"><bdi>Organic Social: 1,240 visits, 0.4% enquiry rate</bdi></li><li dir=\"auto\"><bdi>Site average 1.1%</bdi></li></ul><details class=\"rdl-evm\"><summary>اعرض الكل (3)</summary><ul><li dir=\"auto\"><bdi>Mobile 62% of visits</bdi></li></ul></details></div><div class=\"evc\" data-evc=\"ch-leak\"><div class=\"evc-s\"><span class=\"rdl-l\">البيانات المستخدمة</span><p><span dir=\"ltr\">2026-10-12 → 2026-11-08</span> · آخر 28 يوماً</p><p>GA4: 1,240 صف · العملاء المحتملون: 31 صف</p><p dir=\"auto\">المصادر: GA4 export · Leads export</p></div><div class=\"evc-s\"><span class=\"rdl-l\">الحساب</span><ul><li dir=\"auto\"><bdi>0.4% = 5 ÷ 1,240</bdi></li><li dir=\"auto\"><bdi>average 1.1% = 212 ÷ 19,280</bdi></li></ul></div><div class=\"evc-s\"><span class=\"rdl-l\">الافتراضات</span><ul><li dir=\"auto\"><bdi>Enquiries are counted by the generate_lead key event</bdi></li></ul></div><div class=\"evc-s\"><span class=\"rdl-l\">الثقة</span><p><span class=\"cf cf-med\">متوسطة</span> <span dir=\"auto\">4 weeks of data, one channel</span></p></div><p class=\"evc-eng\">حسبته قواعد BrandPilot على الخادم من بياناتك — وليس نموذج ذكاء اصطناعي.</p></div><div class=\"rdl-meta\"><span><b>يُقاس النجاح بـ</b>Enquiry rate from Organic Social</span><span><b>الهدف المتأثر</b>More enquiries</span></div><details class=\"rdl-more\"><summary>تفاصيل أكثر</summary><p><b>بيانات إضافية مطلوبة:</b> Two more weeks of GA4 data</p><div class=\"rdl-pr\"><b>أساس الأولوية</b><span class=\"rdm\"><span>القيمة</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"on\"></b></i><span class=\"vh\">3/3</span></span><span class=\"rdm\"><span>الدليل</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"\"></b></i><span class=\"vh\">2/3</span></span><span class=\"rdm\"><span>الإلحاح</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"\"></b></i><span class=\"vh\">2/3</span></span><span class=\"rdm\"><span>الجهد</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"\"></b><b class=\"\"></b></i><span class=\"vh\">1/3</span></span></div></details></div>"
+ },
+ {
+  "fn": "recDL",
+  "in": [
+   "ar",
+   {
+    "id": "ch-leak",
+    "kind": "weak",
+    "cls": "interp",
+    "title": "Organic Social brings visits but few enquiries",
+    "why": "It has 22% of visits and an enquiry rate under half the site average.",
+    "action": "Point Organic Social posts at /pricing with one clear call to action",
+    "ev": [
+     "Organic Social: 1,240 visits, 0.4% enquiry rate — https://example.com/report",
+     "Site average 1.1%",
+     "Site average 1.1%",
+     "Mobile 62% of visits"
+    ],
+    "metric": "Enquiry rate from Organic Social",
+    "obj": "More enquiries",
+    "need": "Two more weeks of GA4 data",
+    "v": 3,
+    "e": 2,
+    "f": 1,
+    "u": 2,
+    "conf": "med",
+    "confidence": {
+     "level": "med",
+     "why": "Medium: 4 weeks of data, one channel"
+    },
+    "period": {
+     "from": "2026-10-12",
+     "to": "2026-11-08",
+     "range": "28"
+    },
+    "rows": {
+     "ga4": 1240,
+     "meta": null,
+     "leads": 31
+    },
+    "sources": [
+     "GA4 export",
+     "Leads export"
+    ],
+    "calc": [
+     "0.4% = 5 ÷ 1,240",
+     "average 1.1% = 212 ÷ 19,280"
+    ],
+    "assumptions": [
+     "Enquiries are counted by the generate_lead key event"
+    ]
+   },
+   0
+  ],
+  "out": "<div class=\"rdl\"><div class=\"rdl-b rdl-ev\"><span class=\"rdl-l\"><svg class=\"i\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"/> <path d=\"M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"/></svg>الدليل</span><ul><li dir=\"auto\"><bdi>Organic Social: 1,240 visits, 0.4% enquiry rate</bdi></li><li dir=\"auto\"><bdi>Site average 1.1%</bdi></li></ul><details class=\"rdl-evm\"><summary>اعرض الكل (3)</summary><ul><li dir=\"auto\"><bdi>Mobile 62% of visits</bdi></li></ul></details></div><div class=\"evc\" data-evc=\"ch-leak\"><div class=\"evc-s\"><span class=\"rdl-l\">البيانات المستخدمة</span><p><span dir=\"ltr\">2026-10-12 → 2026-11-08</span> · آخر 28 يوماً</p><p>GA4: 1,240 صف · العملاء المحتملون: 31 صف</p><p dir=\"auto\">المصادر: GA4 export · Leads export</p></div><div class=\"evc-s\"><span class=\"rdl-l\">الحساب</span><ul><li dir=\"auto\"><bdi>0.4% = 5 ÷ 1,240</bdi></li><li dir=\"auto\"><bdi>average 1.1% = 212 ÷ 19,280</bdi></li></ul></div><div class=\"evc-s\"><span class=\"rdl-l\">الافتراضات</span><ul><li dir=\"auto\"><bdi>Enquiries are counted by the generate_lead key event</bdi></li></ul></div><div class=\"evc-s\"><span class=\"rdl-l\">الثقة</span><p><span class=\"cf cf-med\">متوسطة</span> <span dir=\"auto\">4 weeks of data, one channel</span></p></div><p class=\"evc-eng\">حسبته قواعد BrandPilot على الخادم من بياناتك — وليس نموذج ذكاء اصطناعي.</p></div><div class=\"rdl-b rdl-act\"><span class=\"rdl-l\"><svg class=\"i flip\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/> <path d=\"m12 5 7 7-7 7\"/></svg>الإجراء الموصى به</span><p dir=\"auto\"><bdi>Point Organic Social posts at /pricing with one clear call to action</bdi></p></div><div class=\"rdl-meta\"><span><b>يُقاس النجاح بـ</b>Enquiry rate from Organic Social</span><span><b>الهدف المتأثر</b>More enquiries</span></div><details class=\"rdl-more\"><summary>تفاصيل أكثر</summary><p><b>بيانات إضافية مطلوبة:</b> Two more weeks of GA4 data</p><div class=\"rdl-pr\"><b>أساس الأولوية</b><span class=\"rdm\"><span>القيمة</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"on\"></b></i><span class=\"vh\">3/3</span></span><span class=\"rdm\"><span>الدليل</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"\"></b></i><span class=\"vh\">2/3</span></span><span class=\"rdm\"><span>الإلحاح</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"\"></b></i><span class=\"vh\">2/3</span></span><span class=\"rdm\"><span>الجهد</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"\"></b><b class=\"\"></b></i><span class=\"vh\">1/3</span></span></div></details></div>"
+ },
+ {
+  "fn": "recDL",
+  "in": [
+   "ar",
+   {
+    "id": "no-track",
+    "kind": "weak",
+    "cls": "interp",
+    "title": "Organic Social brings visits but few enquiries",
+    "why": "It has 22% of visits and an enquiry rate under half the site average.",
+    "action": "Point Organic Social posts at /pricing with one clear call to action",
+    "ev": [
+     "No key events in GA4"
+    ],
+    "metric": "Enquiry rate from Organic Social",
+    "obj": "More enquiries",
+    "need": "Two more weeks of GA4 data",
+    "v": 3,
+    "e": 2,
+    "f": 1,
+    "u": 2,
+    "conf": "low",
+    "period": null,
+    "rows": {},
+    "sources": [],
+    "calc": [],
+    "assumptions": []
+   },
+   1
+  ],
+  "out": "<div class=\"rdl\"><div class=\"rdl-b rdl-ev\"><span class=\"rdl-l\"><svg class=\"i\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"/> <path d=\"M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"/></svg>الدليل</span><ul><li dir=\"auto\"><bdi>No key events in GA4</bdi></li></ul></div><div class=\"rdl-meta\"><span><b>يُقاس النجاح بـ</b>Enquiry rate from Organic Social</span><span><b>الهدف المتأثر</b>More enquiries</span><span><b>الثقة</b><span class=\"cf cf-low\">منخفضة</span></span></div><details class=\"rdl-more\"><summary>تفاصيل أكثر</summary><p><b>بيانات إضافية مطلوبة:</b> Two more weeks of GA4 data</p><div class=\"rdl-pr\"><b>أساس الأولوية</b><span class=\"rdm\"><span>القيمة</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"on\"></b></i><span class=\"vh\">3/3</span></span><span class=\"rdm\"><span>الدليل</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"\"></b></i><span class=\"vh\">2/3</span></span><span class=\"rdm\"><span>الإلحاح</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"\"></b></i><span class=\"vh\">2/3</span></span><span class=\"rdm\"><span>الجهد</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"\"></b><b class=\"\"></b></i><span class=\"vh\">1/3</span></span></div></details></div>"
+ },
+ {
+  "fn": "recDL",
+  "in": [
+   "ar",
+   {
+    "id": "no-track",
+    "kind": "weak",
+    "cls": "interp",
+    "title": "Organic Social brings visits but few enquiries",
+    "why": "It has 22% of visits and an enquiry rate under half the site average.",
+    "action": "Point Organic Social posts at /pricing with one clear call to action",
+    "ev": [
+     "No key events in GA4"
+    ],
+    "metric": "Enquiry rate from Organic Social",
+    "obj": "More enquiries",
+    "need": "Two more weeks of GA4 data",
+    "v": 3,
+    "e": 2,
+    "f": 1,
+    "u": 2,
+    "conf": "low",
+    "period": null,
+    "rows": {},
+    "sources": [],
+    "calc": [],
+    "assumptions": []
+   },
+   0
+  ],
+  "out": "<div class=\"rdl\"><div class=\"rdl-b rdl-ev\"><span class=\"rdl-l\"><svg class=\"i\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"/> <path d=\"M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"/></svg>الدليل</span><ul><li dir=\"auto\"><bdi>No key events in GA4</bdi></li></ul></div><div class=\"rdl-b rdl-act\"><span class=\"rdl-l\"><svg class=\"i flip\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/> <path d=\"m12 5 7 7-7 7\"/></svg>الإجراء الموصى به</span><p dir=\"auto\"><bdi>Point Organic Social posts at /pricing with one clear call to action</bdi></p></div><div class=\"rdl-meta\"><span><b>يُقاس النجاح بـ</b>Enquiry rate from Organic Social</span><span><b>الهدف المتأثر</b>More enquiries</span><span><b>الثقة</b><span class=\"cf cf-low\">منخفضة</span></span></div><details class=\"rdl-more\"><summary>تفاصيل أكثر</summary><p><b>بيانات إضافية مطلوبة:</b> Two more weeks of GA4 data</p><div class=\"rdl-pr\"><b>أساس الأولوية</b><span class=\"rdm\"><span>القيمة</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"on\"></b></i><span class=\"vh\">3/3</span></span><span class=\"rdm\"><span>الدليل</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"\"></b></i><span class=\"vh\">2/3</span></span><span class=\"rdm\"><span>الإلحاح</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"\"></b></i><span class=\"vh\">2/3</span></span><span class=\"rdm\"><span>الجهد</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"\"></b><b class=\"\"></b></i><span class=\"vh\">1/3</span></span></div></details></div>"
+ },
+ {
+  "fn": "recDL",
+  "in": [
+   "ar",
+   {
+    "id": "theme-best",
+    "kind": "weak",
+    "cls": "interp",
+    "title": "Organic Social brings visits but few enquiries",
+    "why": "It has 22% of visits and an enquiry rate under half the site average.",
+    "action": "Point Organic Social posts at /pricing with one clear call to action",
+    "ev": [
+     "“how-to tips” 3.6% vs 1.2% — https://x.y/z%20a",
+     "Arabic posts 1.2× English"
+    ],
+    "metric": "Enquiry rate from Organic Social",
+    "obj": "More enquiries",
+    "need": "Two more weeks of GA4 data",
+    "v": 3,
+    "e": 2,
+    "f": 1,
+    "u": 2,
+    "conf": "high",
+    "confidence": {
+     "level": "high",
+     "why": "High: 40 posts"
+    },
+    "period": {
+     "from": "2026-07-27",
+     "to": "2026-11-08",
+     "range": "all"
+    },
+    "rows": {
+     "ga4": 1240,
+     "meta": null,
+     "leads": 31
+    },
+    "sources": [
+     "GA4 export",
+     "Leads export"
+    ],
+    "calc": [
+     "0.4% = 5 ÷ 1,240",
+     "average 1.1% = 212 ÷ 19,280"
+    ],
+    "assumptions": [
+     "Enquiries are counted by the generate_lead key event"
+    ]
+   },
+   1
+  ],
+  "out": "<div class=\"rdl\"><div class=\"rdl-b rdl-ev\"><span class=\"rdl-l\"><svg class=\"i\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"/> <path d=\"M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"/></svg>الدليل</span><ul><li dir=\"auto\">“<bdi>how-to tips</bdi>” <bdi>3.6% vs 1.2%</bdi></li><li dir=\"auto\"><bdi>Arabic posts 1.2× English</bdi></li></ul></div><div class=\"evc\" data-evc=\"theme-best\"><div class=\"evc-s\"><span class=\"rdl-l\">البيانات المستخدمة</span><p><span dir=\"ltr\">2026-07-27 → 2026-11-08</span> · كل البيانات المستوردة</p><p>GA4: 1,240 صف · العملاء المحتملون: 31 صف</p><p dir=\"auto\">المصادر: GA4 export · Leads export</p></div><div class=\"evc-s\"><span class=\"rdl-l\">الحساب</span><ul><li dir=\"auto\"><bdi>0.4% = 5 ÷ 1,240</bdi></li><li dir=\"auto\"><bdi>average 1.1% = 212 ÷ 19,280</bdi></li></ul></div><div class=\"evc-s\"><span class=\"rdl-l\">الافتراضات</span><ul><li dir=\"auto\"><bdi>Enquiries are counted by the generate_lead key event</bdi></li></ul></div><div class=\"evc-s\"><span class=\"rdl-l\">الثقة</span><p><span class=\"cf cf-high\">عالية</span> <span dir=\"auto\">40 posts</span></p></div><p class=\"evc-eng\">حسبته قواعد BrandPilot على الخادم من بياناتك — وليس نموذج ذكاء اصطناعي.</p></div><div class=\"rdl-meta\"><span><b>يُقاس النجاح بـ</b>Enquiry rate from Organic Social</span><span><b>الهدف المتأثر</b>More enquiries</span></div><details class=\"rdl-more\"><summary>تفاصيل أكثر</summary><p><b>بيانات إضافية مطلوبة:</b> Two more weeks of GA4 data</p><div class=\"rdl-pr\"><b>أساس الأولوية</b><span class=\"rdm\"><span>القيمة</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"on\"></b></i><span class=\"vh\">3/3</span></span><span class=\"rdm\"><span>الدليل</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"\"></b></i><span class=\"vh\">2/3</span></span><span class=\"rdm\"><span>الإلحاح</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"\"></b></i><span class=\"vh\">2/3</span></span><span class=\"rdm\"><span>الجهد</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"\"></b><b class=\"\"></b></i><span class=\"vh\">1/3</span></span></div></details></div>"
+ },
+ {
+  "fn": "recDL",
+  "in": [
+   "ar",
+   {
+    "id": "theme-best",
+    "kind": "weak",
+    "cls": "interp",
+    "title": "Organic Social brings visits but few enquiries",
+    "why": "It has 22% of visits and an enquiry rate under half the site average.",
+    "action": "Point Organic Social posts at /pricing with one clear call to action",
+    "ev": [
+     "“how-to tips” 3.6% vs 1.2% — https://x.y/z%20a",
+     "Arabic posts 1.2× English"
+    ],
+    "metric": "Enquiry rate from Organic Social",
+    "obj": "More enquiries",
+    "need": "Two more weeks of GA4 data",
+    "v": 3,
+    "e": 2,
+    "f": 1,
+    "u": 2,
+    "conf": "high",
+    "confidence": {
+     "level": "high",
+     "why": "High: 40 posts"
+    },
+    "period": {
+     "from": "2026-07-27",
+     "to": "2026-11-08",
+     "range": "all"
+    },
+    "rows": {
+     "ga4": 1240,
+     "meta": null,
+     "leads": 31
+    },
+    "sources": [
+     "GA4 export",
+     "Leads export"
+    ],
+    "calc": [
+     "0.4% = 5 ÷ 1,240",
+     "average 1.1% = 212 ÷ 19,280"
+    ],
+    "assumptions": [
+     "Enquiries are counted by the generate_lead key event"
+    ]
+   },
+   0
+  ],
+  "out": "<div class=\"rdl\"><div class=\"rdl-b rdl-ev\"><span class=\"rdl-l\"><svg class=\"i\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"/> <path d=\"M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"/></svg>الدليل</span><ul><li dir=\"auto\">“<bdi>how-to tips</bdi>” <bdi>3.6% vs 1.2%</bdi></li><li dir=\"auto\"><bdi>Arabic posts 1.2× English</bdi></li></ul></div><div class=\"evc\" data-evc=\"theme-best\"><div class=\"evc-s\"><span class=\"rdl-l\">البيانات المستخدمة</span><p><span dir=\"ltr\">2026-07-27 → 2026-11-08</span> · كل البيانات المستوردة</p><p>GA4: 1,240 صف · العملاء المحتملون: 31 صف</p><p dir=\"auto\">المصادر: GA4 export · Leads export</p></div><div class=\"evc-s\"><span class=\"rdl-l\">الحساب</span><ul><li dir=\"auto\"><bdi>0.4% = 5 ÷ 1,240</bdi></li><li dir=\"auto\"><bdi>average 1.1% = 212 ÷ 19,280</bdi></li></ul></div><div class=\"evc-s\"><span class=\"rdl-l\">الافتراضات</span><ul><li dir=\"auto\"><bdi>Enquiries are counted by the generate_lead key event</bdi></li></ul></div><div class=\"evc-s\"><span class=\"rdl-l\">الثقة</span><p><span class=\"cf cf-high\">عالية</span> <span dir=\"auto\">40 posts</span></p></div><p class=\"evc-eng\">حسبته قواعد BrandPilot على الخادم من بياناتك — وليس نموذج ذكاء اصطناعي.</p></div><div class=\"rdl-b rdl-act\"><span class=\"rdl-l\"><svg class=\"i flip\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/> <path d=\"m12 5 7 7-7 7\"/></svg>الإجراء الموصى به</span><p dir=\"auto\"><bdi>Point Organic Social posts at /pricing with one clear call to action</bdi></p></div><div class=\"rdl-meta\"><span><b>يُقاس النجاح بـ</b>Enquiry rate from Organic Social</span><span><b>الهدف المتأثر</b>More enquiries</span></div><details class=\"rdl-more\"><summary>تفاصيل أكثر</summary><p><b>بيانات إضافية مطلوبة:</b> Two more weeks of GA4 data</p><div class=\"rdl-pr\"><b>أساس الأولوية</b><span class=\"rdm\"><span>القيمة</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"on\"></b></i><span class=\"vh\">3/3</span></span><span class=\"rdm\"><span>الدليل</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"\"></b></i><span class=\"vh\">2/3</span></span><span class=\"rdm\"><span>الإلحاح</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"on\"></b><b class=\"\"></b></i><span class=\"vh\">2/3</span></span><span class=\"rdm\"><span>الجهد</span><i aria-hidden=\"true\"><b class=\"on\"></b><b class=\"\"></b><b class=\"\"></b></i><span class=\"vh\">1/3</span></span></div></details></div>"
+ },
+ {
+  "fn": "mkTask",
+  "in": [
+   "en",
+   "fixtures",
+   {
+    "title": "Fix the mobile path",
+    "action": "Shorten the form",
+    "metric": "Mobile enquiry rate",
+    "rec": "mobile-gap"
+   }
+  ],
+  "out": {
+   "tasks": [
+    {
+     "id": "tmkorf98",
+     "status": "accepted",
+     "at": 1796637600000,
+     "src": "rules",
+     "base": {
+      "er": 0.013214011046633573,
+      "qr": 0.2980132450331126,
+      "end": "2026-10-18"
+     },
+     "title": "Fix the mobile path",
+     "action": "Shorten the form",
+     "metric": "Mobile enquiry rate",
+     "rec": "mobile-gap"
+    }
+   ],
+   "activity": [
+    {
+     "t": 1796637600000,
+     "type": "task",
+     "en": "Improvement task accepted: Fix the mobile path",
+     "ar": "تم قبول مهمة تحسين: Fix the mobile path"
+    }
+   ]
+  }
+ },
+ {
+  "fn": "mkTask",
+  "in": [
+   "ar",
+   "fixtures",
+   {
+    "title": "Fix the mobile path",
+    "action": "Shorten the form",
+    "metric": "Mobile enquiry rate",
+    "rec": "mobile-gap"
+   }
+  ],
+  "out": {
+   "tasks": [
+    {
+     "id": "tmkorf98",
+     "status": "accepted",
+     "at": 1796637600000,
+     "src": "rules",
+     "base": {
+      "er": 0.013214011046633573,
+      "qr": 0.2980132450331126,
+      "end": "2026-10-18"
+     },
+     "title": "Fix the mobile path",
+     "action": "Shorten the form",
+     "metric": "Mobile enquiry rate",
+     "rec": "mobile-gap"
+    }
+   ],
+   "activity": [
+    {
+     "t": 1796637600000,
+     "type": "task",
+     "en": "Improvement task accepted: Fix the mobile path",
+     "ar": "تم قبول مهمة تحسين: Fix the mobile path"
+    }
+   ]
+  }
+ },
+ {
+  "fn": "mkTask",
+  "in": [
+   "en",
+   "empty",
+   {
+    "title": "Add a source",
+    "action": "Paste your about page",
+    "metric": "Facts approved"
+   }
+  ],
+  "out": {
+   "tasks": [
+    {
+     "id": "tmkorf98",
+     "status": "accepted",
+     "at": 1796637600000,
+     "src": "rules",
+     "base": {
+      "er": null,
+      "qr": null,
+      "end": ""
+     },
+     "title": "Add a source",
+     "action": "Paste your about page",
+     "metric": "Facts approved"
+    }
+   ],
+   "activity": [
+    {
+     "t": 1796637600000,
+     "type": "task",
+     "en": "Improvement task accepted: Add a source",
+     "ar": "تم قبول مهمة تحسين: Add a source"
+    }
+   ]
+  }
+ }
+]

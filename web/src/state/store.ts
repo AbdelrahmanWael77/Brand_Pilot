@@ -2,7 +2,8 @@ import { create } from 'zustand';
 import * as ep from '../api/endpoints.ts';
 import type { User } from '../api/endpoints.ts';
 import { ApiError, setUnauthorizedHandler } from '../api/client.ts';
-import { applyDocumentLang, loadPrefs, pick, savePrefs, type Lang } from '../i18n/lang.ts';
+import { applyDocumentLang, loadPrefs, pick, savePrefs, type Lang, type Range } from '../i18n/lang.ts';
+import { impSig } from '../lib/dataParse.ts';
 import { applyDowngrade, companyBody, normalizeCompany, type Company } from './company.ts';
 import { createSync, type SaveStatus } from './sync.ts';
 import { createApprovalSync } from './approvals.ts';
@@ -27,6 +28,14 @@ export type AppState = {
   facts: Record<string, ApprovalEntry>;
   /** The server runs in demo mode (demo-only controls are shown). */
   demo: boolean;
+  /** A fingerprint of what the server holds for each company (the old SYNC.sent), for caches keyed by it. */
+  saved: Record<string, string>;
+  /** The chosen period ('28' by default), kept across reloads (the old S.ui.range). */
+  range: Range;
+  setRange(r: Range): void;
+  /** The Guide panel is open (kept across reloads). */
+  gdOpen: boolean;
+  setGdOpen(v: boolean): void;
   /** Why start-up failed: the server could not be reached, or it answered with an error. */
   bootError: 'network' | 'other';
   bootstrap(): Promise<void>;
@@ -66,6 +75,7 @@ export const useApp = create<AppState>()((set, get) => {
     },
     onFail: (kind) => set({ notice: say(kind === 'too_large' ? SAVE_TOO_LARGE : SAVE_RETRY) }),
     onSaved: (id) => { void approvals(id); },
+    onSent: (id, body) => set({ saved: { ...get().saved, [id]: impSig(body) } }),
     onDowngrade: (id, ids) => {
       const c = get().companies[id];
       if (!c) return;
@@ -104,7 +114,7 @@ export const useApp = create<AppState>()((set, get) => {
     import.meta.hot?.dispose(() => document.removeEventListener('visibilitychange', onHide));
   }
 
-  const remember = () => savePrefs({ lang: get().lang, active: get().active });
+  const remember = () => savePrefs({ lang: get().lang, active: get().active, range: get().range, gdOpen: get().gdOpen });
   const signedOut = { user: null, companies: {}, order: [], boot: 'signedOut' as const, signOutBlocked: false };
 
   return {
@@ -113,6 +123,9 @@ export const useApp = create<AppState>()((set, get) => {
     order: [],
     active: prefs.active,
     lang: prefs.lang,
+    saved: {},
+    range: prefs.range,
+    gdOpen: prefs.gdOpen,
     saveStatus: 'idle',
     notice: null,
     signOutBlocked: false,
@@ -147,6 +160,7 @@ export const useApp = create<AppState>()((set, get) => {
           fresh = normalizeCompany({ name });
           fresh.id = row.id;
           companies[row.id] = fresh;
+          sync.markSent(row.id, ''); // as the old createCo: the server holds an empty company
           order.push(row.id);
         }
         const resend = kept.filter((c) => companies[c.id]);
@@ -214,6 +228,7 @@ export const useApp = create<AppState>()((set, get) => {
       }
       const c = normalizeCompany({ name });
       c.id = row.id;
+      sync.markSent(row.id, '');
       set({ companies: { ...get().companies, [row.id]: c }, order: [...get().order, row.id], active: row.id });
       remember();
       sync.schedule(c);
@@ -238,6 +253,16 @@ export const useApp = create<AppState>()((set, get) => {
 
     saveNow() {
       return sync.flush();
+    },
+
+    setRange(range) {
+      set({ range });
+      remember();
+    },
+
+    setGdOpen(gdOpen) {
+      set({ gdOpen });
+      remember();
     },
   };
 });

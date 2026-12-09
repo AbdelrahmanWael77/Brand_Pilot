@@ -21,17 +21,17 @@ test('applyDocumentLang sets dir and lang', () => {
 
 test('loadPrefs falls back to the old page language key', () => {
   localStorage.setItem('brandpilot.lang', 'ar');
-  expect(loadPrefs()).toEqual({ lang: 'ar', active: '' });
+  expect(loadPrefs()).toEqual({ lang: 'ar', active: '', range: '28', gdOpen: false });
 });
 
 test('loadPrefs defaults to English with no saved prefs, and ignores a broken value', () => {
-  expect(loadPrefs()).toEqual({ lang: 'en', active: '' });
+  expect(loadPrefs()).toEqual({ lang: 'en', active: '', range: '28', gdOpen: false });
   localStorage.setItem('brandpilot.app.v1', '{not json');
-  expect(loadPrefs()).toEqual({ lang: 'en', active: '' });
+  expect(loadPrefs()).toEqual({ lang: 'en', active: '', range: '28', gdOpen: false });
 });
 
 test('savePrefs then loadPrefs round-trips', () => {
-  savePrefs({ lang: 'ar', active: 'c1' });
-  expect(JSON.parse(localStorage.getItem('brandpilot.app.v1')!)).toEqual({ lang: 'ar', active: 'c1' });
-  expect(loadPrefs()).toEqual({ lang: 'ar', active: 'c1' });
+  savePrefs({ lang: 'ar', active: 'c1', range: '90', gdOpen: true });
+  expect(JSON.parse(localStorage.getItem('brandpilot.app.v1')!)).toEqual({ lang: 'ar', active: 'c1', range: '90', gdOpen: true });
+  expect(loadPrefs()).toEqual({ lang: 'ar', active: 'c1', range: '90', gdOpen: true });
 });

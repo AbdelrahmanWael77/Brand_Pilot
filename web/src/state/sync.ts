@@ -12,6 +12,8 @@ export type SyncDeps = {
   onFail?(kind: SaveFailure): void;
   /** after each successful PUT of a company (the old page ran decSync here) */
   onSaved?(id: string): void;
+  /** whenever the body the server holds for a company is known (after a PUT, or from loading it) */
+  onSent?(id: string, body: string): void;
 };
 
 const DEBOUNCE_MS = 800;
@@ -45,6 +47,7 @@ export function createSync(deps: SyncDeps) {
   };
   const done = (id: string, c: Company, body: string) => {
     sent.set(id, body);
+    deps.onSent?.(id, body);
     if (pending.get(id) === c) pending.delete(id);
   };
 
@@ -135,6 +138,7 @@ export function createSync(deps: SyncDeps) {
     /** What the server already holds for this company (set after loading it), so an unchanged company is not re-sent. */
     markSent(id: string, body: string): void {
       sent.set(id, body);
+      deps.onSent?.(id, body);
     },
     /** Stop the retry timer (the session is gone); the queue is kept. */
     stop(): void {

@@ -95,3 +95,10 @@ export const canvaOff = (id: string) => api<{ ok: true }>('DELETE', I(id, 'canva
 export type ThemeSuggestion = { id: string; theme: string | null; why?: string; confidence?: string };
 export const suggestThemes = (id: string, body: { lang: 'en' | 'ar'; posts: { id: string; text: string }[] }) =>
   api<{ suggestions: ThemeSuggestion[]; needs?: 'themes'; dropped?: number; model?: string }>('POST', `/api/companies/${encodeURIComponent(id)}/data/meta/suggest-themes`, body, { timeoutMs: 150000 });
+
+/* ---- Recommendations (the server audit) and the track record ---- */
+export type AuditItem = import('../ui/Evidence.tsx').AuditItem;
+export const getAudit = (id: string, range: string, lang: 'en' | 'ar') =>
+  api<{ items: AuditItem[]; period?: { from: string; to: string } | null; synthetic?: boolean }>('GET', `/api/companies/${encodeURIComponent(id)}/audit?range=${encodeURIComponent(range)}&lang=${lang}`);
+export const postTrack = (id: string, body: { recId: string; kind: 'task' | 'campaign'; ref: string; range: string }) =>
+  api<{ step: unknown }>('POST', `/api/companies/${encodeURIComponent(id)}/track`, body);

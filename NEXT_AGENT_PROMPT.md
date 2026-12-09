@@ -1,3 +1,5 @@
+> 2026-12-09: Plan 4 running natively (ledger .superpowers/sdd/2026-12-09-refactor-plan4-home/progress.md). Task 1 done; next Task 2.
+
 > 2026-12-09 (owner): NO backend refactor yet — Plan 9 is written but must not be started until the owner asks. Frontend plans (4, 5, 6, 7A, 7B, 7C, 8) come first.
 
 > 2026-12-09: ALL remaining plans written — roadmap docs/superpowers/plans/2026-12-09-refactor-roadmap.md (Plans 4, 5, 6, 7A, 7B, 7C, 8, 9 + maps). Waiting for the owner's review; then implement one by one in roadmap order (owner's choice of execution method). Do not merge into dev.
