@@ -48,6 +48,8 @@ export type AppState = {
   setActive(id: string): void;
   setLang(lang: Lang): void;
   newCompany(): Promise<void>;
+  /** Creates a company on the server, lets init fill it, makes it active and saves it; its id, or null on failure. */
+  addCompany(name: string, init?: (c: Company) => void): Promise<string | null>;
   /** quiet: the change only clears recorded decisions — saved without another approval round */
   updateCompany(id: string, recipe: (c: Company) => void, opts?: { quiet?: boolean }): void;
   clearNotice(): void;
@@ -218,20 +220,25 @@ export const useApp = create<AppState>()((set, get) => {
     },
 
     async newCompany() {
-      const name = pick(get().lang, 'New company', 'شركة جديدة');
+      await get().addCompany(pick(get().lang, 'New company', 'شركة جديدة'));
+    },
+
+    async addCompany(name, init) {
       let row;
       try {
         row = await ep.createCompany(name);
       } catch {
         set({ notice: pick(get().lang, 'Could not create the company. Please try again.', 'تعذّر إنشاء الشركة. حاول مجدداً.') });
-        return;
+        return null;
       }
       const c = normalizeCompany({ name });
       c.id = row.id;
+      init?.(c);
       sync.markSent(row.id, '');
       set({ companies: { ...get().companies, [row.id]: c }, order: [...get().order, row.id], active: row.id });
       remember();
       sync.schedule(c);
+      return row.id;
     },
 
     updateCompany(id, recipe, opts) {

@@ -3,6 +3,7 @@ import { useBidi } from '../ui/bidi.ts';
 import { FLOW, curCamp } from '../lib/flow.ts';
 import { inSetup } from '../lib/home.ts';
 import { GuideButton, GuidePanel } from './Guide.tsx';
+import { CommandMenu } from './CommandMenu.tsx';
 import { Outlet, useLocation, useNavigate } from 'react-router';
 import { useApp } from '../state/store.ts';
 import { useL } from '../i18n/useL.ts';
@@ -148,6 +149,7 @@ export function Shell() {
           <b className="wgoal wgm">{section ? L(section.en, section.ar) : ''}</b>
           <span className="sp"></span>
           {guideOn && <GuideButton open={gdOpen} demo={!!company?.demo} L={L} onToggle={toggleGuide} />}
+          {company && <CommandMenu L={L} />}
           <button className="wlang" lang={s.lang === 'ar' ? 'en' : 'ar'} onClick={() => s.setLang(s.lang === 'ar' ? 'en' : 'ar')}>
             <Icon name="globe" size={17} /><span>{s.lang === 'ar' ? 'English' : 'العربية'}</span>
           </button>
