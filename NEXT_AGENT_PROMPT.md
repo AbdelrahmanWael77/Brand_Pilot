@@ -1,4 +1,4 @@
-> 2026-12-09: Plan 4 running natively (ledger .superpowers/sdd/2026-12-09-refactor-plan4-home/progress.md). Tasks 1–2 done (+ ESLint); next Task 3.
+> 2026-12-09: Plan 4 running natively (ledger .superpowers/sdd/2026-12-09-refactor-plan4-home/progress.md). Tasks 1–3 done (+ ESLint); next Task 4.
 
 > 2026-12-09 (owner): NO backend refactor yet — Plan 9 is written but must not be started until the owner asks. Frontend plans (4, 5, 6, 7A, 7B, 7C, 8) come first.
 

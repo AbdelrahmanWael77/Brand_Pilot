@@ -94,6 +94,7 @@ test('Arabic labels when lang is ar', () => {
   show();
   expect(screen.getByRole('button', { name: 'الرئيسية' })).toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'الخطوات التالية' })).toBeInTheDocument();
+  show('/director');
   expect(screen.getByTestId('not-moved')).toHaveTextContent('تنتقل هذه الشاشة إلى التطبيق الجديد في خطوة لاحقة.');
 });
 
@@ -108,13 +109,13 @@ test('a screen not moved yet links to the current app', () => {
 test('an unknown route goes Home', () => {
   ready();
   show('/nowhere');
-  expect(screen.getByTestId('not-moved')).toHaveAttribute('data-view', 'dash');
+  expect(document.querySelector('main')).toHaveAttribute('data-view', 'dash');
 });
 
 test('save status is shown', () => {
   ready({ saveStatus: 'error' });
   show();
-  expect(screen.getByRole('status')).toHaveTextContent("Couldn't save");
+  expect(document.querySelector('.gs-foot [role=status]')).toHaveTextContent("Couldn't save");
 });
 
 test('a notice is shown and can be dismissed', async () => {

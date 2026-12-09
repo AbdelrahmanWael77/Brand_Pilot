@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { useBidi } from '../ui/bidi.ts';
 import { Outlet, useLocation, useNavigate } from 'react-router';
 import { useApp } from '../state/store.ts';
@@ -20,6 +20,17 @@ export function Shell() {
   const seg = loc.pathname.split('/')[1];
   const v: View = isView(seg) ? seg : 'dash';
   const go = (to: View) => { setOpen(false); nav(to === 'dash' ? '/' : '/' + to); };
+  /* moving to a screen marks it visited for the company (the old A.go: c.visits[v] = 1, read by the Guide); the
+     screen you land on is not marked, as the old page restored it without go() */
+  const landed = useRef(true);
+  const visit = useEffectEvent((view: View) => {
+    const st = useApp.getState(), co = st.companies[st.active];
+    if (co && !(co.visits as Record<string, number> | undefined)?.[view]) st.updateCompany(co.id, (x) => { x.visits = { ...((x.visits as Record<string, number>) || {}), [view]: 1 }; });
+  });
+  useEffect(() => {
+    if (landed.current) { landed.current = false; return; }
+    visit(v);
+  }, [v]);
   const cur = (on: boolean) => (on ? ({ 'aria-current': 'page' } as const) : {});
   const section = navOf(v);
   const save = { idle: '', saving: L('Saving…', 'جارٍ الحفظ…'), saved: L('Saved', 'تم الحفظ'), error: L("Couldn't save", 'تعذّر الحفظ') }[s.saveStatus];

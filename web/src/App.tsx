@@ -11,6 +11,7 @@ import { isView } from './shell/nav.ts';
 import { KnowScreen } from './screens/Know/KnowScreen.tsx';
 import { SourcesScreen } from './screens/Sources/SourcesScreen.tsx';
 import { DataScreen } from './screens/Data/DataScreen.tsx';
+import { HomeScreen } from './screens/Home/HomeScreen.tsx';
 import { Toasts } from './ui/Toasts.tsx';
 import { AskBox } from './ui/ask.tsx';
 
@@ -51,7 +52,7 @@ export default function App() {
           <Route path="/login" element={<Navigate to="/" replace />} />
           <Route path="/register" element={<Navigate to="/" replace />} />
           <Route element={<Shell />}>
-            <Route index element={<NotMovedYet view="dash" />} />
+            <Route index element={<HomeScreen />} />
             <Route path=":view" element={<ViewRoute />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />

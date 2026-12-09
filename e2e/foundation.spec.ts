@@ -9,7 +9,7 @@ test('foundation: register, company, Arabic, reload, sign out', async ({ page, r
   // Signed in: the main menu, and the first company created for the user in the account card.
   await expect(page.getByRole('navigation', { name: 'Main menu' })).toBeVisible();
   await expect(page.getByLabel('Account and company')).toContainText('My company');
-  await expect(page.getByTestId('not-moved')).toBeVisible();
+  await expect(page.locator('main')).toHaveAttribute('data-view', 'dash');
 
   // The fonts ship with the app (no font service): they load from /vendor/fonts under /app too.
   const fontLoaded = await page.evaluate(async () => {
