@@ -600,7 +600,7 @@ main{max-width:1320px;padding-top:28px}
 .ck-f span{display:inline-flex;gap:4px;align-items:center}
 /* fact triage */
 .find.kf{outline:2px solid var(--ink);outline-offset:2px;box-shadow:var(--lift)}
-.find.flash{animation:flash 1.6s var(--ease)}
+.find.flash,.kr.flash{animation:flash 1.6s var(--ease)}
 @keyframes flash{0%,40%{background:var(--signal-soft)}100%{background:var(--surface)}}
 .kh{position:sticky;bottom:14px;z-index:6;margin:22px auto 0;width:max-content;max-width:100%;display:flex;gap:14px;flex-wrap:wrap;align-items:center;background:var(--ink);color:#E2E7EF;border-radius:99px;padding:8px 16px;font-size:12.5px;box-shadow:0 16px 36px -16px rgba(14,23,38,.6)}
 .kh kbd{background:#1D2B47;color:#fff;border-color:#45454F}

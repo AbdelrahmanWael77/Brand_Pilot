@@ -39,7 +39,7 @@ function useItems(q: string, L: L): Item[] {
   G(L('Audit findings', 'نتائج التقييم'), recsView(c.id, s.range, s.lang).items.map((x) => ({ t: x.title, m: KIND(x.kind, L), i: 'audit', run: () => go('audit') })));
   G(L('Knowledge', 'معلومات الشركة'), c.findings.filter((f) => f.status !== 'rejected' && f.type !== 'unknown' && f.text).map((f) => ({
     t: String(f.text), m: f.status === 'approved' ? L('Approved fact', 'حقيقة معتمدة') : L('Awaiting review', 'بانتظار المراجعة'), i: 'know',
-    run: () => { go('know'); setTimeout(() => flash(f.id), 50); },
+    run: () => { go('know'); flash(f.id); },
   })));
   const w = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
   if (!w.length) return out.filter((x) => x.g === goTo || x.g === acts || x.g === cos || x.g === camps);
@@ -49,10 +49,10 @@ function useItems(q: string, L: L): Item[] {
   return r;
 }
 
-/** ckFlash: brings a fact's row into view and highlights it. */
-function flash(id: string) {
-  const el = document.getElementById(id);
-  if (!el) return;
+/** ckFlash: brings a fact's Knowledge row into view and highlights it; waits (up to ~2 s) for Knowledge to render. */
+export function flash(id: string, tries = 40) {
+  const el = document.getElementById('kr-' + id);
+  if (!el) { if (tries > 0) setTimeout(() => flash(id, tries - 1), 50); return; }
   el.scrollIntoView?.({ block: 'center', behavior: matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   el.classList.add('flash');
 }

@@ -91,3 +91,13 @@ test('Arabic labels', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'ابحث أو انتقل إلى أي شيء' }));
   expect(screen.getByRole('dialog', { name: 'قائمة الأوامر' })).toBeInTheDocument();
 });
+
+test('flash (ckFlash) highlights the Knowledge row of the fact, even when it renders a moment later', async () => {
+    const { flash } = await import('./CommandMenu');
+    flash('f9');
+    const li = document.createElement('li'); li.className = 'kr'; li.id = 'kr-f9';
+    document.body.appendChild(li);
+    await new Promise((r) => setTimeout(r, 120));
+    expect(li.classList.contains('flash')).toBe(true);
+    li.remove();
+});
