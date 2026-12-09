@@ -82,7 +82,7 @@ test('in demo mode, Create FlowNest demo company makes a ready company', async (
   await userEvent.click(screen.getByRole('option', { name: /Create FlowNest demo company/ }));
   await waitFor(() => expect(useApp.getState().active).toBe('new1'));
   expect(useApp.getState().companies.new1.findings.some((f) => f.status === 'approved')).toBe(true);
-  expect(screen.getByTestId('where')).toHaveTextContent(/^\/$/);
+  await waitFor(() => expect(screen.getByTestId('where')).toHaveTextContent(/^\/$/));
 });
 
 test('Arabic labels', async () => {
