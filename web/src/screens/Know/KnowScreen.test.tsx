@@ -157,3 +157,14 @@ test('the Review-all dialog takes focus, closes on Escape and gives focus back',
   expect(screen.queryByRole('dialog')).toBeNull();
   expect(document.activeElement).toBe(opener);
 });
+
+test('owner review: the Project portfolio analysis card ends Company info', async () => {
+  const P = (id: string, text: string, status = 'approved') => ({ id, cat: 'projects', text, status, type: 'fact', by: 'rules' });
+  ready(normalizeCompany({ id: 'c1', name: 'Nile', findings: [P('p1', 'Rollout | Agencies | Boards | 2025 | Moved'), P('p2', 'Tracking | Agencies | Tasks | 2026 |', 'pending')] }));
+  show('/know');
+  const card = screen.getByRole('heading', { level: 2, name: 'Project portfolio analysis' }).closest('section') as HTMLElement;
+  expect(card).toHaveTextContent('Derived from 2 project entries in your company CV (1 approved). Only approved projects are cited in campaigns.');
+  expect(within(card).getAllByRole('table')).toHaveLength(2);
+  expect(within(card).getByRole('row', { name: /Agencies 2 2026 1/ })).toBeInTheDocument();
+  expect(within(card).getByRole('button', { name: 'Ask the Marketing Director about this' })).toBeInTheDocument();
+});

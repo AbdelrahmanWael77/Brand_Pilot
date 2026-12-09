@@ -1,0 +1,453 @@
+[
+ {
+  "fn": "portfolio",
+  "in": [
+   {
+    "id": "c1",
+    "name": "",
+    "industry": "",
+    "website": "",
+    "objective": "",
+    "socials": {
+     "facebook": "",
+     "instagram": "",
+     "linkedin": ""
+    },
+    "sources": [],
+    "media": [],
+    "findings": [],
+    "kver": [],
+    "kdirty": false,
+    "data": {
+     "meta": [],
+     "ga4": [],
+     "gsc": [],
+     "leads": []
+    },
+    "imports": [],
+    "tasks": [],
+    "experiments": [],
+    "campaigns": [],
+    "activeCamp": null,
+    "activity": [],
+    "chat": [],
+    "threads": [],
+    "learn": [],
+    "weekly": [],
+    "defs": {
+     "lead": "",
+     "qualified": "",
+     "customer": ""
+    },
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "logos": [],
+     "logo": null
+    },
+    "auto": {
+     "weekly": false,
+     "last": 0
+    },
+    "demo": null
+   }
+  ],
+  "out": {
+   "pr": [],
+   "ind": [],
+   "svc": [],
+   "noOut": [],
+   "last": 0
+  }
+ },
+ {
+  "fn": "portfolio",
+  "in": [
+   {
+    "id": "c1",
+    "name": "",
+    "industry": "",
+    "website": "",
+    "objective": "",
+    "socials": {
+     "facebook": "",
+     "instagram": "",
+     "linkedin": ""
+    },
+    "sources": [],
+    "media": [],
+    "findings": [
+     {
+      "id": "a",
+      "cat": "projects",
+      "text": "Team rollout | Agencies | Boards | 2025 | Moved to one board",
+      "status": "approved",
+      "type": "fact"
+     },
+     {
+      "id": "b",
+      "cat": "projects",
+      "text": "Tracking | Agencies | Tasks | 2026 |",
+      "status": "approved",
+      "type": "fact"
+     },
+     {
+      "id": "c",
+      "cat": "projects",
+      "text": "Branch coordination | Retail | Reminders | 2024 | Daily checklists",
+      "status": "pending",
+      "type": "fact"
+     },
+     {
+      "id": "d",
+      "cat": "projects",
+      "text": "Old one | Retail | Boards | 2020",
+      "status": "rejected",
+      "type": "fact"
+     },
+     {
+      "id": "e",
+      "cat": "projects",
+      "text": "A question?",
+      "status": "pending",
+      "type": "unknown"
+     }
+    ],
+    "kver": [],
+    "kdirty": false,
+    "data": {
+     "meta": [],
+     "ga4": [],
+     "gsc": [],
+     "leads": []
+    },
+    "imports": [],
+    "tasks": [],
+    "experiments": [],
+    "campaigns": [],
+    "activeCamp": null,
+    "activity": [],
+    "chat": [],
+    "threads": [],
+    "learn": [],
+    "weekly": [],
+    "defs": {
+     "lead": "",
+     "qualified": "",
+     "customer": ""
+    },
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "logos": [],
+     "logo": null
+    },
+    "auto": {
+     "weekly": false,
+     "last": 0
+    },
+    "demo": null
+   }
+  ],
+  "out": {
+   "pr": [
+    {
+     "f": "a",
+     "name": "Team rollout",
+     "ind": "Agencies",
+     "svc": "Boards",
+     "year": 2025,
+     "out": "Moved to one board",
+     "ok": true
+    },
+    {
+     "f": "b",
+     "name": "Tracking",
+     "ind": "Agencies",
+     "svc": "Tasks",
+     "year": 2026,
+     "out": "",
+     "ok": true
+    },
+    {
+     "f": "c",
+     "name": "Branch coordination",
+     "ind": "Retail",
+     "svc": "Reminders",
+     "year": 2024,
+     "out": "Daily checklists",
+     "ok": false
+    }
+   ],
+   "ind": [
+    {
+     "n": "Agencies",
+     "c": 2,
+     "rs": [
+      "a",
+      "b"
+     ]
+    },
+    {
+     "n": "Retail",
+     "c": 1,
+     "rs": [
+      "c"
+     ]
+    }
+   ],
+   "svc": [
+    {
+     "n": "Boards",
+     "c": 1,
+     "rs": [
+      "a"
+     ]
+    },
+    {
+     "n": "Tasks",
+     "c": 1,
+     "rs": [
+      "b"
+     ]
+    },
+    {
+     "n": "Reminders",
+     "c": 1,
+     "rs": [
+      "c"
+     ]
+    }
+   ],
+   "noOut": [
+    "b"
+   ],
+   "last": 2026
+  }
+ },
+ {
+  "fn": "portfolio",
+  "in": [
+   {
+    "id": "c1",
+    "name": "",
+    "industry": "",
+    "website": "",
+    "objective": "",
+    "socials": {
+     "facebook": "",
+     "instagram": "",
+     "linkedin": ""
+    },
+    "sources": [],
+    "media": [],
+    "findings": [
+     {
+      "id": "a",
+      "cat": "projects",
+      "text": "Delivered a 2023 project without pipes",
+      "status": "approved",
+      "type": "fact"
+     },
+     {
+      "id": "b",
+      "cat": "projects",
+      "text": "مشروع | التجزئة | لوحات | 2025 | نتيجة",
+      "status": "approved",
+      "type": "fact"
+     },
+     {
+      "id": "c",
+      "cat": "projects",
+      "text": "No year | Logistics",
+      "status": "approved",
+      "type": "fact"
+     }
+    ],
+    "kver": [],
+    "kdirty": false,
+    "data": {
+     "meta": [],
+     "ga4": [],
+     "gsc": [],
+     "leads": []
+    },
+    "imports": [],
+    "tasks": [],
+    "experiments": [],
+    "campaigns": [],
+    "activeCamp": null,
+    "activity": [],
+    "chat": [],
+    "threads": [],
+    "learn": [],
+    "weekly": [],
+    "defs": {
+     "lead": "",
+     "qualified": "",
+     "customer": ""
+    },
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "logos": [],
+     "logo": null
+    },
+    "auto": {
+     "weekly": false,
+     "last": 0
+    },
+    "demo": null
+   }
+  ],
+  "out": {
+   "pr": [
+    {
+     "f": "a",
+     "name": "Delivered a 2023 project without pipes",
+     "ind": "",
+     "svc": "",
+     "year": 2023,
+     "out": "",
+     "ok": true
+    },
+    {
+     "f": "b",
+     "name": "مشروع",
+     "ind": "التجزئة",
+     "svc": "لوحات",
+     "year": 2025,
+     "out": "نتيجة",
+     "ok": true
+    },
+    {
+     "f": "c",
+     "name": "No year",
+     "ind": "Logistics",
+     "svc": "",
+     "year": 0,
+     "out": "",
+     "ok": true
+    }
+   ],
+   "ind": [
+    {
+     "n": "التجزئة",
+     "c": 1,
+     "rs": [
+      "b"
+     ]
+    },
+    {
+     "n": "Logistics",
+     "c": 1,
+     "rs": [
+      "c"
+     ]
+    }
+   ],
+   "svc": [
+    {
+     "n": "لوحات",
+     "c": 1,
+     "rs": [
+      "b"
+     ]
+    }
+   ],
+   "noOut": [
+    "a",
+    "c"
+   ],
+   "last": 2025
+  }
+ },
+ {
+  "fn": "portfolio",
+  "in": [
+   {
+    "id": "c1",
+    "name": "",
+    "industry": "",
+    "website": "",
+    "objective": "",
+    "socials": {
+     "facebook": "",
+     "instagram": "",
+     "linkedin": ""
+    },
+    "sources": [],
+    "media": [],
+    "findings": [
+     {
+      "id": "x",
+      "cat": "services",
+      "text": "not a project",
+      "status": "approved"
+     }
+    ],
+    "kver": [],
+    "kdirty": false,
+    "data": {
+     "meta": [],
+     "ga4": [],
+     "gsc": [],
+     "leads": []
+    },
+    "imports": [],
+    "tasks": [],
+    "experiments": [],
+    "campaigns": [],
+    "activeCamp": null,
+    "activity": [],
+    "chat": [],
+    "threads": [],
+    "learn": [],
+    "weekly": [],
+    "defs": {
+     "lead": "",
+     "qualified": "",
+     "customer": ""
+    },
+    "brand": {
+     "colors": [
+      "#1D4ED8",
+      "#4338CA",
+      "#0F172A",
+      "#FFFFFF",
+      "#38BDF8"
+     ],
+     "logos": [],
+     "logo": null
+    },
+    "auto": {
+     "weekly": false,
+     "last": 0
+    },
+    "demo": null
+   }
+  ],
+  "out": {
+   "pr": [],
+   "ind": [],
+   "svc": [],
+   "noOut": [],
+   "last": 0
+  }
+ }
+]

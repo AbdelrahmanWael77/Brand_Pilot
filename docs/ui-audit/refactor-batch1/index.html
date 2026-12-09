@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch 1 review: old vs React</title>
+<meta name="claude:search" content="A side-by-side screenshot review of BrandPilot's old page and its React rebuild: sign-in, Company sources, Company info and Data, in English and Arabic at desktop and phone widths. Pick a language and a width; each pair scrolls together so the two versions can be compared line by line. A contact sheet for a design sign-off.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm sign-off sheet — the screenshots do the talking.
+   IDEA: a contact sheet on a light table: two prints side by side, a grease-pencil note where they differ.
+   PICTURE: the paired screenshots themselves, scrolling together.
+   COLOUR and TYPE: deep green ground for the header, white sheet, lime-white chips, coral for "differs"; Inter Tight + Inter.
+   LAYOUT: header with the verdict and the switches, then one section per screen, two columns, notes beside the title. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f3,#101614);--sheet:light-dark(#ffffff,#18211e);--ink:light-dark(#122019,#e8efe9);--mut:light-dark(#4d5e56,#a7b6ae);--line:light-dark(#d9e1dc,#2b3833);--top:#00463c;--lime:#e6f5c8;--coral:#ff6f59}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.top{background:var(--top);color:#fff;padding:clamp(24px,4vw,48px) max(5vw,16px) 24px}
+.top h1{font-size:clamp(28px,4vw,42px)}
+.top p{max-width:70ch;color:var(--lime);margin:10px 0 0}
+.sw{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.seg{display:inline-flex;background:rgba(255,255,255,.12);border-radius:12px;padding:4px}
+.seg button{font:600 15px Inter,sans-serif;color:#fff;background:none;border:0;border-radius:9px;min-height:44px;padding:0 18px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--lime);color:var(--top)}
+.seg button:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.notes{max-width:1240px;margin:0 auto;padding:24px max(5vw,16px) 0}
+.notes ul{margin:8px 0 0;padding-inline-start:20px}.notes li{margin:4px 0}
+.dif{display:inline-block;background:var(--coral);color:#fff;border-radius:6px;padding:0 7px;font-size:13px;font-weight:600}
+.same{display:inline-block;background:var(--lime);color:var(--top);border-radius:6px;padding:0 7px;font-size:13px;font-weight:600}
+main{max-width:1240px;margin:0 auto;padding:8px max(5vw,16px) 64px}
+section.pair{margin-top:32px}
+.ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+.ph h2{font-size:24px}.ph p{margin:0;color:var(--mut);font-size:15px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.col{background:var(--sheet);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.col h3{margin:0;font:600 14px Inter,sans-serif;padding:8px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.col h3 a{color:var(--mut);font-weight:500}
+.box{max-height:72vh;overflow:auto;background:#fff}
+.box img{display:block;width:100%;height:auto}
+.narrow .box img{max-width:375px;margin:0 auto}
+.empty{padding:24px;color:var(--mut)}
+@media(max-width:600px){.ph h2{font-size:20px}.cols{gap:8px}.col h3{font-size:13px;padding:6px 8px}}
+@media(prefers-reduced-motion:no-preference){.box{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Batch 1: old page and React, side by side</h1>
+  <p>The same FlowNest demo company in both apps. Pick a language and a width; the two screenshots of each pair scroll together. Tap “full size” to open one on its own.</p>
+  <div class="sw">
+    <div class="seg" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">English</button><button data-lang="ar" aria-pressed="false">العربية</button></div>
+    <div class="seg" role="group" aria-label="Width"><button data-w="1280" aria-pressed="true">Desktop 1280</button><button data-w="375" aria-pressed="false">Phone 375</button></div>
+  </div>
+</header>
+<div class="notes">
+  <h2 style="font-size:20px">What differs, and why</h2>
+  <ul>
+    <li><span class="dif">differs</span> Header: the old page has <b>Guide</b> and <b>Search or ask… (Ctrl K)</b>; React has only the language button. Both move with Home and the Director (batch 2).</li>
+    <li><span class="dif">fixed</span> Company info: the <b>Project portfolio analysis</b> card at the bottom was missing in React; these screenshots already include the fix. The pages now differ by a few lines of wrapping.</li>
+    <li><span class="same">same height</span> Sign-in, Company sources and Data match the old page pixel-for-pixel in height at both widths and in both languages.</li>
+    <li>Not shown: Tag posts, the connection cards when Meta / Google / Canva are connected (needs real app keys), and the reading progress.</li>
+  </ul>
+</div>
+<main id="pairs"></main>
+<script>
+{
+  const SCREENS = [
+    { k: 'login', t: 'Sign in', d: 'Signed out — English only (the language follows the account).', en: true },
+    { k: 'sources', t: 'Company sources', d: 'Sources, brand identity and the company profile.' },
+    { k: 'company-info', t: 'Company info', d: 'Everything BrandPilot knows; review, evidence and the portfolio card.' },
+    { k: 'data', t: 'Data', d: 'Source cards, demo results line and the Canva card.' },
+  ];
+  let lang = 'en', w = '1280';
+  const main = document.getElementById('pairs');
+  const col = (src, label) => `<div class="col"><h3><span>${label}</span><a href="${src}">full size</a></h3><div class="box"><img src="${src}" alt="${label}" loading="lazy"></div></div>`;
+  function draw() {
+    main.className = w === '375' ? 'narrow' : '';
+    main.innerHTML = SCREENS.map((s) => {
+      const l = s.en ? 'en' : lang;
+      const f = (v) => `${s.k}-${v}-${l}-${w}.png`;
+      const note = s.en && lang === 'ar' ? ' (English shown)' : '';
+      return `<section class="pair"><div class="ph"><h2>${s.t}</h2><p>${s.d}${note}</p></div><div class="cols">${col(f('old'), 'Old page')}${col(f('new'), 'React')}</div></section>`;
+    }).join('');
+    /* the two boxes of a pair scroll together, by proportion */
+    main.querySelectorAll('.cols').forEach((c) => {
+      const [a, b] = c.querySelectorAll('.box');
+      let lock = false;
+      const sync = (from, to) => () => {
+        if (lock) return;
+        lock = true;
+        const r = from.scrollTop / Math.max(1, from.scrollHeight - from.clientHeight);
+        to.scrollTop = r * (to.scrollHeight - to.clientHeight);
+        requestAnimationFrame(() => { lock = false; });
+      };
+      a.addEventListener('scroll', sync(a, b));
+      b.addEventListener('scroll', sync(b, a));
+    });
+    document.documentElement.lang = lang;
+  }
+  const press = (sel, attr, v) => document.querySelectorAll(sel).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[attr] === v)));
+  document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => { lang = b.dataset.lang; press('[data-lang]', 'lang', lang); draw(); }));
+  document.querySelectorAll('[data-w]').forEach((b) => b.addEventListener('click', () => { w = b.dataset.w; press('[data-w]', 'w', w); draw(); }));
+  draw();
+}
+</script>
+</body>
+</html>

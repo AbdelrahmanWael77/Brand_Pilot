@@ -1,3 +1,5 @@
+> 2026-12-09: Batch 1 screenshots ready for the owner (https://claude.ai/artifact/6k3kDNn7uv2sKEmg8iGEep; files docs/ui-audit/refactor-batch1, script scripts/review-shots.mjs). Portfolio card fix committed. Fixes the owner asks for become the next tasks; otherwise Plan 4 — Home (dash). Do not merge into dev.
+
 > 2026-12-08: Plan 3 (Data screen) DONE and reviewed (commits 11b9d3e..HEAD on refactor/react-foundation, not pushed, not merged into dev — owner). Next: owner batch 1 screenshot review (shell, Company screens, Data in EN/AR at 1280/375), then Plan 4 — Home (dash).
 
 > 2026-12-08: Plan 3 (Data screen) written: docs/superpowers/plans/2026-12-08-refactor-plan3-data.md, map docs/superpowers/plans/2026-12-08-plan3-dependency-map.md. Waiting for owner review (two decisions: OAuth return to /app, metrics kept client-side). Not started.

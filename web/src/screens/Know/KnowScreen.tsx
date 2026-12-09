@@ -16,6 +16,7 @@ import { useWork } from '../../state/work.ts';
 import { brandScan } from '../../state/website.ts';
 import { WorkStatus } from '../Sources/WorkNotes.tsx';
 import { SitePicker } from '../Sources/ReadTracker.tsx';
+import { portfolio, type ProjectGroup } from '../../lib/portfolio.ts';
 
 export function KnowScreen() {
   const { L, c, run } = useKnow();
@@ -150,6 +151,7 @@ export function KnowScreen() {
           )}
         </div>
       </div>
+      {c.findings.length > 0 && <PortfolioCard />}
       <KnowBulkBar picked={picked} onGo={(v) => {
         let left: string[] = [];
         run((x) => { const r = kPickGo(x, picked, v); left = r.picked; return r.msg; });
@@ -164,3 +166,34 @@ export function KnowScreen() {
   );
 }
 
+
+/** Project portfolio analysis (the old know wrapper, public/index.html 4941–4943): the company CV's projects by
+ *  industry and by service. "Ask the Marketing Director" opens the Director (it asks the question there once the
+ *  Director screen moves). */
+function PortfolioCard() {
+  const { L, c } = useKnow();
+  const nav = useNavigate();
+  const P = portfolio(c);
+  const t = (rows: ProjectGroup[], l: string) => rows.length
+    ? (
+      <div className="tw"><table>
+        <thead><tr>{[l, L('Projects', 'المشاريع'), L('Latest year', 'أحدث سنة'), L('With outcome', 'بنتيجة')].map((x, i) => <th key={x} className={i ? 'n' : ''}>{x}</th>)}</tr></thead>
+        <tbody>{rows.map((i) => (
+          <tr key={i.n}><td dir="auto">{i.n}</td><td className="n">{i.c}</td><td className="n">{Math.max(0, ...i.rs.map((p) => p.year)) || '—'}</td><td className="n">{i.rs.filter((p) => p.out).length}</td></tr>
+        ))}</tbody>
+      </table></div>
+    )
+    : <p className="muted">{L('No rows in this period.', 'لا صفوف في هذه الفترة.')}</p>;
+  return (
+    <section className="card" style={{ marginTop: 16 }}>
+      <h2>{L('Project portfolio analysis', 'تحليل سجل المشاريع')}</h2>
+      {P.pr.length
+        ? <>
+          <p className="muted">{L(`Derived from ${P.pr.length} project entries in your company CV (${P.pr.filter((p) => p.ok).length} approved). Only approved projects are cited in campaigns.`, `مشتق من ${P.pr.length} مشروعاً في السيرة المؤسسية (${P.pr.filter((p) => p.ok).length} معتمد). المشاريع المعتمدة فقط تُذكر في الحملات.`)}</p>
+          <div className="grid g2" style={{ marginTop: 10 }}><div>{t(P.ind, L('Industry / segment', 'القطاع / الشريحة'))}</div><div>{t(P.svc, L('Service delivered', 'الخدمة المقدَّمة'))}</div></div>
+          <div className="row" style={{ marginTop: 10 }}><button className="btn sm pri" onClick={() => nav('/director')}>{L('Ask the Marketing Director about this', 'اسأل مدير التسويق عن هذا')}</button></div>
+        </>
+        : <p className="muted">{L('No projects found. Upload a company CV, corporate profile or case studies; list projects as “name | industry | service | year | outcome” under a “Projects” heading for best results.', 'لا مشاريع. ارفع السيرة المؤسسية أو الملف التعريفي أو دراسات الحالة؛ واسرد المشاريع بصيغة «الاسم | القطاع | الخدمة | السنة | النتيجة» تحت عنوان «المشاريع».')}</p>}
+    </section>
+  );
+}
