@@ -86,10 +86,6 @@ entity AppSetting {
   key String required unique maxlength(60)
   value TextBlob required
 }
-/** Per-person UI and draft state (visits, guideSeen, sxd, mk, recTopic). jsonb. */
-entity UserUiState {
-  data TextBlob required
-}
 
 /* ---------- knowledge ---------- */
 entity Source {
@@ -565,7 +561,6 @@ entity CanvaLogoUpload {
 // Tenant: every company-owned entity points at its company (D3).
 relationship ManyToOne {
   CompanyMember{company(name) required} to Company
-  UserUiState{company required} to Company
   Source{company required} to Company
   Fact{company required} to Company
   KnowledgeVersion{company required} to Company
@@ -615,7 +610,6 @@ relationship OneToOne {
 // Users (JHipster built-in)
 relationship ManyToOne {
   CompanyMember{user(login) required} to User with builtInEntity
-  UserUiState{user(login) required} to User with builtInEntity
   Fact{decidedBy(login)} to User with builtInEntity
   Campaign{strategyApprovedBy(login)} to User with builtInEntity
   SeriesStyleVersion{approvedBy(login)} to User with builtInEntity

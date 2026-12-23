@@ -51,7 +51,7 @@ Blob-only data that becomes tables for the first time: content series, library p
 | D12 | **Only one role, `owner`.** `company_member.role` keeps the column so roles can be added later. | Owner decision 2026-12-20; today every member is an owner. |
 | D13 | **Director threads belong to a user** inside a company (`director_thread.user_id`); other members don't see them. | Owner decision 2026-12-20. Today they are shared by the whole company. |
 | D14 | **No demo data in the new backend (owner, 2026-12-23).** No demo companies (FlowNest), no demo sources, no generated sample (fixture) imports, so no demo or synthetic columns anywhere: `company.demo_key` (removed 2026-12-20), `source.demo`, `track_step.demo`, the metric tables' `synthetic` and the import origin `fixture` are all gone. | Every row is real company data, so nothing has to be labelled as demo or kept out of real results. The current app's demo features (demo company, "Demo data" bar, sample files) are not carried over. |
-| D10 | **Derived and UI-only data stays out of the core tables.** Draft state (series drafts, the new-post wizard), visited screens and the Guide's state go into one `user_ui_state` jsonb row per user per company; caches are recomputed. | See section 5 for the full list. |
+| D10 | **Derived and UI-only data stays out of the database.** Draft state (series drafts, the new-post wizard), the open campaign, visited screens, the Guide's state and typed-but-unused topics live in the browser's `localStorage`, under a key per user and company (e.g. `bp:ui:<userId>:<companyId>`), removed on logout. Caches are recomputed. (Owner 2026-12-23: replaces the `user_ui_state` table.) | It is throwaway state: losing it (another device, a cleared browser) only resets screens or loses an unfinished draft. A table and an API for it would add work for nothing. AI pictures made inside a lost draft are cleaned up by the job in section 6 item 11. See section 5 for the full list. |
 | D15 | **One place for each fact (normalization pass, 2026-12-20).** A value that can be worked out from other columns is not stored twice: approval is "has an approval time", not a separate boolean; logos hang off the company, not the brand kit too; a picture's average colour lives on its `media_file`; the Canva design behind a picture is read from its `canva_job`; company ownership lives only in `company_member`. Where a status and a timestamp must agree, a check constraint says so. | Two columns that say the same thing eventually disagree, and then nobody knows which is right. |
 | D17 | **The database refuses links across companies (integrity pass, 2026-12-20).** Every company-owned parent has `UNIQUE (company_id, id)`, and every link from one company-owned table to another is a composite FK on `(company_id, x_id)`. The join tables `campaign_fact` and `series_source` carry `company_id` too. Optional links use `ON DELETE SET NULL (x_id)`, which clears only the link column, so **PostgreSQL 15 or later is required** (the same version brings `NULLS NOT DISTINCT`, used by the metric keys). | `company_id` on its own (D3) doesn't stop a company A row pointing at a company B parent; then one app bug leaks data. With composite FKs, Postgres rejects that insert whatever the app does. |
 | D16 | **Deliberate copies: do not "normalize" these.** `company_id` on every child row (D3); `series_post.style_snapshot` next to `style_version_id`; `report.data`, `weekly_review.content`, `track_step.title_en/ar`, `campaign.rec_title`; `audit_trail.user_email` and `audit_trail.user_id` without a FK; `campaign_learning.campaign_name`; the language pairs (`*_en` / `*_ar`); the fixed social-URL columns on `company`. Caches that are written in the same transaction as their source: `knowledge_version.fact_count/added/removed`, `director_thread.last_activity_at`. | They record what was true at the time (history must not change when the source changes or is deleted), or they keep a hot query to one table. English and Arabic are the only two languages, fixed by the product. |
@@ -158,14 +158,7 @@ CREATE TABLE app_setting (                       -- server-wide; today only key 
   value  text NOT NULL
 );
 
--- D10: per-person UI state that must survive a refresh, never business data.
-CREATE TABLE user_ui_state (
-  id          bigserial PRIMARY KEY,
-  company_id  bigint NOT NULL REFERENCES company(id) ON DELETE CASCADE,
-  user_id     bigint NOT NULL REFERENCES jhi_user(id) ON DELETE CASCADE,
-  data        jsonb NOT NULL DEFAULT '{}',       -- visits, guideSeen, sxd (series drafts), mk (new-post wizard), recTopic
-  UNIQUE (company_id, user_id)                   -- [mig]
-);
+-- No user_ui_state table (owner 2026-12-23, D10): UI and draft state lives in the browser's localStorage.
 ```
 
 ### 4.2 Knowledge: sources and facts
@@ -847,12 +840,12 @@ CREATE TABLE canva_logo_upload (                   -- which logo file was alread
 | Today in the blob | Why it's left out | Where it goes instead |
 |---|---|---|
 | `kdirty` | derived | computed: any fact changed after the latest `knowledge_version` |
-| `activeCamp` | per-person UI | `user_ui_state` |
+| `activeCamp` | per-person UI | browser `localStorage` (D10) |
 | `chat` | legacy, already migrated into threads | migration only: becomes a thread titled "Earlier questions", owned by the company's owner (D13) |
 | `findings[].dec` | outbox for syncing decisions to the server | gone: the browser calls the decision API directly |
 | `threads[].turns[].a.html` | rendered output | rendered on the client |
 | `brand.logo`, `brand.from.logo`, lum/tone/box copies on facts and logos | copies | read from `brand_logo` position 0 and `media_file` |
-| `visits`, `guideSeen`, `sxd`, `mk`, `recTopic` | UI and draft state | `user_ui_state.data` |
+| `visits`, `guideSeen`, `sxd`, `mk`, `recTopic` | UI and draft state | browser `localStorage` (D10) |
 | `exported`, `downloaded` | Guide checks only | `activity_log` rows of type `export` |
 | campaign QA, experiment z-test, metrics, audit findings | computed on read today | stay computed |
 | `data_mirror`, `campaign_mirror`, `sessions` | existed because of the blob / cookie sessions | dropped |
@@ -972,6 +965,7 @@ REVOKE TRUNCATE ON audit_trail FROM brandpilot_app;   -- use the app role's real
    - the TypeORM data source has `synchronize: false`
 
    Keep the expected list in one file next to the test, and update it in the same change as each new migration.
+11. **Cleanup job for unreferenced AI pictures (D10).** Drafts live only in the browser, so an AI picture generated for a draft that is never saved (closed tab, other device, cleared browser) has a `media_file` row and an S3 object that nothing points at. A daily job deletes `media_file` rows with `generated_by` set, older than 7 days, that no FK references (`brand_logo`, `fact.logo_media_id`, `campaign_asset.image_media_id` / `scene_media_id`, `campaign_asset_scene`, `library_post`, `series_post.illustration_media_id`), and their S3 objects. Uploads by people are never deleted by this job.
 
 ## 7. Moving existing data
 
@@ -1061,3 +1055,5 @@ The design was checked against the running app (`server/`, `public/`). These fix
 Checked and left as is: `track_step.ref` (64 is plenty for the new numeric ids); `task.origin 'external'` is what today's code calls `'claude'`, the API maps it.
 
 Later the same day (owner): `media_file.name`, `content_type`, `size_bytes` and `tone` dropped. Labels and alt text are built from `purpose` and the record the picture belongs to ("Logo", "AI scene — <post>"); S3 already stores the type and size; `tone` was always `luminance > 0.5`. `luminance`, `boxed` and `avg_color` stay: they are measured from the pixels once, and logo contrast, logo plates and series style proposals depend on them.
+
+Later the same day (owner): the `user_ui_state` table is removed. UI and draft state lives in the browser's `localStorage` per user and company, removed on logout (D10); unreferenced AI pictures from lost drafts are deleted by a daily job (section 6 item 11). 45 entities in the JDL, 46 tables with `jhi_user`.
