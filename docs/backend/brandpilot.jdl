@@ -1,0 +1,713 @@
+/*
+ * BrandPilot entities for JHipster (NestJS / Node.js blueprint, PostgreSQL).
+ * Source of truth for review: docs/backend/database-design.md (decisions D1–D18, post-generation migration in section 6).
+ *
+ * Changing the schema after the first generation (D18): do NOT re-run the JDL import over the generated repo.
+ * Edit this file for the record, then write a new hand-written migration and hand-edit the TypeORM entity.
+ * The migration-check test (section 6 item 9) must stay green.
+ *
+ * Generation notes (verify against the blueprint version you use):
+ *  - Generate with the owner's fork of generator-jhipster-nodejs 3.2.0 (`nhipster`, JHipster 8.10.0), the same setup as the Liwan backend.
+ *  - Ids are JHipster's default auto-increment Long (D2), so no entity declares an `id` field.
+ *  - JDL has no JSON type: fields documented as "jsonb" are TextBlob here and become jsonb in the hand-written migration.
+ *  - Composite unique keys, partial indexes, check constraints, the metric URL-hash columns and the audit-trail triggers are NOT generated: see section 6.
+ *  - Generated FKs are single-column; the migration swaps them for composite (company_id, x_id) FKs and adds an index per FK (section 6 items 7-8, D17). Needs PostgreSQL 15+.
+ *  - `User` is JHipster's built-in user. On JHipster 8 keep `with builtInEntity`; on 7 remove it.
+ *  - Enum values are UPPER_CASE here; the API/DB values in the design doc are their lower-case form.
+ */
+
+/* ---------- enums ---------- */
+enum MemberRole { OWNER }   // D12: only owner for now
+enum ArabicDigits { LATN, ARAB }
+enum SourceKind { WEBSITE, DOCUMENT, BRAND, PLAN, PORTFOLIO }
+enum FactType { FACT, INTERP, HYP, UNKNOWN, CLAIM, CONFLICT, USER }
+enum FactStatus { PENDING, APPROVED, REJECTED }
+enum ProposedBy { RULES, AI, USER }
+enum BrandKind { COLORS, FONT, LOGO }
+enum MediaPurpose { UPLOAD, LOGO, LIBRARY, ILLUSTRATION, CAMPAIGN, CANVA }
+enum Tone { LIGHT, DARK }
+enum LogoUse { AUTO, LIGHT, DARK }
+enum DataKind { META, GA4, GSC, LEADS }
+enum ImportOrigin { FILE, FIXTURE, META_API, GOOGLE_API }
+enum DateOrder { DMY, MDY }
+enum SocialPlatform { FACEBOOK, INSTAGRAM, LINKEDIN }
+enum Lang { EN, AR }
+enum ThemeSource { RULES, AI }
+enum Confidence { HIGH, MEDIUM, LOW }
+enum AssetType { POST, LANDING, EMAIL, GUIDE }
+enum AssetChannel { FACEBOOK, INSTAGRAM, LINKEDIN, EMAIL, WEB, INTERNAL }
+enum AssetStatus { DRAFT, APPROVED }
+enum Verdict { CONTINUE, ADJUST, REWORK, INSUFFICIENT }
+enum SeriesObjective { ENGAGEMENT, AWARENESS, TRAFFIC, LEADS }
+enum KnowledgeMode { AUTO, PICK, NONE }
+enum StyleRead { KIT, VISION, PIXELS }
+enum PostFormat { SINGLE, CAROUSEL }
+enum PostLayout { STACK, SPLIT, HERO }
+enum SeriesPostStatus { SAVED, APPROVED }
+enum LibraryOrigin { UPLOAD, LINK, TEXT }
+enum TaskStatus { PROPOSED, ACCEPTED, DOING, DONE }
+enum TaskOrigin { RULES, EXTERNAL, ASK }
+enum ExperimentStatus { PROPOSED, RUNNING, DONE }
+enum AnswerSource { AI, RULES, EXT, NONE }
+enum ReportRange { R7, R28, R90, ALL } // API values '7', '28', '90', 'all' (enum names can't start with a digit)
+enum ReportEvery { WEEKLY, MONTHLY }
+enum TrackKind { CAMPAIGN, TASK }
+enum Direction { UP, DOWN }
+enum Outcome { MET, NO_CHANGE, NOT_MET, INCONCLUSIVE }
+enum TrailKind { RECOMMENDATION, ANSWER, FACT_DECISION, TRACKING_STARTED, STRATEGY_APPROVAL, REPORT, STEP_TRACKED, EVALUATION, NUMBER_CHECK, CLAIM_CHECK, SERIES_APPROVAL, SERIES_DRAFT_CHECK }
+enum Provider { META, GOOGLE, CANVA }
+enum CanvaKind { IMAGE, DESIGN }
+enum CanvaStatus { WORKING, CHOOSE, READY, FAILED }
+enum CanvaLogo { ATTACHED, NOT_SUPPORTED, FAILED, NONE }
+
+/* ---------- identity and tenancy ---------- */
+entity Company {
+  name String required maxlength(120)
+  industry String maxlength(200)
+  website String maxlength(2048)
+  objectiveEn TextBlob
+  objectiveAr TextBlob
+  facebookUrl String maxlength(2048)
+  instagramUrl String maxlength(2048)
+  linkedinUrl String maxlength(2048)
+  currency String minlength(3) maxlength(3)
+  arabicDigits ArabicDigits required
+  timeZone String maxlength(60)
+  defLead TextBlob
+  defQualified TextBlob
+  defCustomer TextBlob
+  weeklyAuto Boolean required
+  weeklyLastAt Instant
+  approvalsSince Instant
+}
+entity CompanyMember {
+  role MemberRole required
+}
+entity AppSetting {
+  key String required unique maxlength(60)
+  value TextBlob required
+}
+/** Per-person UI and draft state (visits, guideSeen, sxd, mk, recTopic). jsonb. */
+entity UserUiState {
+  data TextBlob required
+}
+
+/* ---------- knowledge ---------- */
+entity Source {
+  legacyId String maxlength(64)
+  title String required maxlength(300)
+  kind SourceKind required
+  url String maxlength(2048)
+  body TextBlob
+  truncated Boolean required
+  demo Boolean required
+  rulesAnalysed Boolean required
+  aiReadAt Instant
+  sourceDate LocalDate required
+}
+entity Fact {
+  legacyId String maxlength(64)
+  category String required maxlength(30)
+  text TextBlob required
+  type FactType required
+  status FactStatus required
+  evidence TextBlob required
+  needsReview Boolean required
+  isUpdate Boolean required
+  proposedBy ProposedBy
+  edited Boolean required
+  primaryCta Boolean required
+  noEvidence Boolean required
+  factDate LocalDate required
+  decidedAt Instant
+  reviewBy LocalDate
+  legacyApproval Boolean required
+  brandKind BrandKind
+  /** jsonb: pageUrl, orig, colors[], ink, surface, evs[], font, logoUrl, share, hint, recoloured */
+  brandDetail TextBlob
+}
+entity KnowledgeVersion {
+  number Integer required
+  factCount Integer required
+  added Integer required
+  removed Integer required
+  /** jsonb: ["category|text", …] */
+  factKeys TextBlob required
+}
+
+/* ---------- media and brand ---------- */
+entity MediaFile {
+  legacyId String maxlength(64)
+  name String required maxlength(255)
+  purpose MediaPurpose required
+  storageKey String required maxlength(512)
+  contentType String required maxlength(100)
+  sizeBytes Integer required
+  luminance Float
+  tone Tone
+  boxed Boolean required
+  avgColor String maxlength(7)
+}
+entity BrandKit {
+  colorPrimary String required maxlength(7)
+  colorSecondary String required maxlength(7)
+  colorInk String required maxlength(7)
+  colorSurface String required maxlength(7)
+  colorAccent String required maxlength(7)
+  font String maxlength(100)
+}
+entity BrandLogo {
+  position Integer required min(0) max(3)
+  useOn LogoUse required
+}
+entity DesignStyle {
+  legacyId String maxlength(64)
+  name String required maxlength(40)
+  /** jsonb: {bg, fg, layout, motif, btn, bar, grad, rule} */
+  design TextBlob required
+  isDefault Boolean required
+  isSignature Boolean required
+  note String maxlength(500)
+  /** jsonb: library post ids */
+  learnedFrom TextBlob
+}
+
+/* ---------- performance data ---------- */
+entity DataImport {
+  kind DataKind required
+  origin ImportOrigin required
+  fileName String maxlength(255)
+  rowCount Integer required
+  skipped Integer required
+  /** jsonb: {date, required, number, negative} */
+  skippedReasons TextBlob
+  capped Integer required
+  signature String required maxlength(128)
+  dateFrom LocalDate
+  dateTo LocalDate
+  /** jsonb: header columns */
+  columns TextBlob required
+  dateOrder DateOrder
+  dateAssumed Boolean required
+  /** jsonb, meta only: list of SocialPlatform values (replaces blob plat + plats, D15) */
+  platforms TextBlob
+}
+entity MetaPostMetric {
+  metricDate LocalDate required
+  synthetic Boolean required
+  platform String required maxlength(10)
+  reach Integer required
+  engagements Integer required
+  impressions Integer
+  linkClicks Integer
+  spend BigDecimal
+  postId String maxlength(100)
+  campaign String maxlength(200)
+  postText TextBlob
+  language Lang
+  publishHour Integer min(0) max(23)
+  publishTz String maxlength(60)
+  theme String maxlength(100)
+  themeConfirmed Boolean required
+  themeSuggested String maxlength(100)
+  themeReason TextBlob
+  themeSource ThemeSource
+  themeConfidence Confidence
+  themeAiSent Boolean required
+}
+entity Ga4SessionMetric {
+  metricDate LocalDate required
+  synthetic Boolean required
+  channel String required maxlength(100)
+  sessions Integer required
+  landingPage String maxlength(2048)
+  device String maxlength(30)
+  engagedSessions Integer
+  enquiries Integer
+  campaign String maxlength(200)
+}
+entity GscQueryMetric {
+  metricDate LocalDate required
+  synthetic Boolean required
+  query String required maxlength(500)
+  clicks Integer required
+  impressions Integer required
+  pageUrl String maxlength(2048)   // "page" is reserved by JHipster (pagination)
+  position BigDecimal
+}
+entity LeadRecord {
+  metricDate LocalDate required
+  synthetic Boolean required
+  status String required maxlength(50)
+  source String maxlength(100)
+  campaign String maxlength(200)
+  segment String maxlength(100)
+}
+
+/* ---------- campaigns ---------- */
+entity Campaign {
+  legacyId String maxlength(64)
+  position Integer required
+  name String required maxlength(200)
+  slug String required maxlength(80) pattern(/^[a-z0-9]+(-[a-z0-9]+)*$/)
+  kind String maxlength(30)
+  target TextBlob
+  recId String maxlength(100)
+  recTitle String maxlength(300)
+  /** jsonb: {topic, recId, kind, level, fmt, why, visual, measure, channel, objective} */
+  idea TextBlob
+  /** jsonb: saved Create-content answers */
+  form TextBlob
+  /** jsonb: the campaign brief (see design doc 4.5) */
+  brief TextBlob required
+  /** NULL = strategy not approved (no separate boolean, D15) */
+  strategyApprovedAt Instant
+}
+entity CampaignAsset {
+  legacyId String maxlength(64)
+  position Integer required
+  type AssetType required
+  lang Lang required
+  channel AssetChannel required
+  number Integer required min(0) max(99)
+  slide Integer
+  slides Integer
+  status AssetStatus required
+  flagged Boolean required
+  /** jsonb: {bg, fg, layout, motif, btn, bar, grad, rule, logo} */
+  design TextBlob
+  /** jsonb: {key: {tpl, v, edited}} */
+  fields TextBlob required
+}
+entity CampaignVersion {
+  number Integer required
+  note TextBlob
+  manual Boolean required
+  recId String maxlength(100)
+  /** jsonb: [{assetId, field, before, after, mode}] */
+  changes TextBlob required
+}
+entity CampaignLearning {
+  campaignName String required maxlength(200)
+  resultSignature String required maxlength(100)
+  verdict Verdict required
+  /** jsonb */
+  evidenceEn TextBlob required
+  /** jsonb */
+  evidenceAr TextBlob required
+  /** jsonb */
+  advice TextBlob required
+}
+
+/* ---------- content series ---------- */
+entity ContentSeries {
+  legacyId String maxlength(64)
+  name String required maxlength(60)
+  purpose String maxlength(400)
+  objective SeriesObjective
+  channel SocialPlatform
+  audience String maxlength(200)
+  kind String maxlength(30)
+  about TextBlob
+  ideas String maxlength(2000)
+  knowledgeMode KnowledgeMode required
+  /** jsonb: approved theme names */
+  themes TextBlob required
+  defaultLook String maxlength(64)
+  partNumbering Boolean required
+  hashtag String maxlength(61)
+  /** jsonb, AI proposal waiting for a decision */
+  styleProposal TextBlob
+  /** jsonb, AI proposal */
+  understandingProposal TextBlob
+  /** jsonb, AI cache */
+  topicSuggestions TextBlob
+}
+entity SeriesStyleVersion {
+  version Integer required
+  /** jsonb: the approved signature style */
+  style TextBlob required
+  readMethod StyleRead required
+  model String maxlength(100)
+  /** jsonb: library post ids */
+  refLibraryIds TextBlob
+  approvedAt Instant required
+}
+entity LibraryPost {
+  legacyId String maxlength(64)
+  caption String maxlength(3000)
+  url String maxlength(2048)
+  platform String maxlength(10)
+  postDate LocalDate
+  signatureExample Boolean required
+  seriesReference Boolean required
+  performancePostKey String maxlength(200)
+  origin LibraryOrigin required
+}
+entity PostSeriesLink {
+  postKey String required maxlength(200)
+}
+/** Join entities instead of ManyToMany so they carry company_id (D17); composite PK + FKs in the migration. */
+entity CampaignFact
+entity SeriesSource
+entity SeriesPost {
+  legacyId String maxlength(64)
+  topic String required maxlength(200)
+  lang Lang required
+  format PostFormat required
+  aspect String required maxlength(5)
+  layout PostLayout required
+  illustrationLayout PostLayout
+  /** jsonb: {l1, l2, sub, pts[3], foot, caption, cta} */
+  copy TextBlob required
+  concept TextBlob
+  imageModel String maxlength(100)
+  /** jsonb: the style as used */
+  styleSnapshot TextBlob required
+  styleRead StyleRead
+  /** jsonb: recommendation snapshot */
+  recommendation TextBlob
+  part Integer
+  status SeriesPostStatus required
+  approvedAt Instant
+  postDate LocalDate
+}
+
+/* ---------- Director ---------- */
+entity Task {
+  legacyId String maxlength(64)
+  status TaskStatus required
+  origin TaskOrigin required
+  title String required maxlength(300)
+  action TextBlob
+  metric String maxlength(100)
+  recId String maxlength(100)
+  acceptedAt Instant required
+  /** jsonb: {er, qr, end} */
+  baseline TextBlob
+}
+entity Experiment {
+  legacyId String maxlength(64)
+  recId String maxlength(100)
+  title String required maxlength(300)
+  hypothesis TextBlob required
+  objective TextBlob
+  metric String required maxlength(100)
+  days Integer required
+  status ExperimentStatus required
+  aVisitors Integer
+  aConversions Integer
+  bVisitors Integer
+  bConversions Integer
+}
+entity DirectorThread {
+  title String required maxlength(80)
+  lastActivityAt Instant required
+}
+entity DirectorTurn {
+  position Integer required
+  question String required maxlength(1000)
+  answerText String required maxlength(2000)
+  answerSource AnswerSource required
+  answerClass String maxlength(20)
+  answerTitle String maxlength(300)
+  model String maxlength(100)
+  blocked Boolean required
+  /** jsonb */
+  evidence TextBlob required
+  /** jsonb: [{l, a, v}] */
+  actions TextBlob required
+  /** jsonb: ≤ 3 questions */
+  followUps TextBlob required
+  /** jsonb */
+  numberCheck TextBlob
+  /** jsonb: {from, to, range, src} */
+  period TextBlob
+}
+entity ExternalAdvice {
+  title String required maxlength(300)
+  action TextBlob
+  metric String maxlength(100)
+}
+entity DismissedRecommendation {
+  recId String required maxlength(100)
+}
+entity WeeklyReview {
+  rangeFrom LocalDate
+  rangeTo LocalDate
+  /** jsonb: {changes[], opps[], issues[], prio[], camps[], missing[]} */
+  content TextBlob required
+}
+entity ActivityLog {
+  type String required maxlength(12)
+  messageEn TextBlob required
+  messageAr TextBlob required
+  at Instant required
+}
+
+/* ---------- reports, tracking, audit ---------- */
+entity Report {
+  range ReportRange required
+  lang Lang required
+  automatic Boolean required
+  generatedAt Instant required
+  /** jsonb: the report snapshot */
+  data TextBlob required
+}
+entity ReportSchedule {
+  every ReportEvery required
+  lang Lang required
+  nextDue Instant required
+}
+entity TrackStep {
+  kind TrackKind required
+  ref String required maxlength(64)
+  recId String required maxlength(100)
+  titleEn TextBlob
+  titleAr TextBlob
+  metric String maxlength(100)
+  scopeKey String maxlength(100)
+  scopeValue String maxlength(200)
+  direction Direction
+  baseline Double
+  baselineN Integer
+  baselineFrom LocalDate
+  baselineTo LocalDate
+  target Double
+  windowDays Integer required
+  startDate LocalDate required
+  windowEnd LocalDate required
+  dataHash String maxlength(64)
+  outcome Outcome
+  result Double
+  resultN Integer
+  evaluatedAt Instant
+  demo Boolean required
+}
+/** Append-only (triggers added by hand). userId has no FK on purpose: the record outlives the user. */
+entity AuditTrail {
+  at Instant required
+  kind TrailKind required
+  subject String maxlength(200)
+  userId Long
+  userEmail String maxlength(254)
+  engine String maxlength(100)
+  promptVersion String maxlength(60)
+  dataHash String maxlength(64)
+  batch String maxlength(64)
+  /** jsonb: keys depend on kind */
+  detail TextBlob required
+}
+entity AuditTrailMark {
+  key String required maxlength(60)
+  fingerprint String required maxlength(64)
+  batch String required maxlength(64)
+  /** jsonb */
+  ids TextBlob required
+}
+
+/* ---------- integrations ---------- */
+entity OauthState {
+  stateHash String required unique maxlength(64)
+  provider Provider required
+  /** encrypted, Canva only */
+  pkceVerifier TextBlob
+  expiresAt Instant required
+}
+entity IntegrationConnection {
+  provider Provider required
+  /** encrypted */
+  refreshToken TextBlob
+  /** encrypted */
+  accessToken TextBlob
+  accessExpiresAt Instant
+  scopes TextBlob
+  accountName String maxlength(200)
+  gaProperty String maxlength(100)
+  gaName String maxlength(200)
+  keyEvent String maxlength(100)
+  gscSite String maxlength(2048)
+  connectedAt Instant required
+  lastSyncAt Instant
+  lastError TextBlob
+}
+entity MetaPage {
+  pageId String required maxlength(50)
+  name String required maxlength(200)
+  /** encrypted */
+  pageToken TextBlob required
+  instagramAccountId String maxlength(50)
+}
+entity CanvaJob {
+  kind CanvaKind required
+  lang Lang required
+  status CanvaStatus required
+  note TextBlob
+  brief TextBlob
+  jobId String maxlength(100)
+  /** jsonb: [{id, thumb}] */
+  candidates TextBlob required
+  /** jsonb: picture URLs */
+  images TextBlob required
+  designId String maxlength(100)
+  editUrl String maxlength(2048)
+  viewUrl String maxlength(2048)
+  credits String maxlength(100)
+  logo CanvaLogo
+  error TextBlob
+  said TextBlob
+  /** Canva's last answer: never returned by the API */
+  raw TextBlob
+}
+entity CanvaLogoUpload {
+  hash String required maxlength(64)
+  canvaAssetId String required maxlength(100)
+}
+
+/* ---------- relationships ---------- */
+
+// Tenant: every company-owned entity points at its company (D3).
+relationship ManyToOne {
+  CompanyMember{company(name) required} to Company
+  UserUiState{company required} to Company
+  Source{company required} to Company
+  Fact{company required} to Company
+  KnowledgeVersion{company required} to Company
+  MediaFile{company required} to Company
+  BrandLogo{company required} to Company
+  DesignStyle{company required} to Company
+  DataImport{company required} to Company
+  MetaPostMetric{company required} to Company
+  Ga4SessionMetric{company required} to Company
+  GscQueryMetric{company required} to Company
+  LeadRecord{company required} to Company
+  Campaign{company required} to Company
+  CampaignAsset{company required} to Company
+  CampaignVersion{company required} to Company
+  CampaignLearning{company required} to Company
+  ContentSeries{company required} to Company
+  SeriesStyleVersion{company required} to Company
+  LibraryPost{company required} to Company
+  PostSeriesLink{company required} to Company
+  CampaignFact{company required} to Company
+  SeriesSource{company required} to Company
+  SeriesPost{company required} to Company
+  Task{company required} to Company
+  Experiment{company required} to Company
+  DirectorThread{company required} to Company
+  DirectorTurn{company required} to Company
+  ExternalAdvice{company required} to Company
+  DismissedRecommendation{company required} to Company
+  WeeklyReview{company required} to Company
+  ActivityLog{company required} to Company
+  Report{company required} to Company
+  TrackStep{company required} to Company
+  AuditTrail{company required} to Company
+  AuditTrailMark{company required} to Company
+  OauthState{company required} to Company
+  IntegrationConnection{company required} to Company
+  CanvaJob{company required} to Company
+  CanvaLogoUpload{company required} to Company
+}
+
+relationship OneToOne {
+  BrandKit{company required} to Company
+  ReportSchedule{company required} to Company
+}
+
+// Users (JHipster built-in)
+relationship ManyToOne {
+  CompanyMember{user(login) required} to User with builtInEntity
+  UserUiState{user(login) required} to User with builtInEntity
+  Fact{decidedBy(login)} to User with builtInEntity
+  Campaign{strategyApprovedBy(login)} to User with builtInEntity
+  SeriesStyleVersion{approvedBy(login)} to User with builtInEntity
+  SeriesPost{approvedBy(login)} to User with builtInEntity
+  ActivityLog{user(login)} to User with builtInEntity
+  OauthState{user(login) required} to User with builtInEntity
+  IntegrationConnection{user(login)} to User with builtInEntity   // who connected it; optional so deleting the user doesn't delete the company's connection (section 11)
+  CanvaJob{user(login)} to User with builtInEntity   // who ran it; optional so the job and media_file.canva_job_id survive the user (section 11)
+  CanvaLogoUpload{user(login) required} to User with builtInEntity
+  DirectorThread{user(login) required} to User with builtInEntity   // D13: threads are per user
+}
+
+// Knowledge, media, brand
+relationship ManyToOne {
+  Fact{source(title)} to Source
+  Fact{logoMedia} to MediaFile
+  BrandKit{colorsFact} to Fact
+  BrandKit{fontFact} to Fact
+  BrandLogo{media required} to MediaFile   // no BrandLogo{fact}: the logo fact is found through fact.logo_media_id = brand_logo.media_id (section 11)
+  MediaFile{series(name)} to ContentSeries
+}
+
+// Performance data
+relationship OneToMany {
+  DataImport{metaRows} to MetaPostMetric{dataImport required}
+  DataImport{ga4Rows} to Ga4SessionMetric{dataImport required}
+  DataImport{gscRows} to GscQueryMetric{dataImport required}
+  DataImport{leadRows} to LeadRecord{dataImport required}
+}
+
+// Campaigns
+relationship OneToMany {
+  Campaign{assets} to CampaignAsset{campaign required}
+  Campaign{versions} to CampaignVersion{campaign required}
+  Campaign{learnings} to CampaignLearning{campaign}
+}
+relationship OneToMany {
+  Campaign{factLinks} to CampaignFact{campaign required}
+}
+relationship ManyToOne {
+  CampaignFact{fact(text) required} to Fact   // NO ACTION on delete, set in the migration (D17)
+}
+relationship ManyToOne {
+  Campaign{series(name)} to ContentSeries
+  Campaign{strategyTrail} to AuditTrail
+  CampaignAsset{imageMedia} to MediaFile
+}
+
+// Content series
+relationship OneToMany {
+  ContentSeries{styleVersions} to SeriesStyleVersion{series required}
+  ContentSeries{posts} to SeriesPost{series required}
+  ContentSeries{libraryPosts} to LibraryPost{series}
+  ContentSeries{postLinks} to PostSeriesLink{series required}
+}
+relationship OneToMany {
+  ContentSeries{sourceLinks} to SeriesSource{series required}
+}
+relationship ManyToOne {
+  SeriesSource{source(title) required} to Source
+}
+relationship ManyToOne {
+  ContentSeries{currentStyle} to SeriesStyleVersion
+  LibraryPost{imageMedia} to MediaFile
+  SeriesPost{illustrationMedia} to MediaFile
+  SeriesPost{styleVersion} to SeriesStyleVersion
+  SeriesPost{approvalTrail} to AuditTrail
+}
+
+// Director
+relationship OneToMany {
+  DirectorThread{turns} to DirectorTurn{thread required}
+}
+relationship ManyToOne {
+  Task{planThread(title)} to DirectorThread
+  DirectorTurn{trail} to AuditTrail
+  TrackStep{trail} to AuditTrail
+}
+
+// Integrations
+relationship OneToMany {
+  IntegrationConnection{pages} to MetaPage{connection required}
+}
+relationship ManyToOne {
+  CanvaJob{campaign(name)} to Campaign
+  CanvaJob{asset} to CampaignAsset
+  MediaFile{canvaJob} to CanvaJob   // picture kept from Canva: design id and edit URL live on the job (D15)
+}
+
+/* ---------- options ---------- */
+// The Node.js blueprint always generates DTOs and services; `dto ... with mapstruct` and `filter` are Java-only and left out.
+paginate Fact, Source, MetaPostMetric, Ga4SessionMetric, GscQueryMetric, LeadRecord, AuditTrail, ActivityLog, Report, CanvaJob with pagination
