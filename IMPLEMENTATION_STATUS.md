@@ -1,5 +1,6 @@
 # BrandPilot — Live Implementation Status
 
+- **Backend: fewer tables (owner, 2026-12-23, committed):** design doc section 13 + JDL (40 entities, 41 tables with jhi_user, parses) + ERD version 1798019263-2c8b: recommendation table replaces task/external_advice/dismissed_recommendation; series style on content_series; report schedule on company; audit_trail.fingerprint replaces audit_trail_mark. Held four decided: oauth_state, meta_page, brand_logo stay; canva_logo_upload → integration_connection.canva_logo_assets. Now 39 JDL entities, 40 tables with jhi_user; ERD version 1798019407-5a4d.
 - **Backend: user_ui_state removed (owner, 2026-12-23, committed):** UI and draft state in browser localStorage (D10 rewritten), cleanup job for unreferenced AI pictures (section 6 item 11); JDL 45 entities (46 tables with jhi_user); ERD version 1798017848-09c5.
 - **Backend: media_file slimmed (owner, 2026-12-23, committed):** name, content_type, size_bytes, tone dropped (labels from purpose + owning record; tone = luminance > 0.5); enum Tone removed; JDL parses (46 entities); ERD version 1798017625-0d41.
 - **Backend: no demo data (owner, 2026-12-23, committed):** D14 rewritten; source.demo, track_step.demo, metric synthetic, import origin fixture removed from design doc, JDL (46 entities, parses) and ERD (version 1798016885-57ec).

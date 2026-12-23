@@ -45,13 +45,13 @@ enum PostFormat { SINGLE, CAROUSEL }
 enum PostLayout { STACK, SPLIT, HERO }
 enum SeriesPostStatus { SAVED, APPROVED }
 enum LibraryOrigin { UPLOAD, LINK, TEXT }
-enum TaskStatus { PROPOSED, ACCEPTED, DOING, DONE }
-enum TaskOrigin { RULES, EXTERNAL, ASK }
+enum RecommendationStatus { PROPOSED, ACCEPTED, DOING, DONE, DISMISSED }
+enum RecommendationOrigin { RULES, EXTERNAL, ASK, NEXT_POST }
 enum ExperimentStatus { PROPOSED, RUNNING, DONE }
 enum AnswerSource { AI, RULES, EXT, NONE }
 enum ReportRange { R7, R28, R90, ALL } // API values '7', '28', '90', 'all' (enum names can't start with a digit)
 enum ReportEvery { WEEKLY, MONTHLY }
-enum TrackKind { CAMPAIGN, TASK }
+enum TrackKind { CAMPAIGN, RECOMMENDATION }
 enum Direction { UP, DOWN }
 enum Outcome { MET, NO_CHANGE, NOT_MET, INCONCLUSIVE }
 enum TrailKind { RECOMMENDATION, ANSWER, FACT_DECISION, TRACKING_STARTED, STRATEGY_APPROVAL, REPORT, STEP_TRACKED, EVALUATION, NUMBER_CHECK, CLAIM_CHECK, SERIES_APPROVAL, SERIES_DRAFT_CHECK }
@@ -78,6 +78,10 @@ entity Company {
   defCustomer TextBlob
   weeklyAuto Boolean required
   weeklyLastAt Instant
+  /** automatic reports; NULL = off (was ReportSchedule, section 13) */
+  reportEvery ReportEvery
+  reportLang Lang
+  reportNextDue Instant
 }
 entity CompanyMember {
   role MemberRole required
@@ -309,22 +313,20 @@ entity ContentSeries {
   defaultLook String maxlength(64)
   partNumbering Boolean required
   hashtag String maxlength(61)
+  /** jsonb: the approved signature style (was SeriesStyleVersion, section 13) */
+  style TextBlob
+  styleVersion Integer required
+  styleReadMethod StyleRead
+  styleModel String maxlength(100)
+  /** jsonb: library post ids the style was read from */
+  styleRefLibraryIds TextBlob
+  styleApprovedAt Instant
   /** jsonb, AI proposal waiting for a decision */
   styleProposal TextBlob
   /** jsonb, AI proposal */
   understandingProposal TextBlob
   /** jsonb, AI cache */
   topicSuggestions TextBlob
-}
-entity SeriesStyleVersion {
-  version Integer required
-  /** jsonb: the approved signature style */
-  style TextBlob required
-  readMethod StyleRead required
-  model String maxlength(100)
-  /** jsonb: library post ids */
-  refLibraryIds TextBlob
-  approvedAt Instant required
 }
 entity LibraryPost {
   legacyId String maxlength(64)
@@ -355,6 +357,8 @@ entity SeriesPost {
   copy TextBlob required
   concept TextBlob
   imageModel String maxlength(100)
+  /** content_series.style_version it was made with */
+  styleVersion Integer
   /** jsonb: the style as used */
   styleSnapshot TextBlob required
   styleRead StyleRead
@@ -367,15 +371,16 @@ entity SeriesPost {
 }
 
 /* ---------- Director ---------- */
-entity Task {
+/** What the company did with a suggestion: saved, accepted (a task) or dismissed (section 13) */
+entity Recommendation {
   legacyId String maxlength(64)
-  status TaskStatus required
-  origin TaskOrigin required
-  title String required maxlength(300)
+  status RecommendationStatus required
+  origin RecommendationOrigin required
+  title String maxlength(300)
   action TextBlob
   metric String maxlength(100)
   recId String maxlength(100)
-  acceptedAt Instant required
+  acceptedAt Instant
   /** jsonb: {er, qr, end} */
   baseline TextBlob
 }
@@ -417,14 +422,6 @@ entity DirectorTurn {
   /** jsonb: {from, to, range, src} */
   period TextBlob
 }
-entity ExternalAdvice {
-  title String required maxlength(300)
-  action TextBlob
-  metric String maxlength(100)
-}
-entity DismissedRecommendation {
-  recId String required maxlength(100)
-}
 entity WeeklyReview {
   rangeFrom LocalDate
   rangeTo LocalDate
@@ -446,11 +443,6 @@ entity Report {
   generatedAt Instant required
   /** jsonb: the report snapshot */
   data TextBlob required
-}
-entity ReportSchedule {
-  every ReportEvery required
-  lang Lang required
-  nextDue Instant required
 }
 entity TrackStep {
   kind TrackKind required
@@ -487,15 +479,10 @@ entity AuditTrail {
   promptVersion String maxlength(60)
   dataHash String maxlength(64)
   batch String maxlength(64)
+  /** recommendation rows: what the batch was computed from (section 13) */
+  fingerprint String maxlength(64)
   /** jsonb: keys depend on kind */
   detail TextBlob required
-}
-entity AuditTrailMark {
-  key String required maxlength(60)
-  fingerprint String required maxlength(64)
-  batch String required maxlength(64)
-  /** jsonb */
-  ids TextBlob required
 }
 
 /* ---------- integrations ---------- */
@@ -522,6 +509,8 @@ entity IntegrationConnection {
   connectedAt Instant required
   lastSyncAt Instant
   lastError TextBlob
+  /** jsonb, Canva only: {logo file hash: Canva asset id} (was CanvaLogoUpload, section 13) */
+  canvaLogoAssets TextBlob
 }
 entity MetaPage {
   pageId String required maxlength(50)
@@ -551,10 +540,6 @@ entity CanvaJob {
   /** Canva's last answer: never returned by the API */
   raw TextBlob
 }
-entity CanvaLogoUpload {
-  hash String required maxlength(64)
-  canvaAssetId String required maxlength(100)
-}
 
 /* ---------- relationships ---------- */
 
@@ -578,33 +563,27 @@ relationship ManyToOne {
   CampaignVersion{company required} to Company
   CampaignLearning{company required} to Company
   ContentSeries{company required} to Company
-  SeriesStyleVersion{company required} to Company
   LibraryPost{company required} to Company
   PostSeriesLink{company required} to Company
   CampaignFact{company required} to Company
   SeriesSource{company required} to Company
   SeriesPost{company required} to Company
-  Task{company required} to Company
+  Recommendation{company required} to Company
   Experiment{company required} to Company
   DirectorThread{company required} to Company
   DirectorTurn{company required} to Company
-  ExternalAdvice{company required} to Company
-  DismissedRecommendation{company required} to Company
   WeeklyReview{company required} to Company
   ActivityLog{company required} to Company
   Report{company required} to Company
   TrackStep{company required} to Company
   AuditTrail{company required} to Company
-  AuditTrailMark{company required} to Company
   OauthState{company required} to Company
   IntegrationConnection{company required} to Company
   CanvaJob{company required} to Company
-  CanvaLogoUpload{company required} to Company
 }
 
 relationship OneToOne {
   BrandKit{company required} to Company
-  ReportSchedule{company required} to Company
 }
 
 // Users (JHipster built-in)
@@ -612,13 +591,12 @@ relationship ManyToOne {
   CompanyMember{user(login) required} to User with builtInEntity
   Fact{decidedBy(login)} to User with builtInEntity
   Campaign{strategyApprovedBy(login)} to User with builtInEntity
-  SeriesStyleVersion{approvedBy(login)} to User with builtInEntity
+  ContentSeries{styleApprovedBy(login)} to User with builtInEntity
   SeriesPost{approvedBy(login)} to User with builtInEntity
   ActivityLog{user(login)} to User with builtInEntity
   OauthState{user(login) required} to User with builtInEntity
   IntegrationConnection{user(login)} to User with builtInEntity   // who connected it; optional so deleting the user doesn't delete the company's connection (section 11)
   CanvaJob{user(login)} to User with builtInEntity   // who ran it; optional so the job and media_file.canva_job_id survive the user (section 11)
-  CanvaLogoUpload{user(login) required} to User with builtInEntity
   DirectorThread{user(login) required} to User with builtInEntity   // D13: threads are per user
 }
 
@@ -665,7 +643,6 @@ relationship OneToMany {
 
 // Content series
 relationship OneToMany {
-  ContentSeries{styleVersions} to SeriesStyleVersion{series required}
   ContentSeries{posts} to SeriesPost{series required}
   ContentSeries{libraryPosts} to LibraryPost{series}
   ContentSeries{postLinks} to PostSeriesLink{series required}
@@ -677,10 +654,8 @@ relationship ManyToOne {
   SeriesSource{source(title) required} to Source
 }
 relationship ManyToOne {
-  ContentSeries{currentStyle} to SeriesStyleVersion
   LibraryPost{imageMedia} to MediaFile
   SeriesPost{illustrationMedia} to MediaFile
-  SeriesPost{styleVersion} to SeriesStyleVersion
   SeriesPost{approvalTrail} to AuditTrail
 }
 
@@ -689,7 +664,7 @@ relationship OneToMany {
   DirectorThread{turns} to DirectorTurn{thread required}
 }
 relationship ManyToOne {
-  Task{planThread(title)} to DirectorThread
+  Recommendation{planThread(title)} to DirectorThread
   DirectorTurn{trail} to AuditTrail
   TrackStep{trail} to AuditTrail
 }
