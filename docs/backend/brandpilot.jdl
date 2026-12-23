@@ -4,7 +4,7 @@
  *
  * Changing the schema after the first generation (D18): do NOT re-run the JDL import over the generated repo.
  * Edit this file for the record, then write a new hand-written migration and hand-edit the TypeORM entity.
- * The migration-check test (section 6 item 9) must stay green.
+ * The migration-check test (section 6 item 10) must stay green.
  *
  * Generation notes (verify against the blueprint version you use):
  *  - Generate with the owner's fork of generator-jhipster-nodejs 3.2.0 (`nhipster`, JHipster 8.10.0), the same setup as the Liwan backend.
@@ -24,11 +24,11 @@ enum FactType { FACT, INTERP, HYP, UNKNOWN, CLAIM, CONFLICT, USER }
 enum FactStatus { PENDING, APPROVED, REJECTED }
 enum ProposedBy { RULES, AI, USER }
 enum BrandKind { COLORS, FONT, LOGO }
-enum MediaPurpose { UPLOAD, LOGO, LIBRARY, ILLUSTRATION, CAMPAIGN, CANVA }
-enum Tone { LIGHT, DARK }
+enum MediaPurpose { UPLOAD, LOGO, LIBRARY, ILLUSTRATION, CAMPAIGN, SCENE, CANVA }
+enum GeneratedBy { AI, CANVA }   // section 12: NULL = uploaded by a person
 enum LogoUse { AUTO, LIGHT, DARK }
 enum DataKind { META, GA4, GSC, LEADS }
-enum ImportOrigin { FILE, FIXTURE, META_API, GOOGLE_API }
+enum ImportOrigin { FILE, META_API, GOOGLE_API }   // no FIXTURE: no demo data (D14)
 enum DateOrder { DMY, MDY }
 enum SocialPlatform { FACEBOOK, INSTAGRAM, LINKEDIN }
 enum Lang { EN, AR }
@@ -78,7 +78,6 @@ entity Company {
   defCustomer TextBlob
   weeklyAuto Boolean required
   weeklyLastAt Instant
-  approvalsSince Instant
 }
 entity CompanyMember {
   role MemberRole required
@@ -100,7 +99,6 @@ entity Source {
   url String maxlength(2048)
   body TextBlob
   truncated Boolean required
-  demo Boolean required
   rulesAnalysed Boolean required
   aiReadAt Instant
   sourceDate LocalDate required
@@ -121,7 +119,6 @@ entity Fact {
   factDate LocalDate required
   decidedAt Instant
   reviewBy LocalDate
-  legacyApproval Boolean required
   brandKind BrandKind
   /** jsonb: pageUrl, orig, colors[], ink, surface, evs[], font, logoUrl, share, hint, recoloured */
   brandDetail TextBlob
@@ -138,15 +135,15 @@ entity KnowledgeVersion {
 /* ---------- media and brand ---------- */
 entity MediaFile {
   legacyId String maxlength(64)
-  name String required maxlength(255)
   purpose MediaPurpose required
   storageKey String required maxlength(512)
-  contentType String required maxlength(100)
-  sizeBytes Integer required
   luminance Float
-  tone Tone
   boxed Boolean required
   avgColor String maxlength(7)
+  /** section 12: drives the "AI-generated" label; prompt and model only on AI pictures */
+  generatedBy GeneratedBy
+  prompt String maxlength(2400)
+  model String maxlength(120)
 }
 entity BrandKit {
   colorPrimary String required maxlength(7)
@@ -194,8 +191,7 @@ entity DataImport {
 }
 entity MetaPostMetric {
   metricDate LocalDate required
-  synthetic Boolean required
-  platform String required maxlength(10)
+  platform String required maxlength(30)
   reach Integer required
   engagements Integer required
   impressions Integer
@@ -206,7 +202,7 @@ entity MetaPostMetric {
   postText TextBlob
   language Lang
   publishHour Integer min(0) max(23)
-  publishTz String maxlength(60)
+  publishTz String maxlength(64)
   theme String maxlength(100)
   themeConfirmed Boolean required
   themeSuggested String maxlength(100)
@@ -217,7 +213,6 @@ entity MetaPostMetric {
 }
 entity Ga4SessionMetric {
   metricDate LocalDate required
-  synthetic Boolean required
   channel String required maxlength(100)
   sessions Integer required
   landingPage String maxlength(2048)
@@ -228,7 +223,6 @@ entity Ga4SessionMetric {
 }
 entity GscQueryMetric {
   metricDate LocalDate required
-  synthetic Boolean required
   query String required maxlength(500)
   clicks Integer required
   impressions Integer required
@@ -237,7 +231,6 @@ entity GscQueryMetric {
 }
 entity LeadRecord {
   metricDate LocalDate required
-  synthetic Boolean required
   status String required maxlength(50)
   source String maxlength(100)
   campaign String maxlength(200)
@@ -274,10 +267,14 @@ entity CampaignAsset {
   slides Integer
   status AssetStatus required
   flagged Boolean required
-  /** jsonb: {bg, fg, layout, motif, btn, bar, grad, rule, logo} */
+  /** jsonb: {bg, fg, layout, motif, btn, bar, grad, rule, logo, fill, baseImg, sceneV} */
   design TextBlob
   /** jsonb: {key: {tpl, v, edited}} */
   fields TextBlob required
+}
+/** AI scene options generated for a post, ≤ 3 kept, newest first (section 12) */
+entity CampaignAssetScene {
+  variant Integer required
 }
 entity CampaignVersion {
   number Integer required
@@ -337,7 +334,7 @@ entity LibraryPost {
   legacyId String maxlength(64)
   caption String maxlength(3000)
   url String maxlength(2048)
-  platform String maxlength(10)
+  platform String maxlength(30)
   postDate LocalDate
   signatureExample Boolean required
   seriesReference Boolean required
@@ -407,7 +404,7 @@ entity DirectorThread {
 entity DirectorTurn {
   position Integer required
   question String required maxlength(1000)
-  answerText String required maxlength(2000)
+  answerText String required maxlength(8000)
   answerSource AnswerSource required
   answerClass String maxlength(20)
   answerTitle String maxlength(300)
@@ -482,13 +479,12 @@ entity TrackStep {
   result Double
   resultN Integer
   evaluatedAt Instant
-  demo Boolean required
 }
 /** Append-only (triggers added by hand). userId has no FK on purpose: the record outlives the user. */
 entity AuditTrail {
   at Instant required
   kind TrailKind required
-  subject String maxlength(200)
+  subject String maxlength(500)
   userId Long
   userEmail String maxlength(254)
   engine String maxlength(100)
@@ -583,6 +579,7 @@ relationship ManyToOne {
   LeadRecord{company required} to Company
   Campaign{company required} to Company
   CampaignAsset{company required} to Company
+  CampaignAssetScene{company required} to Company
   CampaignVersion{company required} to Company
   CampaignLearning{company required} to Company
   ContentSeries{company required} to Company
@@ -665,6 +662,11 @@ relationship ManyToOne {
   Campaign{series(name)} to ContentSeries
   Campaign{strategyTrail} to AuditTrail
   CampaignAsset{imageMedia} to MediaFile
+  CampaignAsset{sceneMedia} to MediaFile   // the AI scene picked for this post (section 12)
+  CampaignAssetScene{media required} to MediaFile
+}
+relationship OneToMany {
+  CampaignAsset{scenes} to CampaignAssetScene{asset required}
 }
 
 // Content series
